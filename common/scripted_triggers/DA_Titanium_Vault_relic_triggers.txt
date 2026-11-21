@@ -1,0 +1,52 @@
+# The Titanium Vault's relics (the Reliquary of Gor Vazumbrog, province 4217), 21 November 2026.
+# Installed by "Claude files/tools/apply_titanium_relics_2026-11-21.py"; hand-owned afterwards.
+# Each works from any scope: what it reads is on 4217 or on the country that asks.
+
+# Kolgrim's Lens is in our Reliquary.
+DA_TVR_has_kolgrims_lens = {
+	owns = 4217
+	4217 = {
+		has_province_flag = DA_Titanium_Vault_Relic.Kolgrims_Lens
+	}
+}
+
+# Vordin is at work on the Algorithm, or teaches us (country scope).
+DA_TVR_vordin_helps = {
+	OR = {
+		has_country_flag = DA_TVR_vordin_at_work
+		has_country_modifier = DA_Vordin_Insights
+	}
+}
+
+# At least one Aetherium Ingot in the Reliquary.
+DA_TVR_has_aetherium_ingot = {
+	custom_trigger_tooltip = {
+		tooltip = DA_TVR_has_aetherium_ingot_tt
+		4217 = {
+			check_variable = {
+				which = DA_Aetherium_Lingots
+				value = 1
+			}
+		}
+	}
+}
+
+# A unique relic is still behind its door (all but the Aetherium Ingots, which can be found again).
+DA_TVR_unique_relics_remain = {
+	4217 = {
+		OR = {
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Eternity_Clock }
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Earthshaper_Sphere }
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Codex_of_Infinite_Tactics }
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Crown_of_Dominion }
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.RuneGold_Cache }
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Algorithm_of_Eternity }
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Half_Burned_Journal }
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Runic_Heart }
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Kolgrims_Lens }
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Wardens_Keys }
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Mist_Censer }
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Obsidian_Seal }
+		}
+	}
+}

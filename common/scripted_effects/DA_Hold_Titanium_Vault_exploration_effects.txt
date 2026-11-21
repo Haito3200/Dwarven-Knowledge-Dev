@@ -115,61 +115,80 @@ Da_explore_Titanium_expedition_2_effect = {
 	}
 }
 
+# An Abyss expedition that succeeds. With a key of the Last Warden turned in a door, it always comes back
+# with what is behind that door (the vault relic result, .111, which opens the keyed door).
 Da_explore_Titanium_expedition_3_effect = {
-	random_list = {
-		1 = {
-			province_event = { 
-				id = DA_Hold_Gor_Vazumbrog.100		# unusable artifacts
-				days = 730
-				random = 730
-			}
+	if = {
+		limit = {
+			has_province_flag = DA_TVR_keyed_door
 		}
-		1 = {
-			province_event = { 
-				id = DA_Hold_Gor_Vazumbrog.104		# runic circuit blueprint
-				days = 730
-				random = 730
-			}
+		set_province_flag = DA_TVR_keyed_trip
+		province_event = {
+			id = DA_Hold_Gor_Vazumbrog.111		# vault relic: the keyed door
+			days = 730
+			random = 730
 		}
-		1 = {
-			province_event = { 
-				id = DA_Hold_Gor_Vazumbrog.106		# runic circuit rune
-				days = 730
-				random = 730
-			}
+	}
+	if = {
+		limit = {
+			NOT = { has_province_flag = DA_TVR_keyed_trip }
 		}
-		1 = {
-			trigger = {
-				NOT = { DA_prov_has_all_metals_legendary = yes }
+		random_list = {
+			1 = {
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.100		# unusable artifacts
+					days = 730
+					random = 730
+				}
 			}
-			province_event = {
-				id = DA_Hold_Gor_Vazumbrog.108		# legendary metal
-				days = 730
-				random = 730
+			1 = {
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.104		# runic circuit blueprint
+					days = 730
+					random = 730
+				}
 			}
-		}
-		2 = {
-			province_event = {
-				id = DA_Hold_Gor_Vazumbrog.109		# vault blueprint
-				days = 730
-				random = 730
+			1 = {
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.106		# runic circuit rune
+					days = 730
+					random = 730
+				}
 			}
-		}
-		2 = {
-			province_event = {
-				id = DA_Hold_Gor_Vazumbrog.110		# vault rune
-				days = 730
-				random = 730
+			1 = {
+				trigger = {
+					NOT = { DA_prov_has_all_metals_legendary = yes }
+				}
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.108		# legendary metal
+					days = 730
+					random = 730
+				}
 			}
-		}
-		4 = {
-			province_event = {
-				id = DA_Hold_Gor_Vazumbrog.111		# vault relic
-				days = 730
-				random = 730
+			2 = {
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.109		# vault blueprint
+					days = 730
+					random = 730
+				}
+			}
+			2 = {
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.110		# vault rune
+					days = 730
+					random = 730
+				}
+			}
+			4 = {
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.111		# vault relic
+					days = 730
+					random = 730
+				}
 			}
 		}
 	}
+	clr_province_flag = DA_TVR_keyed_trip
 }
 Da_explore_Titanium_expedition_failure_effect = {
 	province_event = { 
@@ -299,81 +318,145 @@ Da_explore_Titanium_blueprint_effect = {
 		}
 	}
 }
+# What the vault relic result (.111) brings back. Each relic not found yet weighs 100. The Aetherium Ingots,
+# which can be found again, weigh 50 while a unique relic remains (25 with the steel ledger's marks, .11)
+# and 100 once all are found; at the Abyss a find holds three ingots, not two (DA_TVR_relic_from_abyss).
+# A door keyed with the Last Warden's Keys is opened instead, at the Abyss only.
 Da_explore_Titanium_artifact_effect = {
-	random_list = {
-		1 = {
-			province_event = { 
-				id = DA_Hold_Gor_Vazumbrog.100		# unusable artifacts
-			}
+	if = {
+		limit = {
+			has_province_flag = DA_TVR_keyed_door
+			has_province_flag = DA_Wonder_Titanium_expedition_in_progress_3
 		}
-		100 = {
-			trigger = {
-				NOT = { has_province_flag = DA_Titanium_Vault_Relic.Eternity_Clock }
-			}
-			province_event = { 
-				id = DA_Hold_Gor_Vazumbrog.30
-			}
+		DA_TVR_open_keyed_door = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_province_flag = DA_TVR_door_opened_now }
 		}
-		100 = {
-			trigger = {
-				NOT = { has_province_flag = DA_Titanium_Vault_Relic.Earthshaper_Sphere }
+		random_list = {
+			1 = {
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.100		# unusable artifacts
+				}
 			}
-			province_event = { 
-				id = DA_Hold_Gor_Vazumbrog.31
+			100 = {
+				trigger = {
+					NOT = { has_province_flag = DA_Titanium_Vault_Relic.Eternity_Clock }
+				}
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.30
+				}
 			}
-		}
-		100 = {
-			trigger = {
-				NOT = { has_province_flag = DA_Titanium_Vault_Relic.Codex_of_Infinite_Tactics }
+			100 = {
+				trigger = {
+					NOT = { has_province_flag = DA_Titanium_Vault_Relic.Earthshaper_Sphere }
+				}
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.31
+				}
 			}
-			province_event = { 
-				id = DA_Hold_Gor_Vazumbrog.32
+			100 = {
+				trigger = {
+					NOT = { has_province_flag = DA_Titanium_Vault_Relic.Codex_of_Infinite_Tactics }
+				}
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.32
+				}
 			}
-		}
-		100 = {
-			trigger = {
-				NOT = { has_province_flag = DA_Titanium_Vault_Relic.Crown_of_Dominion }
+			100 = {
+				trigger = {
+					NOT = { has_province_flag = DA_Titanium_Vault_Relic.Crown_of_Dominion }
+				}
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.33
+				}
 			}
-			province_event = { 
-				id = DA_Hold_Gor_Vazumbrog.33
+			100 = {
+				trigger = {
+					NOT = { has_province_flag = DA_Titanium_Vault_Relic.RuneGold_Cache }
+				}
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.34
+				}
 			}
-		}
-		100 = {
-			trigger = {
-				NOT = { has_province_flag = DA_Titanium_Vault_Relic.RuneGold_Cache }
+			100 = {
+				trigger = {
+					NOT = { has_province_flag = DA_Titanium_Vault_Relic.Algorithm_of_Eternity }
+				}
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.35
+				}
 			}
-			province_event = { 
-				id = DA_Hold_Gor_Vazumbrog.34
+			100 = {
+				trigger = {
+					NOT = { has_province_flag = DA_Titanium_Vault_Relic.Half_Burned_Journal }
+				}
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.36
+				}
 			}
-		}
-		100 = {
-			trigger = {
-				NOT = { has_province_flag = DA_Titanium_Vault_Relic.Algorithm_of_Eternity }
+			100 = {
+				modifier = {
+					factor = 0.5
+					DA_TVR_unique_relics_remain = yes
+				}
+				modifier = {
+					factor = 0.5
+					DA_TVR_unique_relics_remain = yes
+					owner = { has_country_flag = DA_TVR_ledger_marks }
+				}
+				if = {
+					limit = {
+						has_province_flag = DA_Wonder_Titanium_expedition_in_progress_3
+					}
+					set_province_flag = DA_TVR_relic_from_abyss
+				}
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.37
+				}
 			}
-			province_event = { 
-				id = DA_Hold_Gor_Vazumbrog.35
+			100 = {
+				trigger = {
+					NOT = { has_province_flag = DA_Titanium_Vault_Relic.Runic_Heart }
+				}
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.38
+				}
 			}
-		}
-		100 = {
-			trigger = {
-				NOT = { has_province_flag = DA_Titanium_Vault_Relic.Half_Burned_Journal }
+			100 = {
+				trigger = {
+					NOT = { has_province_flag = DA_Titanium_Vault_Relic.Kolgrims_Lens }
+				}
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.39
+				}
 			}
-			province_event = { 
-				id = DA_Hold_Gor_Vazumbrog.36
+			100 = {
+				trigger = {
+					NOT = { has_province_flag = DA_Titanium_Vault_Relic.Wardens_Keys }
+				}
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.41
+				}
 			}
-		}
-		100 = {
-			province_event = { 
-				id = DA_Hold_Gor_Vazumbrog.37
+			100 = {
+				trigger = {
+					NOT = { has_province_flag = DA_Titanium_Vault_Relic.Mist_Censer }
+				}
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.42
+				}
 			}
-		}
-		100 = {
-			trigger = {
-				NOT = { has_province_flag = DA_Titanium_Vault_Relic.Runic_Heart }
-			}
-			province_event = { 
-				id = DA_Hold_Gor_Vazumbrog.38
+			100 = {
+				trigger = {
+					NOT = { has_province_flag = DA_Titanium_Vault_Relic.Obsidian_Seal }
+				}
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.43
+				}
 			}
 		}
 	}
+	clr_province_flag = DA_TVR_door_opened_now
 }

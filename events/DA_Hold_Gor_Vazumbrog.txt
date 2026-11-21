@@ -297,15 +297,23 @@ country_event = {
 		owns = 4217
 	}
 	option = {
-		name = "DA_Hold_Gor_Vazumbrog.11.a"
+		name = "DA_Hold_Gor_Vazumbrog.11.a"		# copy it: the scholars mark the doors
 		goto = 4217
 		DA_gain_adk_effect = { add = 4 }
+		custom_tooltip = DA_TVR_ledger_marks_tt
+		hidden_effect = {
+			set_country_flag = DA_TVR_ledger_marks
+		}
 	}
 	option = {
-		name = "DA_Hold_Gor_Vazumbrog.11.b"
+		name = "DA_Hold_Gor_Vazumbrog.11.b"		# the Guard signs: it learns which doors to leave alone
 		goto = 4217
 		add_prestige = 10
 		add_army_tradition = 5
+		custom_tooltip = DA_TVR_ledger_signed_tt
+		hidden_effect = {
+			set_country_flag = DA_TVR_ledger_signed
+		}
 	}
 }
 
@@ -347,16 +355,25 @@ country_event = {
 	trigger = {
 		owns = 4217
 	}
+	immediate = {
+		hidden_effect = {
+			4217 = {
+				set_province_flag = DA_TVR_ledger_complete
+			}
+		}
+	}
 	option = {
 		name = "DA_Hold_Gor_Vazumbrog.14.a"
 		goto = 4217
 		add_stability = 1
 		add_prestige = 20
+		custom_tooltip = DA_TVR_ledger_complete_tt
 	}
 	option = {
 		name = "DA_Hold_Gor_Vazumbrog.14.b"
 		goto = 4217
 		DA_gain_adk_effect = { add = 10 }
+		custom_tooltip = DA_TVR_ledger_complete_tt
 	}
 }
 
@@ -386,7 +403,7 @@ province_event = {
 	}
 }
 country_event = {
-	id = DA_Hold_Gor_Vazumbrog.300 				# The Eternity Clock, activation
+	id = DA_Hold_Gor_Vazumbrog.300 				# The Eternity Clock, activation: up to three sites to choose from
 	title = "DA_Hold_Gor_Vazumbrog.300.t"
 	desc = "DA_Hold_Gor_Vazumbrog.300.d"
 	picture = INVENTION_eventPicture
@@ -396,35 +413,77 @@ country_event = {
 		hidden_effect = {
 			random_core_province = {
 				limit = {
-					owned_by = prev
+					owned_by = ROOT
 					development = 15
 					has_terrain = cavern
+					NOT = { has_province_modifier = DA_Eternity_Clock_province }
 				}
-				save_event_target_as = DA_buildable_province1
+				save_event_target_as = DA_TVR_clock_site_1
+			}
+			if = {
+				limit = { has_saved_event_target = DA_TVR_clock_site_1 }
+				random_core_province = {
+					limit = {
+						owned_by = ROOT
+						development = 15
+						has_terrain = cavern
+						NOT = { has_province_modifier = DA_Eternity_Clock_province }
+						NOT = { province_id = event_target:DA_TVR_clock_site_1 }
+					}
+					save_event_target_as = DA_TVR_clock_site_2
+				}
+			}
+			if = {
+				limit = { has_saved_event_target = DA_TVR_clock_site_2 }
+				random_core_province = {
+					limit = {
+						owned_by = ROOT
+						development = 15
+						has_terrain = cavern
+						NOT = { has_province_modifier = DA_Eternity_Clock_province }
+						NOT = { province_id = event_target:DA_TVR_clock_site_1 }
+						NOT = { province_id = event_target:DA_TVR_clock_site_2 }
+					}
+					save_event_target_as = DA_TVR_clock_site_3
+				}
 			}
 		}
 	}
 	option = {
-		name = "DA_Hold_Gor_Vazumbrog.300.a"
-		goto = DA_buildable_province1
+		name = "DA_Hold_Gor_Vazumbrog.300.a"		# the first site
+		trigger = {
+			has_saved_event_target = DA_TVR_clock_site_1
+		}
+		goto = DA_TVR_clock_site_1
 		custom_tooltip = DA_Hold_Gor_Vazumbrog.300.a.tt
-		event_target:DA_buildable_province1 = {
-			add_permanent_province_modifier = {
-				name = DA_Eternity_Clock_province
-				duration = -1
-			}
-			hidden_effect = {
-				province_event = {
-					id = DA_Hold_Gor_Vazumbrog.301
-					days = 1825
-					random = 1825
-				}
-			}
+		event_target:DA_TVR_clock_site_1 = {
+			DA_TVR_install_clock = yes
 		}
 	}
 	option = {
-		name = "DA_Hold_Gor_Vazumbrog.300.b"
-		goto = DA_buildable_province1
+		name = "DA_Hold_Gor_Vazumbrog.300.e"		# the second site
+		trigger = {
+			has_saved_event_target = DA_TVR_clock_site_2
+		}
+		goto = DA_TVR_clock_site_2
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.300.a.tt
+		event_target:DA_TVR_clock_site_2 = {
+			DA_TVR_install_clock = yes
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.300.f"		# the third site
+		trigger = {
+			has_saved_event_target = DA_TVR_clock_site_3
+		}
+		goto = DA_TVR_clock_site_3
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.300.a.tt
+		event_target:DA_TVR_clock_site_3 = {
+			DA_TVR_install_clock = yes
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.300.b"		# leave it switched off
 		custom_tooltip = DA_Hold_Gor_Vazumbrog.300.b.tt
 	}
 }
@@ -481,6 +540,7 @@ province_event = {
 		hidden_effect = {
 			4217 = {
 				set_province_flag = DA_Titanium_Vault_Relic.Eternity_Clock_sealed
+				clr_province_flag = DA_Titanium_Vault_Relic.Eternity_Clock_running
 			}
 		}
 	}
@@ -498,6 +558,12 @@ province_event = {
 	option = {
 		name = "DA_Hold_Gor_Vazumbrog.303.a"		# a volunteer goes in
 		custom_tooltip = DA_Eternity_Clock_finale_tt
+		if = {
+			limit = {
+				owner = { has_country_modifier = DA_Wardens_Tether_Held }
+			}
+			custom_tooltip = DA_TVR_tether_holds_clock_tt
+		}
 		hidden_effect = {
 			random_list = {
 				1 = {
@@ -507,6 +573,10 @@ province_event = {
 					}
 				}
 				1 = {
+					modifier = {
+						factor = 0
+						owner = { has_country_modifier = DA_Wardens_Tether_Held }
+					}
 					province_event = {
 						id = DA_Hold_Gor_Vazumbrog.305
 						days = 10
@@ -530,7 +600,16 @@ province_event = {
 		}
 		custom_tooltip = DA_Eternity_Clock_finale_tt
 		custom_tooltip = DA_Eternity_Clock_finale_ruler_tt
+		if = {
+			limit = {
+				owner = { has_country_modifier = DA_Wardens_Tether_Held }
+			}
+			custom_tooltip = DA_TVR_tether_holds_clock_tt
+		}
 		hidden_effect = {
+			owner = {
+				set_ruler_flag = DA_Eternity_Clock_went_in
+			}
 			random_list = {
 				1 = {
 					province_event = {
@@ -539,6 +618,10 @@ province_event = {
 					}
 				}
 				1 = {
+					modifier = {
+						factor = 0
+						owner = { has_country_modifier = DA_Wardens_Tether_Held }
+					}
 					province_event = {
 						id = DA_Hold_Gor_Vazumbrog.305
 						days = 10
@@ -605,9 +688,6 @@ province_event = {
 					}
 				}
 			}
-			owner = {
-				set_country_flag = DA_Eternity_Clock_ruler_goes
-			}
 		}
 	}
 }
@@ -622,6 +702,7 @@ province_event = {
 		name = "DA_Hold_Gor_Vazumbrog.304.a"
 		trigger = {
 			owner = {
+				NOT = { has_ruler_flag = DA_Eternity_Clock_went_in }
 				NOT = { has_country_flag = DA_Eternity_Clock_ruler_goes }
 			}
 		}
@@ -643,7 +724,10 @@ province_event = {
 		name = "DA_Hold_Gor_Vazumbrog.304.b"
 		trigger = {
 			owner = {
-				has_country_flag = DA_Eternity_Clock_ruler_goes
+				OR = {
+					has_ruler_flag = DA_Eternity_Clock_went_in
+					has_country_flag = DA_Eternity_Clock_ruler_goes
+				}
 			}
 		}
 		owner = {
@@ -667,6 +751,10 @@ province_event = {
 		hidden_effect = {
 			owner = {
 				clr_country_flag = DA_Eternity_Clock_ruler_goes
+				clr_ruler_flag = DA_Eternity_Clock_went_in
+			}
+			4217 = {
+				clr_province_flag = DA_Titanium_Vault_Relic.Eternity_Clock_running
 			}
 		}
 	}
@@ -682,6 +770,7 @@ province_event = {
 		name = "DA_Hold_Gor_Vazumbrog.305.a"
 		trigger = {
 			owner = {
+				NOT = { has_ruler_flag = DA_Eternity_Clock_went_in }
 				NOT = { has_country_flag = DA_Eternity_Clock_ruler_goes }
 			}
 		}
@@ -703,7 +792,10 @@ province_event = {
 		name = "DA_Hold_Gor_Vazumbrog.305.b"
 		trigger = {
 			owner = {
-				has_country_flag = DA_Eternity_Clock_ruler_goes
+				OR = {
+					has_ruler_flag = DA_Eternity_Clock_went_in
+					has_country_flag = DA_Eternity_Clock_ruler_goes
+				}
 			}
 		}
 		owner = {
@@ -727,6 +819,10 @@ province_event = {
 		hidden_effect = {
 			owner = {
 				clr_country_flag = DA_Eternity_Clock_ruler_goes
+				clr_ruler_flag = DA_Eternity_Clock_went_in
+			}
+			4217 = {
+				clr_province_flag = DA_Titanium_Vault_Relic.Eternity_Clock_running
 			}
 		}
 	}
@@ -742,11 +838,16 @@ province_event = {
 		name = "DA_Hold_Gor_Vazumbrog.306.a"
 		trigger = {
 			owner = {
+				NOT = { has_ruler_flag = DA_Eternity_Clock_went_in }
 				NOT = { has_country_flag = DA_Eternity_Clock_ruler_goes }
 			}
 		}
 		custom_tooltip = DA_Hold_Gor_Vazumbrog.306.a.tt
 		remove_province_modifier = DA_Eternity_Clock_province
+		add_permanent_province_modifier = {
+			name = DA_Eternity_Clock_attuned
+			duration = -1
+		}
 		hidden_effect = {
 			4217 = {
 				set_province_flag = DA_Titanium_Vault_Relic.Eternity_Clock_sealed
@@ -757,7 +858,10 @@ province_event = {
 		name = "DA_Hold_Gor_Vazumbrog.306.b"
 		trigger = {
 			owner = {
-				has_country_flag = DA_Eternity_Clock_ruler_goes
+				OR = {
+					has_ruler_flag = DA_Eternity_Clock_went_in
+					has_country_flag = DA_Eternity_Clock_ruler_goes
+				}
 			}
 		}
 		custom_tooltip = DA_Hold_Gor_Vazumbrog.306.b.tt
@@ -797,6 +901,10 @@ province_event = {
 		hidden_effect = {
 			owner = {
 				clr_country_flag = DA_Eternity_Clock_ruler_goes
+				clr_ruler_flag = DA_Eternity_Clock_went_in
+			}
+			4217 = {
+				clr_province_flag = DA_Titanium_Vault_Relic.Eternity_Clock_running
 			}
 		}
 	}
@@ -820,8 +928,8 @@ province_event = {
 		}
 	}
 }
-# Hidden roll for the Reliquary button. A random_list inside a button effect gives the
-# same result every time, so the button fires this event and the event rolls.
+# The roll after the masons have chosen (.308). A random_list inside a button effect gives the
+# same result every time, so the roll stays in this hidden event.
 country_event = {
 	id = DA_Hold_Gor_Vazumbrog.309 				# The Earthshaper Sphere, hidden roll
 	title = "DA_Hold_Gor_Vazumbrog.310.t"
@@ -834,6 +942,14 @@ country_event = {
 	immediate = {
 		random_list = {
 			3 = {
+				modifier = {
+					factor = 1.34
+					has_country_flag = DA_TVR_sphere_careful
+				}
+				modifier = {
+					factor = 2
+					has_ruler_flag = transmutation_3
+				}
 				country_event = {
 					id = DA_Hold_Gor_Vazumbrog.310
 				}
@@ -844,20 +960,37 @@ country_event = {
 				}
 			}
 			3 = {
+				modifier = {
+					factor = 0.67
+					has_country_flag = DA_TVR_sphere_careful
+				}
+				modifier = {
+					factor = 0.5
+					DA_TVR_has_kolgrims_lens = yes
+				}
 				country_event = {
 					id = DA_Hold_Gor_Vazumbrog.312
 				}
 			}
 			1 = {
+				modifier = {
+					factor = 0
+					has_country_flag = DA_TVR_sphere_careful
+				}
+				modifier = {
+					factor = 0
+					DA_TVR_vordin_helps = yes
+				}
 				country_event = {
 					id = DA_Hold_Gor_Vazumbrog.313
 				}
 			}
 		}
+		clr_country_flag = DA_TVR_sphere_careful
 	}
 	option = { name = "DA_Hold_Gor_Vazumbrog.310.t" }	# a hidden event without one is noted at every start
 }
-# The four outcomes. The cooldown is applied by the Reliquary button.
+# The four outcomes, on the cavern chosen in .307 (province flag DA_TVR_sphere_target).
 country_event = {
 	id = DA_Hold_Gor_Vazumbrog.310 				# The Earthshaper Sphere, great success
 	title = "DA_Hold_Gor_Vazumbrog.310.t"
@@ -869,8 +1002,7 @@ country_event = {
 		hidden_effect = {
 			random_owned_province = {
 				limit = {
-					has_terrain = cavern
-					NOT = { development = 15 }
+					has_province_flag = DA_TVR_sphere_target
 				}
 				save_event_target_as = DA_buildable_province1
 			}
@@ -885,6 +1017,14 @@ country_event = {
 			add_base_manpower = 1
 		}
 	}
+	after = {
+		hidden_effect = {
+			every_owned_province = {
+				limit = { has_province_flag = DA_TVR_sphere_target }
+				clr_province_flag = DA_TVR_sphere_target
+			}
+		}
+	}
 }
 country_event = {
 	id = DA_Hold_Gor_Vazumbrog.311 				# The Earthshaper Sphere, success
@@ -897,8 +1037,7 @@ country_event = {
 		hidden_effect = {
 			random_owned_province = {
 				limit = {
-					has_terrain = cavern
-					NOT = { development = 15 }
+					has_province_flag = DA_TVR_sphere_target
 				}
 				save_event_target_as = DA_buildable_province1
 			}
@@ -910,7 +1049,14 @@ country_event = {
 		event_target:DA_buildable_province1 = {
 			add_base_tax = 1
 			add_base_production = 2
-			add_devastation = 5
+		}
+	}
+	after = {
+		hidden_effect = {
+			every_owned_province = {
+				limit = { has_province_flag = DA_TVR_sphere_target }
+				clr_province_flag = DA_TVR_sphere_target
+			}
 		}
 	}
 }
@@ -925,8 +1071,7 @@ country_event = {
 		hidden_effect = {
 			random_owned_province = {
 				limit = {
-					has_terrain = cavern
-					NOT = { development = 15 }
+					has_province_flag = DA_TVR_sphere_target
 				}
 				save_event_target_as = DA_buildable_province1
 			}
@@ -942,6 +1087,14 @@ country_event = {
 			add_devastation = 25
 		}
 	}
+	after = {
+		hidden_effect = {
+			every_owned_province = {
+				limit = { has_province_flag = DA_TVR_sphere_target }
+				clr_province_flag = DA_TVR_sphere_target
+			}
+		}
+	}
 }
 country_event = {
 	id = DA_Hold_Gor_Vazumbrog.313 				# The Earthshaper Sphere, broken earth: the Sphere is lost
@@ -954,8 +1107,7 @@ country_event = {
 		hidden_effect = {
 			random_owned_province = {
 				limit = {
-					has_terrain = cavern
-					NOT = { development = 15 }
+					has_province_flag = DA_TVR_sphere_target
 				}
 				save_event_target_as = DA_buildable_province1
 			}
@@ -980,6 +1132,14 @@ country_event = {
 				set_province_flag = DA_Titanium_Vault_Relic.Earthshaper_Sphere_sealed
 			}
 			remove_country_modifier = DA_Titanium_Vault_Earthshaper_Sphere_CD
+		}
+	}
+	after = {
+		hidden_effect = {
+			every_owned_province = {
+				limit = { has_province_flag = DA_TVR_sphere_target }
+				clr_province_flag = DA_TVR_sphere_target
+			}
 		}
 	}
 }
@@ -1035,15 +1195,35 @@ country_event = {
 		has_country_modifier = DA_Codex_of_Infinite_Tactics_Modifier
 	}
 	immediate = {
-		hidden_effect = { random_owned_province = { save_event_target_as = DA_TV_codex_rebels } }
+		hidden_effect = { capital_scope = { save_event_target_as = DA_TV_codex_rebels } }
 	}
 	option = {
-		name = "DA_Hold_Gor_Vazumbrog.321.a"
+		name = "DA_Hold_Gor_Vazumbrog.321.a"		# let them march, and fight them
 		goto = DA_TV_codex_rebels
 		event_target:DA_TV_codex_rebels = {
 			spawn_rebels = {
 				size = 6
 				type = noble_rebels
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.321.b"		# purge the staff
+		goto = DA_TV_codex_rebels
+		add_army_tradition = -15
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.321.b.tt
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.321.c"		# close the Codex
+		goto = DA_TV_codex_rebels
+		custom_tooltip = DA_Codex_of_Infinite_Tactics_close_tt
+		remove_country_modifier = DA_Codex_of_Infinite_Tactics_Modifier
+		custom_tooltip = DA_CD_10_tt
+		hidden_effect = {
+			remove_country_modifier = DA_Codex_of_Infinite_Tactics_CD
+			add_country_modifier = {
+				name = DA_Codex_of_Infinite_Tactics_CD
+				duration = 3650
 			}
 		}
 	}
@@ -1095,15 +1275,36 @@ country_event = {
 		has_country_modifier = DA_Crown_of_Dominion_Modifier
 	}
 	immediate = {
-		hidden_effect = { random_owned_province = { save_event_target_as = DA_TV_crown_rebels } }
+		hidden_effect = { capital_scope = { save_event_target_as = DA_TV_crown_rebels } }
 	}
 	option = {
-		name = "DA_Hold_Gor_Vazumbrog.331.a"
+		name = "DA_Hold_Gor_Vazumbrog.331.a"		# they will come round
 		goto = DA_TV_crown_rebels
 		event_target:DA_TV_crown_rebels = {
 			spawn_rebels = {
 				size = 6
 				type = noble_rebels
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.331.b"		# release them from it
+		goto = DA_TV_crown_rebels
+		add_absolutism = -10
+		add_stability = -1
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.331.b.tt
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.331.c"		# take the Crown off
+		goto = DA_TV_crown_rebels
+		custom_tooltip = DA_Crown_of_Dominion_close_tt
+		remove_country_modifier = DA_Crown_of_Dominion_Modifier
+		custom_tooltip = DA_CD_10_tt
+		hidden_effect = {
+			remove_country_modifier = DA_Crown_of_Dominion_CD
+			add_country_modifier = {
+				name = DA_Crown_of_Dominion_CD
+				duration = 3650
 			}
 		}
 	}
@@ -1128,14 +1329,14 @@ province_event = {
 	}
 }
 country_event = {
-	id = DA_Hold_Gor_Vazumbrog.340 				# RuneGold Cache, sell it or keep it
+	id = DA_Hold_Gor_Vazumbrog.340 				# RuneGold Cache, sell it, have it read, or keep it
 	title = "DA_Hold_Gor_Vazumbrog.340.t"
 	desc = "DA_Hold_Gor_Vazumbrog.340.d"
 	picture = INVENTION_eventPicture
 
 	is_triggered_only = yes
 	option = {
-		name = "DA_Hold_Gor_Vazumbrog.340.a"
+		name = "DA_Hold_Gor_Vazumbrog.340.a"		# sell every coin
 		goto = 4217
 		custom_tooltip = DA_Hold_Gor_Vazumbrog.340.a.tt
 		add_years_of_income = 5
@@ -1152,7 +1353,62 @@ country_event = {
 		}
 	}
 	option = {
-		name = "DA_Hold_Gor_Vazumbrog.340.b"
+		name = "DA_Hold_Gor_Vazumbrog.340.c_lens"	# have the runes read through Kolgrim's Lens: a year, nothing spent
+		goto = 4217
+		trigger = {
+			DA_TVR_has_kolgrims_lens = yes
+		}
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.340.c_lens.tt
+		hidden_effect = {
+			4217 = {
+				set_province_flag = DA_TVR_runegold_reading
+			}
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.342
+				days = 365
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.340.c"		# have the runes read: 3 ADK, three years
+		goto = 4217
+		trigger = {
+			NOT = { DA_TVR_has_kolgrims_lens = yes }
+			check_variable = {
+				which = ancientDwarvenKnowledge
+				value = 3
+			}
+		}
+		custom_tooltip = DA_Cost_3_ADK
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.340.c.tt
+		hidden_effect = {
+			subtract_variable = { ancientDwarvenKnowledge = 3 }
+			4217 = {
+				set_province_flag = DA_TVR_runegold_reading
+			}
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.342
+				days = 1095
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.340.c_fake"	# shown instead of .c without 3 ADK; it does nothing
+		goto = 4217
+		trigger = {
+			NOT = { DA_TVR_has_kolgrims_lens = yes }
+			NOT = {
+				check_variable = {
+					which = ancientDwarvenKnowledge
+					value = 3
+				}
+			}
+		}
+		custom_tooltip = DA_TVR_missing_3_adk_tt
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.340.c.tt
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.340.b"		# leave them in their chests
 		goto = 4217
 		custom_tooltip = DA_Hold_Gor_Vazumbrog.340.b.tt
 	}
@@ -1189,6 +1445,7 @@ province_event = {
 		hidden_effect = {
 			set_province_flag = DA_Titanium_Vault_Relic.Algorithm_of_Eternity
 			owner = {
+				set_country_flag = DA_TVR_vordin_at_work
 				country_event = {
 					id = DA_Hold_Gor_Vazumbrog.350
 					days = 30
@@ -1199,6 +1456,9 @@ province_event = {
 	option = {
 		name = "DA_Hold_Gor_Vazumbrog.35.b"
 		custom_tooltip = DA_Hold_Gor_Vazumbrog.35.b.tt
+		owner = {
+			add_stability = 1
+		}
 		hidden_effect = {
 			set_province_flag = DA_Titanium_Vault_Relic.Algorithm_of_Eternity
 			set_province_flag = DA_Titanium_Vault_Relic.Algorithm_of_Eternity_sealed
@@ -1261,7 +1521,7 @@ country_event = {
 	}
 }
 country_event = {
-	id = DA_Hold_Gor_Vazumbrog.353 				# Algorithm of Eternity, the last step
+	id = DA_Hold_Gor_Vazumbrog.353 				# Algorithm of Eternity, the last step: let the day come, or forbid it
 	title = "DA_Hold_Gor_Vazumbrog.353.t"
 	desc = "DA_Hold_Gor_Vazumbrog.353.d"
 	picture = ADVISOR_eventPicture
@@ -1274,6 +1534,22 @@ country_event = {
 				id = DA_Hold_Gor_Vazumbrog.354
 				days = 120
 				random = 120
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.353.b"		# forbid it: Vordin's Notes now, and the tablet sealed
+		goto = 4217
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.353.b.tt
+		add_country_modifier = {
+			name = DA_Vordin_Notes
+			duration = -1
+		}
+		hidden_effect = {
+			clr_country_flag = DA_TVR_vordin_at_work
+			4217 = {
+				set_province_flag = DA_Titanium_Vault_Relic.Algorithm_of_Eternity_sealed
+				set_province_flag = DA_TVR_vordin_notes
 			}
 		}
 	}
@@ -1314,31 +1590,58 @@ country_event = {
 	}
 }
 country_event = {
-	id = DA_Hold_Gor_Vazumbrog.356 				# Algorithm of Eternity, sealed
+	id = DA_Hold_Gor_Vazumbrog.356 				# Algorithm of Eternity, sealed in, or among us
 	title = "DA_Hold_Gor_Vazumbrog.356.t"
 	desc = "DA_Hold_Gor_Vazumbrog.356.d"
 	picture = GREAT_BUILDING_eventPicture
 
 	is_triggered_only = yes
 	option = {
-		name = "DA_Hold_Gor_Vazumbrog.356.a"
+		name = "DA_Hold_Gor_Vazumbrog.356.a"		# seal them in: the vault may speak in fifty years
+		goto = 4217
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.356.a.tt
 		hidden_effect = {
+			clr_country_flag = DA_TVR_vordin_at_work
+			4217 = {
+				set_province_flag = DA_TVR_vordin_sealed_in
+			}
 			country_event = {
-				id = DA_Hold_Gor_Vazumbrog.357
-				days = 36500
+				id = DA_Hold_Gor_Vazumbrog.359
+				days = 18250
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.356.b"		# let them stay among us: the insight now, the lost hours with it
+		goto = 4217
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.356.b.tt
+		add_country_modifier = {
+			name = DA_Vordin_Insights
+			duration = -1
+		}
+		hidden_effect = {
+			set_country_flag = DA_TVR_vordin_among_us
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.358
+				days = 1825
+				random = 1825
 			}
 		}
 	}
 }
 country_event = {
-	id = DA_Hold_Gor_Vazumbrog.357 				# Algorithm of Eternity, a hundred years later
+	id = DA_Hold_Gor_Vazumbrog.357 				# Algorithm of Eternity, the vault speaks (fifty years after the sealing)
 	title = "DA_Hold_Gor_Vazumbrog.357.t"
 	desc = "DA_Hold_Gor_Vazumbrog.357.d"
 	picture = ADVISOR_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		owns = 4217
+	}
 	option = {
 		name = "DA_Hold_Gor_Vazumbrog.357.a"
+		goto = 4217
 		add_country_modifier = {
 			name = DA_Vordin_Insights
 			duration = -1
@@ -1346,7 +1649,13 @@ country_event = {
 	}
 	option = {
 		name = "DA_Hold_Gor_Vazumbrog.357.b"
+		goto = 4217
 		custom_tooltip = DA_Hold_Gor_Vazumbrog.357.b.tt
+		hidden_effect = {
+			4217 = {
+				set_province_flag = DA_TVR_vordin_refused
+			}
+		}
 	}
 }
 
@@ -1399,6 +1708,7 @@ country_event = {
 				duration = -1
 			}
 			hidden_effect = {
+				set_province_flag = DA_TVR_journal_hold
 				province_event = {
 					id = DA_Hold_Gor_Vazumbrog.361
 					days = 90
@@ -1408,6 +1718,11 @@ country_event = {
 		hidden_effect = {
 			4217 = {
 				set_province_flag = DA_Titanium_Vault_Relic.Half_Burned_Journal_sealed
+			}
+			set_country_flag = DA_TVR_journal_sent
+			country_event = {				# every month until the council (.363): is the hold still ours?
+				id = DA_Hold_Gor_Vazumbrog.368
+				days = 30
 			}
 		}
 	}
@@ -1424,6 +1739,14 @@ province_event = {
 	picture = CAVE_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		owner = {					# the expedition is the sender's (a save from before 21 November has no flag)
+			OR = {
+				has_country_flag = DA_TVR_journal_sent
+				owns = 4217
+			}
+		}
+	}
 	option = {
 		name = "DA_Hold_Gor_Vazumbrog.361.a"
 		hidden_effect = {
@@ -1441,6 +1764,14 @@ province_event = {
 	picture = CAVE_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		owner = {
+			OR = {
+				has_country_flag = DA_TVR_journal_sent
+				owns = 4217
+			}
+		}
+	}
 	option = {
 		name = "DA_Hold_Gor_Vazumbrog.362.a"
 		hidden_effect = {
@@ -1466,11 +1797,17 @@ country_event = {
 		name = "DA_Hold_Gor_Vazumbrog.363.a"		# leave it sealed
 		goto = DA_TV_journal_gate
 		custom_tooltip = DA_Hold_Gor_Vazumbrog.363.a.tt
+		DA_gain_adk_effect = { add = 3 }
 		random_owned_province = {
 			limit = {
 				has_province_modifier = DA_Half_Burned_Journal_Expedition
 			}
 			remove_province_modifier = DA_Half_Burned_Journal_Expedition
+		}
+		hidden_effect = {
+			4217 = {
+				set_province_flag = DA_TVR_journal_collapsed
+			}
 		}
 	}
 	option = {
@@ -1495,6 +1832,15 @@ country_event = {
 			add_permanent_province_modifier = {
 				name = DA_Gate_study_and_exploitation
 				duration = -1
+			}
+		}
+	}
+	after = {
+		hidden_effect = {
+			clr_country_flag = DA_TVR_journal_sent
+			every_owned_province = {
+				limit = { has_province_flag = DA_TVR_journal_hold }
+				clr_province_flag = DA_TVR_journal_hold
 			}
 		}
 	}
@@ -1542,7 +1888,6 @@ country_event = {
 				name = DA_Gate_primeval_serpentspine
 				duration = -1
 			}
-			set_province_flag = fallen_diggy_3
 		}
 		hidden_effect = {
 			country_event = {
@@ -1552,6 +1897,10 @@ country_event = {
 		}
 	}
 }
+# The road on the far side is kept clear by someone: they come up it 5 to 15 years later (.367,
+# queued by DA_TVR_yearly_effect once a gate stands open). The Anbennar flags this event used to set
+# (onyx_hall_start, fallen_invasion_ready, fallen_diggy_3) are gone: they blocked Anbennar's Great
+# Excavation for every country and only half-started its Fallen Dwarf disaster.
 country_event = {
 	id = DA_Hold_Gor_Vazumbrog.366 				# Half-Burned Journal, a road both ways
 	title = "DA_Hold_Gor_Vazumbrog.366.t"
@@ -1565,8 +1914,7 @@ country_event = {
 	option = {
 		name = "DA_Hold_Gor_Vazumbrog.366.a"
 		goto = DA_TV_journal_gate
-		hidden_effect = { set_global_flag = onyx_hall_start }
-		set_country_flag = fallen_invasion_ready
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.366.a.tt
 		random_owned_province = {
 			limit = {
 				has_province_modifier = DA_Gate_primeval_serpentspine
@@ -1574,7 +1922,6 @@ country_event = {
 			add_base_tax = 3
 			add_base_production = 5
 			add_base_manpower = 3
-			set_province_flag = fallen_diggy_3
 		}
 	}
 }
@@ -1584,7 +1931,7 @@ country_event = {
 # The ingots are counted in the province variable DA_Aetherium_Lingots of 4217.
 
 province_event = {
-	id = DA_Hold_Gor_Vazumbrog.37 				# Aetherium Ingots, found (can be found again)
+	id = DA_Hold_Gor_Vazumbrog.37 				# Aetherium Ingots, found (can be found again): 3 at the Abyss, 2 at the Deep
 	title = "DA_Hold_Gor_Vazumbrog.37.t"
 	desc = "DA_Hold_Gor_Vazumbrog.37.d"
 	picture = FORGE_eventPicture
@@ -1593,18 +1940,35 @@ province_event = {
 	option = {
 		name = "DA_Hold_Gor_Vazumbrog.37.a"
 		custom_tooltip = DA_Titanium_Vault_Relic.New_relic.tt
-		custom_tooltip = DA_Titanium_Vault_Relic.Aetherium_Lingots_2.tt
-		hidden_effect = {
-			change_variable = {
-				which = DA_Aetherium_Lingots
-				value = 2
+		if = {
+			limit = {
+				has_province_flag = DA_TVR_relic_from_abyss
 			}
+			custom_tooltip = DA_Titanium_Vault_Relic.Aetherium_Lingots_3.tt
+			hidden_effect = {
+				change_variable = {
+					which = DA_Aetherium_Lingots
+					value = 3
+				}
+			}
+		}
+		else = {
+			custom_tooltip = DA_Titanium_Vault_Relic.Aetherium_Lingots_2.tt
+			hidden_effect = {
+				change_variable = {
+					which = DA_Aetherium_Lingots
+					value = 2
+				}
+			}
+		}
+		hidden_effect = {
 			set_province_flag = DA_Titanium_Vault_Relic.Aetherium_Lingots
+			clr_province_flag = DA_TVR_relic_from_abyss
 		}
 	}
 }
 country_event = {
-	id = DA_Hold_Gor_Vazumbrog.370 				# Aetherium Ingots, sell one or study ten
+	id = DA_Hold_Gor_Vazumbrog.370 				# Aetherium Ingots: sell one, draw one into wire, or study ten
 	title = "DA_Hold_Gor_Vazumbrog.370.t"
 	desc = "DA_Hold_Gor_Vazumbrog.370.d"
 	picture = FORGE_eventPicture
@@ -1633,6 +1997,32 @@ country_event = {
 		add_inflation = 2
 	}
 	option = {
+		name = "DA_Hold_Gor_Vazumbrog.370.w"		# draw one into wire: 8 Arcane Metals
+		goto = 4217
+		trigger = {
+			4217 = {
+				check_variable = {
+					which = DA_Aetherium_Lingots
+					value = 1
+				}
+			}
+		}
+		custom_tooltip = DA_TVR_spend_aetherium_ingot_tt
+		custom_tooltip = DA_TVR_aetherium_wire_tt
+		hidden_effect = {
+			4217 = {
+				subtract_variable = {
+					which = DA_Aetherium_Lingots
+					value = 1
+				}
+			}
+			change_variable = {
+				which = DA_arcane_metal_total
+				value = 8
+			}
+		}
+	}
+	option = {
 		name = "DA_Hold_Gor_Vazumbrog.370.b_fake"	# shown instead of .b while we have fewer than 10 ingots; it does nothing
 		goto = 4217
 		trigger = {
@@ -1651,7 +2041,7 @@ country_event = {
 		custom_tooltip = DA_Hold_Gor_Vazumbrog.370.b.tt
 	}
 	option = {
-		name = "DA_Hold_Gor_Vazumbrog.370.b"
+		name = "DA_Hold_Gor_Vazumbrog.370.b"		# the first study
 		goto = 4217
 		trigger = {
 			4217 = {
@@ -1672,9 +2062,79 @@ country_event = {
 				}
 			}
 			set_country_flag = DA_Aetherium_study_in_progress
-			country_event = {
-				id = DA_Hold_Gor_Vazumbrog.371
-				days = 3650
+			if = {
+				limit = {
+					4217 = { has_province_modifier = DA_Stormcage_Forge }
+				}
+				country_event = {
+					id = DA_Hold_Gor_Vazumbrog.371
+					days = 1825
+				}
+			}
+			else = {
+				country_event = {
+					id = DA_Hold_Gor_Vazumbrog.371
+					days = 3650
+				}
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.370.b2_fake"	# shown instead of .b2 while we have fewer than 10 ingots; it does nothing
+		goto = 4217
+		trigger = {
+			4217 = {
+				NOT = {
+					check_variable = {
+						which = DA_Aetherium_Lingots
+						value = 10
+					}
+				}
+			}
+			has_country_modifier = DA_Aetherium_Lingots_researched
+			NOT = { has_country_modifier = DA_Aetherium_Lingots_researched_2 }
+			NOT = { has_country_flag = DA_Aetherium_study_in_progress }
+		}
+		custom_tooltip = DA_missing_10_aetherium_lingots_tt
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.370.b2.tt
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.370.b2"		# the second study
+		goto = 4217
+		trigger = {
+			4217 = {
+				check_variable = {
+					which = DA_Aetherium_Lingots
+					value = 10
+				}
+			}
+			has_country_modifier = DA_Aetherium_Lingots_researched
+			NOT = { has_country_modifier = DA_Aetherium_Lingots_researched_2 }
+			NOT = { has_country_flag = DA_Aetherium_study_in_progress }
+		}
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.370.b2.tt
+		hidden_effect = {
+			4217 = {
+				subtract_variable = {
+					which = DA_Aetherium_Lingots
+					value = 10
+				}
+			}
+			set_country_flag = DA_Aetherium_study_in_progress
+			if = {
+				limit = {
+					4217 = { has_province_modifier = DA_Stormcage_Forge }
+				}
+				country_event = {
+					id = DA_Hold_Gor_Vazumbrog.372
+					days = 1825
+				}
+			}
+			else = {
+				country_event = {
+					id = DA_Hold_Gor_Vazumbrog.372
+					days = 3650
+				}
 			}
 		}
 	}
@@ -1709,7 +2169,7 @@ country_event = {
 # The engine can still pick these traits too when the ruler gains a personality (their ruler_allow).
 
 province_event = {
-	id = DA_Hold_Gor_Vazumbrog.38 				# The Runic Heart, found
+	id = DA_Hold_Gor_Vazumbrog.38 				# The Runic Heart, found: bring it up, or seal it where it lies
 	title = "DA_Hold_Gor_Vazumbrog.38.t"
 	desc = "DA_Hold_Gor_Vazumbrog.38.d"
 	picture = INVENTION_eventPicture
@@ -1722,7 +2182,21 @@ province_event = {
 			set_province_flag = DA_Titanium_Vault_Relic.Runic_Heart
 		}
 	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.38.b"
+		custom_tooltip = DA_TVR_heart_sealed_tt
+		owner = {
+			add_stability = 1
+		}
+		hidden_effect = {
+			set_province_flag = DA_Titanium_Vault_Relic.Runic_Heart
+			set_province_flag = DA_Titanium_Vault_Relic.Runic_Heart_sealed
+		}
+	}
 }
+# One bearer at a time: the operation sets DA_Runic_Heart_has_bearer; when the bearer is no longer
+# on the throne, DA_TVR_yearly_effect sends .382 (take the Heart back, or bury it).
+# With Kolgrim's Lens the first change is rolled when this event opens, kept until it is used, and shown.
 country_event = {
 	id = DA_Hold_Gor_Vazumbrog.380 				# The Runic Heart, the operation
 	title = "DA_Hold_Gor_Vazumbrog.380.t"
@@ -1730,15 +2204,35 @@ country_event = {
 	picture = INVENTION_eventPicture
 
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					DA_TVR_has_kolgrims_lens = yes
+					NOT = { has_country_flag = DA_Runic_Heart_foreseen }
+				}
+				DA_TVR_heart_roll = yes
+				set_country_flag = DA_Runic_Heart_foreseen
+			}
+		}
+	}
 	option = {
 		name = "DA_Hold_Gor_Vazumbrog.380.a"
 		trigger = {
 			has_regency = no
 		}
-		set_ruler_flag = DA_Titanium_Vault_Relic.Runic_Heart_in_use
 		custom_tooltip = DA_Titanium_Vault_Relic.Runic_Heart_fusion_tt
+		custom_tooltip = DA_TVR_heart_odds_tt
+		if = {
+			limit = {
+				has_country_flag = DA_Runic_Heart_foreseen
+			}
+			custom_tooltip = DA_TVR_heart_foreseen_tt
+		}
 		hidden_effect = {
-			DA_clear_ruler_personalities = yes
+			set_ruler_flag = DA_Titanium_Vault_Relic.Runic_Heart_in_use
+			set_country_flag = DA_Runic_Heart_has_bearer
+			DA_TVR_heart_clear_traits = yes
 			add_ruler_personality = mage_personality
 			set_ruler_flag = initialized_magic_flags
 			recalculate_ruler_mana_regen = yes
@@ -1757,10 +2251,23 @@ country_event = {
 	option = {
 		name = "DA_Hold_Gor_Vazumbrog.380.b"
 	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.380.c"		# seal it for good
+		custom_tooltip = DA_TVR_heart_sealed_tt
+		add_stability = 1
+		hidden_effect = {
+			4217 = {
+				set_province_flag = DA_Titanium_Vault_Relic.Runic_Heart_sealed
+			}
+			clr_country_flag = DA_Runic_Heart_foreseen
+			DA_TVR_heart_clear_gives = yes
+		}
+	}
 }
 # One trait from the Heart. The weights follow the "chance" blocks of the traits: every trait
 # is equally likely, the three weaknesses are ten times as likely for an Incompatible Host,
-# and the two BioMechanical follow-ups need the BioMechanical Body.
+# and the two BioMechanical follow-ups need the BioMechanical Body (DA_TVR_heart_roll).
+# The first one may have been read in advance through Kolgrim's Lens (.380).
 # It does nothing if the ruler who carries the Heart is no longer on the throne.
 country_event = {
 	id = DA_Hold_Gor_Vazumbrog.381 				# The Runic Heart gives and takes
@@ -1774,81 +2281,11 @@ country_event = {
 	}
 	immediate = {
 		hidden_effect = {
-			random_list = {
-				10 = {
-					trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_Arcane_Sight } }
-					set_country_flag = DA_Runic_Heart_gives.Arcane_Sight
+			if = {
+				limit = {
+					NOT = { has_country_flag = DA_Runic_Heart_foreseen }
 				}
-				10 = {
-					trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_Supernatural_Charisma } }
-					set_country_flag = DA_Runic_Heart_gives.Supernatural_Charisma
-				}
-				10 = {
-					trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_Iron_Will } }
-					set_country_flag = DA_Runic_Heart_gives.Iron_Will
-				}
-				10 = {
-					trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_Strategic_Knowledge } }
-					set_country_flag = DA_Runic_Heart_gives.Strategic_Knowledge
-				}
-				10 = {
-					trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_Architectural_Knowledge } }
-					set_country_flag = DA_Runic_Heart_gives.Architectural_Knowledge
-				}
-				10 = {
-					trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_ArcaneTech_Knowledge } }
-					set_country_flag = DA_Runic_Heart_gives.ArcaneTech_Knowledge
-				}
-				10 = {
-					trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_Eternal_Vigilance } }
-					set_country_flag = DA_Runic_Heart_gives.Eternal_Vigilance
-				}
-				10 = {
-					trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_BioMechanical_Body } }
-					set_country_flag = DA_Runic_Heart_gives.BioMechanical_Body
-				}
-				10 = {
-					trigger = {
-						ruler_has_personality = DA_Runic_Heart_Trait_BioMechanical_Body
-						NOT = { ruler_has_personality = DA_Runic_Heart_Trait_BioMechanical_Compatibility }
-					}
-					set_country_flag = DA_Runic_Heart_gives.BioMechanical_Compatibility
-				}
-				10 = {
-					trigger = {
-						ruler_has_personality = DA_Runic_Heart_Trait_BioMechanical_Body
-						NOT = { ruler_has_personality = DA_Runic_Heart_Trait_BioMechanical_Living_Calculator }
-					}
-					set_country_flag = DA_Runic_Heart_gives.BioMechanical_Living_Calculator
-				}
-				10 = {
-					trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_Incompatible_Host } }
-					set_country_flag = DA_Runic_Heart_gives.Incompatible_Host
-				}
-				10 = {
-					trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_Frail_bones } }
-					modifier = {
-						factor = 10
-						ruler_has_personality = DA_Runic_Heart_Trait_Incompatible_Host
-					}
-					set_country_flag = DA_Runic_Heart_gives.Frail_bones
-				}
-				10 = {
-					trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_Chronic_Pain } }
-					modifier = {
-						factor = 10
-						ruler_has_personality = DA_Runic_Heart_Trait_Incompatible_Host
-					}
-					set_country_flag = DA_Runic_Heart_gives.Chronic_Pain
-				}
-				10 = {
-					trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_Vegetative_State } }
-					modifier = {
-						factor = 10
-						ruler_has_personality = DA_Runic_Heart_Trait_Incompatible_Host
-					}
-					set_country_flag = DA_Runic_Heart_gives.Vegetative_State
-				}
+				DA_TVR_heart_roll = yes
 			}
 		}
 	}
@@ -1913,20 +2350,8 @@ country_event = {
 	}
 	after = {
 		hidden_effect = {
-			clr_country_flag = DA_Runic_Heart_gives.Arcane_Sight
-			clr_country_flag = DA_Runic_Heart_gives.Supernatural_Charisma
-			clr_country_flag = DA_Runic_Heart_gives.Iron_Will
-			clr_country_flag = DA_Runic_Heart_gives.Strategic_Knowledge
-			clr_country_flag = DA_Runic_Heart_gives.Architectural_Knowledge
-			clr_country_flag = DA_Runic_Heart_gives.ArcaneTech_Knowledge
-			clr_country_flag = DA_Runic_Heart_gives.Eternal_Vigilance
-			clr_country_flag = DA_Runic_Heart_gives.BioMechanical_Body
-			clr_country_flag = DA_Runic_Heart_gives.BioMechanical_Compatibility
-			clr_country_flag = DA_Runic_Heart_gives.BioMechanical_Living_Calculator
-			clr_country_flag = DA_Runic_Heart_gives.Incompatible_Host
-			clr_country_flag = DA_Runic_Heart_gives.Frail_bones
-			clr_country_flag = DA_Runic_Heart_gives.Chronic_Pain
-			clr_country_flag = DA_Runic_Heart_gives.Vegetative_State
+			DA_TVR_heart_clear_gives = yes
+			clr_country_flag = DA_Runic_Heart_foreseen
 		}
 	}
 }
@@ -2676,6 +3101,8 @@ country_event = {
 
 ##### The Dreaming Bell
 
+# The three Wardens' Instruments can also be repaired with one Aetherium Ingot instead of the
+# 15 materials (option c). The Reliquary buttons 22 to 24 accept either price.
 country_event = {
 	id = DA_Hold_Gor_Vazumbrog.610 				# The Dreaming Bell, repair it
 	title = "DA_Hold_Gor_Vazumbrog.610.t"
@@ -2697,6 +3124,29 @@ country_event = {
 		DA_arcane_metal_spend = {
 			amount = 15
 		}
+		add_treasury = -500
+		DA_Nadir_start_repair = {
+			instrument = Dreaming_Bell
+		}
+		hidden_effect = {
+			4217 = {
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.611
+					days = 365
+				}
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.610.c"		# one Aetherium Ingot instead of the metals
+		goto = 4217
+		trigger = {
+			DA_Nadir_instrument_can_be_repaired = yes
+			4217 = { NOT = { has_province_flag = DA_Nadir_repaired.Dreaming_Bell } }
+			DA_TVR_has_aetherium_ingot = yes
+			treasury = 500
+		}
+		DA_TVR_spend_aetherium_ingot = yes
 		add_treasury = -500
 		DA_Nadir_start_repair = {
 			instrument = Dreaming_Bell
@@ -2795,6 +3245,29 @@ country_event = {
 		DA_enchanted_building_material_spend = {
 			amount = 15
 		}
+		add_treasury = -500
+		DA_Nadir_start_repair = {
+			instrument = Stormcage
+		}
+		hidden_effect = {
+			4217 = {
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.621
+					days = 365
+				}
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.620.c"		# one Aetherium Ingot instead of the materials
+		goto = 4217
+		trigger = {
+			DA_Nadir_instrument_can_be_repaired = yes
+			4217 = { NOT = { has_province_flag = DA_Nadir_repaired.Stormcage } }
+			DA_TVR_has_aetherium_ingot = yes
+			treasury = 500
+		}
+		DA_TVR_spend_aetherium_ingot = yes
 		add_treasury = -500
 		DA_Nadir_start_repair = {
 			instrument = Stormcage
@@ -2925,6 +3398,29 @@ country_event = {
 		}
 	}
 	option = {
+		name = "DA_Hold_Gor_Vazumbrog.630.c"		# one Aetherium Ingot instead of the essence
+		goto = 4217
+		trigger = {
+			DA_Nadir_instrument_can_be_repaired = yes
+			4217 = { NOT = { has_province_flag = DA_Nadir_repaired.Wardens_Tether } }
+			DA_TVR_has_aetherium_ingot = yes
+			treasury = 500
+		}
+		DA_TVR_spend_aetherium_ingot = yes
+		add_treasury = -500
+		DA_Nadir_start_repair = {
+			instrument = Wardens_Tether
+		}
+		hidden_effect = {
+			4217 = {
+				province_event = {
+					id = DA_Hold_Gor_Vazumbrog.631
+					days = 365
+				}
+			}
+		}
+	}
+	option = {
 		name = "DA_Hold_Gor_Vazumbrog.630.b"
 		goto = 4217
 	}
@@ -3004,3 +3500,1243 @@ country_event = {
 }
 
 # END DA_HUNTER_2026_11_10
+
+
+# BEGIN DA_TVR_2026_11_21
+# Titanium Vault: the relics revised, and four new relics in the Reliquary (slots 25 to 28), 21 November 2026.
+# This block is written by "Claude files/tools/apply_titanium_relics_2026-11-21.py";
+# after that first run it is ordinary hand-owned script.
+#
+# Here: the relics put away when the hold is lost (.15); the Sphere's site and way of working (.307, .308);
+# the four-year rolls of the Codex and the Crown (.322, .332); the reading of the RuneGold runes (.342, .343);
+# the lost hours of Vordin and Kolgrim and the vault that may speak (.358, .359); the keepers of the road
+# behind the journal's gate and the lost expedition (.367 to .369); the second Aetherium study (.372);
+# the Heart's bearer gone (.382); Kolgrim's Lens (.39, .390, .391); the Last Warden's Keys (.41, .410);
+# the Mist Censer (.42, .420, .421); the Obsidian Seal (.43, .430).
+# Shared effects and triggers: common/scripted_effects/DA_Titanium_Vault_relic_effects.txt and
+# common/scripted_triggers/DA_Titanium_Vault_relic_triggers.txt. Yearly checks: DA_TVR_yearly_effect.
+
+
+#########################################################
+# The relics stay with the Vault: sent by DA_TVR_yearly_effect when Gor Vazumbrog is no longer ours
+# and a relic is still at work for us.
+
+country_event = {
+	id = DA_Hold_Gor_Vazumbrog.15 				# The Relics Stay with the Vault
+	title = "DA_Hold_Gor_Vazumbrog.15.t"
+	desc = "DA_Hold_Gor_Vazumbrog.15.d"
+	picture = COUNTRY_COLLAPSE_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = { owns = 4217 }
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.15.a"
+		if = {
+			limit = { has_country_modifier = DA_Codex_of_Infinite_Tactics_Modifier }
+			remove_country_modifier = DA_Codex_of_Infinite_Tactics_Modifier
+		}
+		if = {
+			limit = { has_country_modifier = DA_Crown_of_Dominion_Modifier }
+			remove_country_modifier = DA_Crown_of_Dominion_Modifier
+		}
+		if = {
+			limit = { has_country_modifier = DA_Wardens_Tether_Held }
+			remove_country_modifier = DA_Wardens_Tether_Held
+		}
+		if = {
+			limit = { has_country_modifier = DA_Mist_Censer_Lit }
+			remove_country_modifier = DA_Mist_Censer_Lit
+		}
+	}
+}
+
+
+#########################################################
+# The Earthshaper Sphere: the masons choose the cavern (.307), then how to work (.308); the roll is .309.
+
+country_event = {
+	id = DA_Hold_Gor_Vazumbrog.307 				# The Earthshaper Sphere, choosing the ground
+	title = "DA_Hold_Gor_Vazumbrog.307.t"
+	desc = "DA_Hold_Gor_Vazumbrog.307.d"
+	picture = CAVE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			every_owned_province = {				# a site chosen before and never worked
+				limit = { has_province_flag = DA_TVR_sphere_target }
+				clr_province_flag = DA_TVR_sphere_target
+			}
+			random_owned_province = {
+				limit = {
+					has_terrain = cavern
+					NOT = { development = 15 }
+				}
+				save_event_target_as = DA_TVR_sphere_site_1
+			}
+			if = {
+				limit = { has_saved_event_target = DA_TVR_sphere_site_1 }
+				random_owned_province = {
+					limit = {
+						has_terrain = cavern
+						NOT = { development = 15 }
+						NOT = { province_id = event_target:DA_TVR_sphere_site_1 }
+					}
+					save_event_target_as = DA_TVR_sphere_site_2
+				}
+			}
+			if = {
+				limit = { has_saved_event_target = DA_TVR_sphere_site_2 }
+				random_owned_province = {
+					limit = {
+						has_terrain = cavern
+						NOT = { development = 15 }
+						NOT = { province_id = event_target:DA_TVR_sphere_site_1 }
+						NOT = { province_id = event_target:DA_TVR_sphere_site_2 }
+					}
+					save_event_target_as = DA_TVR_sphere_site_3
+				}
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.307.a"
+		trigger = {
+			has_saved_event_target = DA_TVR_sphere_site_1
+		}
+		goto = DA_TVR_sphere_site_1
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.307.tt
+		hidden_effect = {
+			event_target:DA_TVR_sphere_site_1 = {
+				set_province_flag = DA_TVR_sphere_target
+			}
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.308
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.307.b"
+		trigger = {
+			has_saved_event_target = DA_TVR_sphere_site_2
+		}
+		goto = DA_TVR_sphere_site_2
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.307.tt
+		hidden_effect = {
+			event_target:DA_TVR_sphere_site_2 = {
+				set_province_flag = DA_TVR_sphere_target
+			}
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.308
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.307.c"
+		trigger = {
+			has_saved_event_target = DA_TVR_sphere_site_3
+		}
+		goto = DA_TVR_sphere_site_3
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.307.tt
+		hidden_effect = {
+			event_target:DA_TVR_sphere_site_3 = {
+				set_province_flag = DA_TVR_sphere_target
+			}
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.308
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.307.e"		# not now
+	}
+}
+
+country_event = {
+	id = DA_Hold_Gor_Vazumbrog.308 				# The Earthshaper Sphere, how hard to push
+	title = "DA_Hold_Gor_Vazumbrog.308.t"
+	desc = "DA_Hold_Gor_Vazumbrog.308.d"
+	picture = CAVE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			random_owned_province = {
+				limit = {
+					has_province_flag = DA_TVR_sphere_target
+				}
+				save_event_target_as = DA_TVR_sphere_site
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.308.a"		# carefully: 10 Enchanted Building Materials, odds 4 / 5 / 2 / 0
+		goto = DA_TVR_sphere_site
+		trigger = {
+			DA_enchanted_building_material_total_required = {
+				amount = 10
+			}
+		}
+		DA_enchanted_building_material_spend = {
+			amount = 10
+		}
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.308.a.tt
+		if = {
+			limit = { DA_TVR_has_kolgrims_lens = yes }
+			custom_tooltip = DA_TVR_sphere_lens_tt
+		}
+		if = {
+			limit = { has_ruler_flag = transmutation_3 }
+			custom_tooltip = DA_TVR_sphere_mage_tt
+		}
+		custom_tooltip = DA_CD_4_tt
+		hidden_effect = {
+			set_country_flag = DA_TVR_sphere_careful
+			add_country_modifier = {
+				name = DA_Titanium_Vault_Earthshaper_Sphere_CD
+				duration = 1460
+			}
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.309
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.308.a_fake"	# shown instead of .a without the materials; nothing is worked
+		goto = DA_TVR_sphere_site
+		trigger = {
+			NOT = {
+				check_variable = {
+					which = DA_enchanted_building_material_total
+					value = 10
+				}
+			}
+		}
+		custom_tooltip = DA_TVR_missing_10_ebm_tt
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.308.a.tt
+		hidden_effect = {
+			every_owned_province = {
+				limit = { has_province_flag = DA_TVR_sphere_target }
+				clr_province_flag = DA_TVR_sphere_target
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.308.b"		# quickly: today's odds 3 / 5 / 3 / 1
+		goto = DA_TVR_sphere_site
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.308.b.tt
+		if = {
+			limit = { DA_TVR_has_kolgrims_lens = yes }
+			custom_tooltip = DA_TVR_sphere_lens_tt
+		}
+		if = {
+			limit = { has_ruler_flag = transmutation_3 }
+			custom_tooltip = DA_TVR_sphere_mage_tt
+		}
+		if = {
+			limit = { DA_TVR_vordin_helps = yes }
+			custom_tooltip = DA_TVR_sphere_vordin_tt
+		}
+		custom_tooltip = DA_CD_4_tt
+		hidden_effect = {
+			add_country_modifier = {
+				name = DA_Titanium_Vault_Earthshaper_Sphere_CD
+				duration = 1460
+			}
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.309
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.308.c"		# not now
+		hidden_effect = {
+			every_owned_province = {
+				limit = { has_province_flag = DA_TVR_sphere_target }
+				clr_province_flag = DA_TVR_sphere_target
+			}
+		}
+	}
+}
+
+
+#########################################################
+# Codex of Infinite Tactics and Crown of Dominion: the four-year rolls (on_four_year_pulse_4).
+# They used to be random_events of the pulse; as hidden events they can read the realm.
+# While the Dreaming Bell's Quiet lasts, nobody betrays.
+
+country_event = {
+	id = DA_Hold_Gor_Vazumbrog.322 				# Codex of Infinite Tactics, the four-year roll (hidden)
+	title = "DA_Hold_Gor_Vazumbrog.320.t"
+	desc = "DA_Hold_Gor_Vazumbrog.320.d"
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	hidden = yes
+	trigger = {
+		has_country_modifier = DA_Codex_of_Infinite_Tactics_Modifier
+		owns = 4217
+	}
+	immediate = {
+		random_list = {
+			1 = { }
+			1 = {
+				country_event = {
+					id = DA_Hold_Gor_Vazumbrog.320
+				}
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					has_country_modifier = DA_Dreaming_Bell_Quiet
+				}
+				country_event = {
+					id = DA_Hold_Gor_Vazumbrog.321
+				}
+			}
+		}
+	}
+	option = { name = "DA_Hold_Gor_Vazumbrog.320.a" }	# a hidden event without one is noted at every start
+}
+
+country_event = {
+	id = DA_Hold_Gor_Vazumbrog.332 				# Crown of Dominion, the four-year roll (hidden)
+	title = "DA_Hold_Gor_Vazumbrog.330.t"
+	desc = "DA_Hold_Gor_Vazumbrog.330.d"
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	hidden = yes
+	trigger = {
+		has_country_modifier = DA_Crown_of_Dominion_Modifier
+		owns = 4217
+	}
+	immediate = {
+		random_list = {
+			1 = { }
+			1 = {
+				country_event = {
+					id = DA_Hold_Gor_Vazumbrog.330
+				}
+			}
+			4 = {
+				modifier = {
+					factor = 0.5
+					stability = 2
+				}
+				modifier = {
+					factor = 2
+					NOT = { stability = 0 }
+				}
+				modifier = {
+					factor = 0
+					has_country_modifier = DA_Dreaming_Bell_Quiet
+				}
+				country_event = {
+					id = DA_Hold_Gor_Vazumbrog.331
+				}
+			}
+		}
+	}
+	option = { name = "DA_Hold_Gor_Vazumbrog.330.a" }	# a hidden event without one is noted at every start
+}
+
+
+#########################################################
+# RuneGold Cache: the runes read (.342), the black metal burned out (.343).
+
+country_event = {
+	id = DA_Hold_Gor_Vazumbrog.342 				# RuneGold Cache, the wards face inwards
+	title = "DA_Hold_Gor_Vazumbrog.342.t"
+	desc = "DA_Hold_Gor_Vazumbrog.342.d"
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		4217 = {
+			OR = {
+				has_province_flag = DA_TVR_runegold_reading
+				has_province_flag = DA_TVR_runegold_read
+			}
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.RuneGold_Cache_sealed }
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			4217 = {
+				clr_province_flag = DA_TVR_runegold_reading
+				set_province_flag = DA_TVR_runegold_read
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.342.a"		# seal the vault again, and copy the wards
+		goto = 4217
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.342.a.tt
+		DA_gain_adk_effect = { add = 5 }
+		hidden_effect = {
+			4217 = {
+				clr_province_flag = DA_TVR_runegold_read
+				set_province_flag = DA_Titanium_Vault_Relic.RuneGold_Cache_sealed
+				set_province_flag = DA_TVR_runegold_resealed
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.342.b"		# burn the black metal out: 15 Alchemical Essence, two years
+		goto = 4217
+		trigger = {
+			DA_alchemy_reagents_total_required = {
+				amount = 15
+			}
+		}
+		DA_alchemy_reagents_spend = {
+			amount = 15
+		}
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.342.b.tt
+		hidden_effect = {
+			4217 = {
+				clr_province_flag = DA_TVR_runegold_read
+				set_province_flag = DA_TVR_runegold_burning
+			}
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.343
+				days = 730
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.342.b_fake"	# shown instead of .b without the essence; it does nothing
+		goto = 4217
+		trigger = {
+			NOT = {
+				check_variable = {
+					which = DA_alchemy_reagents_total
+					value = 15
+				}
+			}
+		}
+		custom_tooltip = DA_TVR_missing_15_essence_tt
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.342.b.tt
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.342.c"		# sell it as it is
+		goto = 4217
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.342.c.tt
+		add_years_of_income = 5
+		add_inflation = 10
+		hidden_effect = {
+			4217 = {
+				clr_province_flag = DA_TVR_runegold_read
+				set_province_flag = DA_Titanium_Vault_Relic.RuneGold_Cache_sealed
+			}
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.341
+				days = 7300
+				random = 7300
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.342.e"		# decide later: the Reliquary button opens this event again
+		goto = 4217
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.342.e.tt
+	}
+}
+
+country_event = {
+	id = DA_Hold_Gor_Vazumbrog.343 				# RuneGold Cache, plain gold
+	title = "DA_Hold_Gor_Vazumbrog.343.t"
+	desc = "DA_Hold_Gor_Vazumbrog.343.d"
+	picture = FORGE_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		4217 = { has_province_flag = DA_TVR_runegold_burning }
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.343.a"
+		goto = 4217
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.343.a.tt
+		add_years_of_income = 3
+		add_inflation = 5
+		hidden_effect = {
+			4217 = {
+				clr_province_flag = DA_TVR_runegold_burning
+				set_province_flag = DA_Titanium_Vault_Relic.RuneGold_Cache_sealed
+				set_province_flag = DA_TVR_runegold_cleansed
+			}
+		}
+	}
+}
+
+
+#########################################################
+# Algorithm of Eternity: the lost hours while Vordin and Kolgrim live among us (.358),
+# and the vault that may speak fifty years after the sealing (.359 sends .357 while the hold is ours).
+
+country_event = {
+	id = DA_Hold_Gor_Vazumbrog.358 				# Algorithm of Eternity, lost hours
+	title = "DA_Hold_Gor_Vazumbrog.358.t"
+	desc = "DA_Hold_Gor_Vazumbrog.358.d"
+	picture = ADVISOR_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = DA_TVR_vordin_among_us
+	}
+	immediate = {
+		hidden_effect = {
+			capital_scope = { save_event_target_as = DA_TVR_lost_hours_capital }
+			random_list = {
+				1 = { set_country_flag = DA_TVR_lost_hours.stability }
+				1 = { set_country_flag = DA_TVR_lost_hours.capital }
+				1 = { set_country_flag = DA_TVR_lost_hours.power }
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.358.a"		# bear it
+		goto = DA_TVR_lost_hours_capital
+		if = {
+			limit = { has_country_flag = DA_TVR_lost_hours.stability }
+			add_stability = -1
+		}
+		if = {
+			limit = { has_country_flag = DA_TVR_lost_hours.capital }
+			capital_scope = {
+				add_devastation = 10
+			}
+		}
+		if = {
+			limit = { has_country_flag = DA_TVR_lost_hours.power }
+			add_adm_power = -50
+			add_dip_power = -50
+			add_mil_power = -50
+		}
+		hidden_effect = {
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.358
+				days = 1825
+				random = 1825
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.358.b"		# seal them in now: the insight goes with them
+		goto = 4217
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.358.b.tt
+		remove_country_modifier = DA_Vordin_Insights
+		hidden_effect = {
+			clr_country_flag = DA_TVR_vordin_among_us
+			clr_country_flag = DA_TVR_vordin_at_work
+			4217 = {
+				set_province_flag = DA_TVR_vordin_sealed_in
+			}
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.359
+				days = 18250
+			}
+		}
+	}
+	after = {
+		hidden_effect = {
+			clr_country_flag = DA_TVR_lost_hours.stability
+			clr_country_flag = DA_TVR_lost_hours.capital
+			clr_country_flag = DA_TVR_lost_hours.power
+		}
+	}
+}
+
+country_event = {
+	id = DA_Hold_Gor_Vazumbrog.359 				# Algorithm of Eternity, the vault may speak (hidden: waits while the hold is not ours)
+	title = "DA_Hold_Gor_Vazumbrog.357.t"
+	desc = "DA_Hold_Gor_Vazumbrog.357.d"
+	picture = ADVISOR_eventPicture
+
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { owns = 4217 }
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.357
+			}
+		}
+		else = {
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.359
+				days = 365
+			}
+		}
+	}
+	option = { name = "DA_Hold_Gor_Vazumbrog.357.a" }	# a hidden event without one is noted at every start
+}
+
+
+#########################################################
+# Half-Burned Journal: what keeps the road clear (.367, queued by DA_TVR_yearly_effect 5 to 15 years
+# after a gate is open); the expedition lost with its hold (.368 checks every month until the council,
+# .369 reports).
+
+country_event = {
+	id = DA_Hold_Gor_Vazumbrog.367 				# Half-Burned Journal, what keeps the road clear
+	title = "DA_Hold_Gor_Vazumbrog.367.t"
+	desc = {
+		trigger = {
+			NOT = { any_owned_province = { has_province_modifier = DA_Gate_sealed_obsidian } }
+		}
+		desc = "DA_Hold_Gor_Vazumbrog.367.d"
+	}
+	desc = {
+		trigger = {
+			any_owned_province = { has_province_modifier = DA_Gate_sealed_obsidian }
+		}
+		desc = "DA_Hold_Gor_Vazumbrog.367.d2"
+	}
+	picture = CAVE_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_country_flag = DA_TVR_keepers_done }
+		any_owned_province = {
+			OR = {
+				has_province_modifier = DA_Gate_primeval_serpentspine
+				has_province_modifier = DA_Gate_sealed_obsidian
+			}
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DA_TVR_keepers_done
+			random_owned_province = {
+				limit = {
+					OR = {
+						has_province_modifier = DA_Gate_primeval_serpentspine
+						has_province_modifier = DA_Gate_sealed_obsidian
+					}
+				}
+				save_event_target_as = DA_TVR_keepers_gate
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.367.a"		# hold the gate: they try to shut it by force
+		trigger = {
+			any_owned_province = { has_province_modifier = DA_Gate_primeval_serpentspine }
+		}
+		goto = DA_TVR_keepers_gate
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.367.a.tt
+		event_target:DA_TVR_keepers_gate = {
+			spawn_rebels = {
+				size = 6
+				type = DA_Road_Keepers
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.367.b"		# share the road with them
+		trigger = {
+			any_owned_province = { has_province_modifier = DA_Gate_primeval_serpentspine }
+		}
+		goto = DA_TVR_keepers_gate
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.367.b.tt
+		event_target:DA_TVR_keepers_gate = {
+			remove_province_modifier = DA_Gate_primeval_serpentspine
+			add_permanent_province_modifier = {
+				name = DA_Gate_shared
+				duration = -1
+			}
+		}
+		add_country_modifier = {
+			name = DA_Road_Pact
+			duration = 7300
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.367.c"		# let them close it
+		trigger = {
+			any_owned_province = { has_province_modifier = DA_Gate_primeval_serpentspine }
+		}
+		goto = DA_TVR_keepers_gate
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.367.c.tt
+		event_target:DA_TVR_keepers_gate = {
+			remove_province_modifier = DA_Gate_primeval_serpentspine
+			hidden_effect = {
+				set_province_flag = DA_TVR_gate_closed
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.367.e"		# the gate is shut with their own seal: they leave gifts and go
+		trigger = {
+			any_owned_province = { has_province_modifier = DA_Gate_sealed_obsidian }
+		}
+		goto = DA_TVR_keepers_gate
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.367.e.tt
+		DA_gain_adk_effect = { add = 5 }
+		add_prestige = 10
+	}
+}
+
+country_event = {
+	id = DA_Hold_Gor_Vazumbrog.368 				# Half-Burned Journal: is the expedition's hold still ours? (hidden, monthly until .363)
+	title = "DA_Hold_Gor_Vazumbrog.369.t"
+	desc = "DA_Hold_Gor_Vazumbrog.369.d"
+	picture = CAVE_eventPicture
+
+	is_triggered_only = yes
+	hidden = yes
+	trigger = {
+		has_country_flag = DA_TVR_journal_sent		# cleared when the council decides (.363): the checks stop
+	}
+	immediate = {
+		if = {
+			limit = {
+				NOT = { any_owned_province = { has_province_flag = DA_TVR_journal_hold } }
+			}
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.369
+			}
+		}
+		else = {
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.368
+				days = 30
+			}
+		}
+	}
+	option = { name = "DA_Hold_Gor_Vazumbrog.369.a" }	# a hidden event without one is noted at every start
+}
+
+country_event = {
+	id = DA_Hold_Gor_Vazumbrog.369 				# Half-Burned Journal, the expedition is lost with its hold
+	title = "DA_Hold_Gor_Vazumbrog.369.t"
+	desc = "DA_Hold_Gor_Vazumbrog.369.d"
+	picture = CAVE_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = DA_TVR_journal_sent
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.369.a"
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.369.a.tt
+		hidden_effect = {
+			clr_country_flag = DA_TVR_journal_sent
+			random_province = {
+				limit = {
+					has_province_flag = DA_TVR_journal_hold
+				}
+				remove_province_modifier = DA_Half_Burned_Journal_Expedition
+				clr_province_flag = DA_TVR_journal_hold
+			}
+		}
+	}
+}
+
+
+#########################################################
+# Aetherium Ingots: the second study (queued by .370.b2).
+
+country_event = {
+	id = DA_Hold_Gor_Vazumbrog.372 				# Aetherium Ingots, the second assay ends
+	title = "DA_Hold_Gor_Vazumbrog.372.t"
+	desc = "DA_Hold_Gor_Vazumbrog.372.d"
+	picture = FORGE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.372.a"
+		goto = 4217
+		add_country_modifier = {
+			name = DA_Aetherium_Lingots_researched_2
+			duration = -1
+		}
+		hidden_effect = {
+			clr_country_flag = DA_Aetherium_study_in_progress
+		}
+	}
+}
+
+
+#########################################################
+# The Runic Heart: its bearer is no longer on the throne (sent by DA_TVR_yearly_effect).
+
+country_event = {
+	id = DA_Hold_Gor_Vazumbrog.382 				# The Runic Heart stops
+	title = "DA_Hold_Gor_Vazumbrog.382.t"
+	desc = "DA_Hold_Gor_Vazumbrog.382.d"
+	picture = INVENTION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.382.a"		# take it back: five years' rest, then another bearer
+		goto = 4217
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.382.a.tt
+		add_country_modifier = {
+			name = DA_Runic_Heart_resting
+			duration = 1825
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.382.b"		# bury it with its bearer
+		goto = 4217
+		custom_tooltip = DA_TVR_heart_sealed_tt
+		add_stability = 1
+		hidden_effect = {
+			4217 = {
+				set_province_flag = DA_Titanium_Vault_Relic.Runic_Heart_sealed
+			}
+		}
+	}
+}
+
+
+#########################################################
+# Kolgrim's Lens (Reliquary slot 25). While it is in the Reliquary: the RuneGold runes are read in a
+# year at no cost (.340), the Sphere fails half as often (.309), the Heart's first change is read before
+# the cut (.380). Its own use: lent to the rune-smiths for two years (.390, .391), every ten years.
+
+province_event = {
+	id = DA_Hold_Gor_Vazumbrog.39 				# Kolgrim's Lens, found
+	title = "DA_Hold_Gor_Vazumbrog.39.t"
+	desc = "DA_Hold_Gor_Vazumbrog.39.d"
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.39.a"
+		custom_tooltip = DA_Titanium_Vault_Relic.New_relic.tt
+		custom_tooltip = DA_TVR_lens_powers_tt
+		hidden_effect = {
+			set_province_flag = DA_Titanium_Vault_Relic.Kolgrims_Lens
+		}
+	}
+}
+
+country_event = {
+	id = DA_Hold_Gor_Vazumbrog.390 				# Kolgrim's Lens, the rune-smiths ask for it
+	title = "DA_Hold_Gor_Vazumbrog.390.t"
+	desc = "DA_Hold_Gor_Vazumbrog.390.d"
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.390.a"		# lend it to them
+		goto = 4217
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.390.a.tt
+		add_country_modifier = {
+			name = DA_Kolgrims_Lens_resting
+			duration = 3650
+		}
+		hidden_effect = {
+			4217 = {
+				set_province_flag = DA_TVR_lens_lent
+			}
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.391
+				days = 730
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.390.b"		# it stays in the Reliquary
+		goto = 4217
+	}
+}
+
+country_event = {
+	id = DA_Hold_Gor_Vazumbrog.391 				# Kolgrim's Lens, small script
+	title = "DA_Hold_Gor_Vazumbrog.391.t"
+	desc = "DA_Hold_Gor_Vazumbrog.391.d"
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.391.a"
+		goto = 4217
+		DA_gain_adk_effect = { add = 5 }
+		hidden_effect = {
+			4217 = {
+				clr_province_flag = DA_TVR_lens_lent
+			}
+		}
+	}
+}
+
+
+#########################################################
+# The Last Warden's Keys (Reliquary slot 26): three keys (province variable DA_TVR_keys_left of 4217).
+# A key turned in an unopened door (.410) makes the next successful Abyss expedition bring back what
+# is behind it (Da_explore_Titanium_expedition_3_effect, Da_explore_Titanium_artifact_effect).
+# The doors offered stay the same until a key is used (DA_TVR_offer_doors).
+
+province_event = {
+	id = DA_Hold_Gor_Vazumbrog.41 				# The Last Warden's Keys, found
+	title = "DA_Hold_Gor_Vazumbrog.41.t"
+	desc = "DA_Hold_Gor_Vazumbrog.41.d"
+	picture = CAVE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.41.a"
+		custom_tooltip = DA_Titanium_Vault_Relic.New_relic.tt
+		custom_tooltip = DA_TVR_keys_powers_tt
+		hidden_effect = {
+			set_province_flag = DA_Titanium_Vault_Relic.Wardens_Keys
+			set_variable = {
+				which = DA_TVR_keys_left
+				value = 3
+			}
+		}
+	}
+}
+
+country_event = {
+	id = DA_Hold_Gor_Vazumbrog.410 				# The Last Warden's Keys, which door?
+	title = "DA_Hold_Gor_Vazumbrog.410.t"
+	desc = "DA_Hold_Gor_Vazumbrog.410.d"
+	picture = CAVE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			4217 = {
+				DA_TVR_offer_doors = yes
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.410.Eternity_Clock"
+		trigger = { 4217 = { has_province_flag = DA_TVR_door_offer.Eternity_Clock } }
+		goto = 4217
+		custom_tooltip = DA_TVR_door_keyed_tt
+		hidden_effect = { 4217 = { DA_TVR_key_door = { door = Eternity_Clock } } }
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.410.Earthshaper_Sphere"
+		trigger = { 4217 = { has_province_flag = DA_TVR_door_offer.Earthshaper_Sphere } }
+		goto = 4217
+		custom_tooltip = DA_TVR_door_keyed_tt
+		hidden_effect = { 4217 = { DA_TVR_key_door = { door = Earthshaper_Sphere } } }
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.410.Codex_of_Infinite_Tactics"
+		trigger = { 4217 = { has_province_flag = DA_TVR_door_offer.Codex_of_Infinite_Tactics } }
+		goto = 4217
+		custom_tooltip = DA_TVR_door_keyed_tt
+		hidden_effect = { 4217 = { DA_TVR_key_door = { door = Codex_of_Infinite_Tactics } } }
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.410.Crown_of_Dominion"
+		trigger = { 4217 = { has_province_flag = DA_TVR_door_offer.Crown_of_Dominion } }
+		goto = 4217
+		custom_tooltip = DA_TVR_door_keyed_tt
+		hidden_effect = { 4217 = { DA_TVR_key_door = { door = Crown_of_Dominion } } }
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.410.RuneGold_Cache"
+		trigger = { 4217 = { has_province_flag = DA_TVR_door_offer.RuneGold_Cache } }
+		goto = 4217
+		custom_tooltip = DA_TVR_door_keyed_tt
+		hidden_effect = { 4217 = { DA_TVR_key_door = { door = RuneGold_Cache } } }
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.410.Algorithm_of_Eternity"
+		trigger = { 4217 = { has_province_flag = DA_TVR_door_offer.Algorithm_of_Eternity } }
+		goto = 4217
+		custom_tooltip = DA_TVR_door_keyed_tt
+		hidden_effect = { 4217 = { DA_TVR_key_door = { door = Algorithm_of_Eternity } } }
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.410.Half_Burned_Journal"
+		trigger = { 4217 = { has_province_flag = DA_TVR_door_offer.Half_Burned_Journal } }
+		goto = 4217
+		custom_tooltip = DA_TVR_door_keyed_tt
+		hidden_effect = { 4217 = { DA_TVR_key_door = { door = Half_Burned_Journal } } }
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.410.Runic_Heart"
+		trigger = { 4217 = { has_province_flag = DA_TVR_door_offer.Runic_Heart } }
+		goto = 4217
+		custom_tooltip = DA_TVR_door_keyed_tt
+		hidden_effect = { 4217 = { DA_TVR_key_door = { door = Runic_Heart } } }
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.410.Kolgrims_Lens"
+		trigger = { 4217 = { has_province_flag = DA_TVR_door_offer.Kolgrims_Lens } }
+		goto = 4217
+		custom_tooltip = DA_TVR_door_keyed_tt
+		hidden_effect = { 4217 = { DA_TVR_key_door = { door = Kolgrims_Lens } } }
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.410.Mist_Censer"
+		trigger = { 4217 = { has_province_flag = DA_TVR_door_offer.Mist_Censer } }
+		goto = 4217
+		custom_tooltip = DA_TVR_door_keyed_tt
+		hidden_effect = { 4217 = { DA_TVR_key_door = { door = Mist_Censer } } }
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.410.Obsidian_Seal"
+		trigger = { 4217 = { has_province_flag = DA_TVR_door_offer.Obsidian_Seal } }
+		goto = 4217
+		custom_tooltip = DA_TVR_door_keyed_tt
+		hidden_effect = { 4217 = { DA_TVR_key_door = { door = Obsidian_Seal } } }
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.410.z"		# not yet: the same doors are offered next time
+		goto = 4217
+	}
+}
+
+
+#########################################################
+# The Mist Censer (Reliquary slot 27): lit or put out (.420), five years between switches. While it burns,
+# DA_TVR_yearly_effect sends its yield (.421) every third year, and the triggered modifier of the Vault's
+# expeditions makes Deep and Abyss failures half as likely again (DA_Prov_trig_modifiers.txt).
+
+province_event = {
+	id = DA_Hold_Gor_Vazumbrog.42 				# The Mist Censer, found
+	title = "DA_Hold_Gor_Vazumbrog.42.t"
+	desc = "DA_Hold_Gor_Vazumbrog.42.d"
+	picture = INVENTION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.42.a"
+		custom_tooltip = DA_Titanium_Vault_Relic.New_relic.tt
+		custom_tooltip = DA_TVR_censer_powers_tt
+		hidden_effect = {
+			set_province_flag = DA_Titanium_Vault_Relic.Mist_Censer
+		}
+	}
+}
+
+country_event = {
+	id = DA_Hold_Gor_Vazumbrog.420 				# The Mist Censer, light it or put it out
+	title = "DA_Hold_Gor_Vazumbrog.420.t"
+	desc = "DA_Hold_Gor_Vazumbrog.420.d"
+	picture = INVENTION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.420.a"		# light it
+		trigger = {
+			NOT = { has_country_modifier = DA_Mist_Censer_Lit }
+		}
+		goto = 4217
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.420.a.tt
+		add_country_modifier = {
+			name = DA_Mist_Censer_Lit
+			duration = -1
+		}
+		custom_tooltip = DA_CD_5_tt
+		hidden_effect = {
+			add_country_modifier = {
+				name = DA_Mist_Censer_resting
+				duration = 1825
+			}
+			4217 = {
+				set_variable = {
+					which = DA_TVR_censer_years
+					value = 0
+				}
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.420.b"		# put it out
+		trigger = {
+			has_country_modifier = DA_Mist_Censer_Lit
+		}
+		goto = 4217
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.420.b.tt
+		remove_country_modifier = DA_Mist_Censer_Lit
+		custom_tooltip = DA_CD_5_tt
+		hidden_effect = {
+			add_country_modifier = {
+				name = DA_Mist_Censer_resting
+				duration = 1825
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.420.c"		# leave it as it is
+		goto = 4217
+	}
+}
+
+country_event = {
+	id = DA_Hold_Gor_Vazumbrog.421 				# The Mist Censer, crystal harvest (every third year while it burns)
+	title = "DA_Hold_Gor_Vazumbrog.421.t"
+	desc = "DA_Hold_Gor_Vazumbrog.421.d"
+	picture = INVENTION_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_country_modifier = DA_Mist_Censer_Lit
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.421.a"
+		goto = 4217
+		custom_tooltip = DA_TVR_censer_yield_tt
+		hidden_effect = {
+			change_variable = {
+				which = DA_alchemy_reagents_total
+				value = 8
+			}
+		}
+	}
+}
+
+
+#########################################################
+# The Obsidian Seal (Reliquary slot 28): shuts the gate to the Primeval Serpentspine and opens it again,
+# or is set in the gates of Gor Vazumbrog. Ten years between moves. Where it is: province flags of 4217,
+# DA_TVR_seal_on_gate or DA_TVR_seal_on_hold (none: in the Reliquary).
+
+province_event = {
+	id = DA_Hold_Gor_Vazumbrog.43 				# The Obsidian Seal, found
+	title = "DA_Hold_Gor_Vazumbrog.43.t"
+	desc = "DA_Hold_Gor_Vazumbrog.43.d"
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.43.a"
+		custom_tooltip = DA_Titanium_Vault_Relic.New_relic.tt
+		custom_tooltip = DA_TVR_seal_powers_tt
+		hidden_effect = {
+			set_province_flag = DA_Titanium_Vault_Relic.Obsidian_Seal
+		}
+	}
+}
+
+country_event = {
+	id = DA_Hold_Gor_Vazumbrog.430 				# The Obsidian Seal, which gate?
+	title = "DA_Hold_Gor_Vazumbrog.430.t"
+	desc = "DA_Hold_Gor_Vazumbrog.430.d"
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			random_owned_province = {
+				limit = {
+					OR = {
+						has_province_modifier = DA_Gate_primeval_serpentspine
+						has_province_modifier = DA_Gate_sealed_obsidian
+					}
+				}
+				save_event_target_as = DA_TVR_seal_gate
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.430.a"		# shut the road below the gate's hold
+		trigger = {
+			4217 = {
+				NOT = { has_province_flag = DA_TVR_seal_on_gate }
+				NOT = { has_province_flag = DA_TVR_seal_on_hold }
+			}
+			any_owned_province = { has_province_modifier = DA_Gate_primeval_serpentspine }
+		}
+		goto = DA_TVR_seal_gate
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.430.a.tt
+		event_target:DA_TVR_seal_gate = {
+			remove_province_modifier = DA_Gate_primeval_serpentspine
+			add_permanent_province_modifier = {
+				name = DA_Gate_sealed_obsidian
+				duration = -1
+			}
+		}
+		add_country_modifier = {
+			name = DA_Obsidian_Seal_resting
+			duration = 3650
+		}
+		hidden_effect = {
+			4217 = {
+				set_province_flag = DA_TVR_seal_on_gate
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.430.b"		# open the road again
+		trigger = {
+			4217 = { has_province_flag = DA_TVR_seal_on_gate }
+			any_owned_province = { has_province_modifier = DA_Gate_sealed_obsidian }
+		}
+		goto = DA_TVR_seal_gate
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.430.b.tt
+		event_target:DA_TVR_seal_gate = {
+			remove_province_modifier = DA_Gate_sealed_obsidian
+			add_permanent_province_modifier = {
+				name = DA_Gate_primeval_serpentspine
+				duration = -1
+			}
+		}
+		add_country_modifier = {
+			name = DA_Obsidian_Seal_resting
+			duration = 3650
+		}
+		hidden_effect = {
+			4217 = {
+				clr_province_flag = DA_TVR_seal_on_gate
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.430.c"		# set it in the gates of Gor Vazumbrog
+		trigger = {
+			4217 = {
+				NOT = { has_province_flag = DA_TVR_seal_on_gate }
+				NOT = { has_province_flag = DA_TVR_seal_on_hold }
+			}
+		}
+		goto = 4217
+		custom_tooltip = DA_Hold_Gor_Vazumbrog.430.c.tt
+		4217 = {
+			add_permanent_province_modifier = {
+				name = DA_Obsidian_Ward
+				duration = -1
+			}
+		}
+		add_country_modifier = {
+			name = DA_Obsidian_Seal_resting
+			duration = 3650
+		}
+		hidden_effect = {
+			4217 = {
+				set_province_flag = DA_TVR_seal_on_hold
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.430.e"		# take it back from the gates
+		trigger = {
+			4217 = { has_province_flag = DA_TVR_seal_on_hold }
+		}
+		goto = 4217
+		4217 = {
+			remove_province_modifier = DA_Obsidian_Ward
+		}
+		add_country_modifier = {
+			name = DA_Obsidian_Seal_resting
+			duration = 3650
+		}
+		hidden_effect = {
+			4217 = {
+				clr_province_flag = DA_TVR_seal_on_hold
+			}
+		}
+	}
+	option = {
+		name = "DA_Hold_Gor_Vazumbrog.430.f"		# leave it where it is
+		goto = 4217
+	}
+}
+
+# END DA_TVR_2026_11_21

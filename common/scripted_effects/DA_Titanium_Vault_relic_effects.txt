@@ -1,0 +1,551 @@
+# The Titanium Vault's relics (the Reliquary of Gor Vazumbrog, province 4217), 21 November 2026.
+# Installed by "Claude files/tools/apply_titanium_relics_2026-11-21.py"; hand-owned afterwards.
+#
+# No else or else_if in these effects: inside an else of a scripted effect EU4 drops events and other
+# effects without a word in error.log (see else_lowering.py). Every choice below is a plain if.
+# Variables stay inside hidden_effect where a player could read the tooltip.
+
+
+# ---------------------------------------------------------------- the Eternity Clock
+
+# Province scope: the site chosen in DA_Hold_Gor_Vazumbrog.300.
+DA_TVR_install_clock = {
+	add_permanent_province_modifier = {
+		name = DA_Eternity_Clock_province
+		duration = -1
+	}
+	hidden_effect = {
+		4217 = {
+			set_province_flag = DA_Titanium_Vault_Relic.Eternity_Clock_running
+		}
+		province_event = {
+			id = DA_Hold_Gor_Vazumbrog.301
+			days = 1825
+			random = 1825
+		}
+	}
+}
+
+
+# ---------------------------------------------------------------- the Runic Heart
+
+# Country scope. The operation takes the ruler's ordinary traits; it does not take Anbennar's
+# immortal_personality or the traits of Ducaniel's Laboratory, which are saved and given back.
+DA_TVR_save_trait = {
+	if = {
+		limit = { ruler_has_personality = $trait$ }
+		set_country_flag = DA_TVR_keep.$trait$
+	}
+}
+DA_TVR_restore_trait = {
+	if = {
+		limit = { has_country_flag = DA_TVR_keep.$trait$ }
+		add_ruler_personality = $trait$
+		clr_country_flag = DA_TVR_keep.$trait$
+	}
+}
+DA_TVR_heart_clear_traits = {
+	DA_TVR_save_trait = { trait = immortal_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Brain_1_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Brain_2_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Brain_3_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Warrior_1_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Warrior_2_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Warrior_3_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Pheromones_1_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Pheromones_2_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Pheromones_3_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Calculator_1_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Calculator_2_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Calculator_3_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Perception_1_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Perception_2_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Perception_3_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Stone_1_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Stone_2_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Stone_3_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Voice_1_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Voice_2_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Voice_3_personality }
+	DA_TVR_save_trait = { trait = DA_DL_Damestear_personality }
+	DA_clear_ruler_personalities = yes
+	DA_TVR_restore_trait = { trait = immortal_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Brain_1_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Brain_2_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Brain_3_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Warrior_1_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Warrior_2_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Warrior_3_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Pheromones_1_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Pheromones_2_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Pheromones_3_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Calculator_1_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Calculator_2_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Calculator_3_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Perception_1_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Perception_2_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Perception_3_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Stone_1_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Stone_2_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Stone_3_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Voice_1_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Voice_2_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Voice_3_personality }
+	DA_TVR_restore_trait = { trait = DA_DL_Damestear_personality }
+}
+
+# Country scope: what the Heart gives next, as one of the flags DA_Runic_Heart_gives.<trait>.
+# The weights follow the "chance" blocks of the traits: every trait is equally likely, the three
+# weaknesses ten times as likely for an Incompatible Host, the two BioMechanical follow-ups only
+# with the BioMechanical Body. Rolled in DA_Hold_Gor_Vazumbrog.381, or earlier in .380 with Kolgrim's Lens.
+DA_TVR_heart_clear_gives = {
+	clr_country_flag = DA_Runic_Heart_gives.Arcane_Sight
+	clr_country_flag = DA_Runic_Heart_gives.Supernatural_Charisma
+	clr_country_flag = DA_Runic_Heart_gives.Iron_Will
+	clr_country_flag = DA_Runic_Heart_gives.Strategic_Knowledge
+	clr_country_flag = DA_Runic_Heart_gives.Architectural_Knowledge
+	clr_country_flag = DA_Runic_Heart_gives.ArcaneTech_Knowledge
+	clr_country_flag = DA_Runic_Heart_gives.Eternal_Vigilance
+	clr_country_flag = DA_Runic_Heart_gives.BioMechanical_Body
+	clr_country_flag = DA_Runic_Heart_gives.BioMechanical_Compatibility
+	clr_country_flag = DA_Runic_Heart_gives.BioMechanical_Living_Calculator
+	clr_country_flag = DA_Runic_Heart_gives.Incompatible_Host
+	clr_country_flag = DA_Runic_Heart_gives.Frail_bones
+	clr_country_flag = DA_Runic_Heart_gives.Chronic_Pain
+	clr_country_flag = DA_Runic_Heart_gives.Vegetative_State
+}
+DA_TVR_heart_roll = {
+	DA_TVR_heart_clear_gives = yes
+	random_list = {
+		10 = {
+			trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_Arcane_Sight } }
+			set_country_flag = DA_Runic_Heart_gives.Arcane_Sight
+		}
+		10 = {
+			trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_Supernatural_Charisma } }
+			set_country_flag = DA_Runic_Heart_gives.Supernatural_Charisma
+		}
+		10 = {
+			trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_Iron_Will } }
+			set_country_flag = DA_Runic_Heart_gives.Iron_Will
+		}
+		10 = {
+			trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_Strategic_Knowledge } }
+			set_country_flag = DA_Runic_Heart_gives.Strategic_Knowledge
+		}
+		10 = {
+			trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_Architectural_Knowledge } }
+			set_country_flag = DA_Runic_Heart_gives.Architectural_Knowledge
+		}
+		10 = {
+			trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_ArcaneTech_Knowledge } }
+			set_country_flag = DA_Runic_Heart_gives.ArcaneTech_Knowledge
+		}
+		10 = {
+			trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_Eternal_Vigilance } }
+			set_country_flag = DA_Runic_Heart_gives.Eternal_Vigilance
+		}
+		10 = {
+			trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_BioMechanical_Body } }
+			set_country_flag = DA_Runic_Heart_gives.BioMechanical_Body
+		}
+		10 = {
+			trigger = {
+				ruler_has_personality = DA_Runic_Heart_Trait_BioMechanical_Body
+				NOT = { ruler_has_personality = DA_Runic_Heart_Trait_BioMechanical_Compatibility }
+			}
+			set_country_flag = DA_Runic_Heart_gives.BioMechanical_Compatibility
+		}
+		10 = {
+			trigger = {
+				ruler_has_personality = DA_Runic_Heart_Trait_BioMechanical_Body
+				NOT = { ruler_has_personality = DA_Runic_Heart_Trait_BioMechanical_Living_Calculator }
+			}
+			set_country_flag = DA_Runic_Heart_gives.BioMechanical_Living_Calculator
+		}
+		10 = {
+			trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_Incompatible_Host } }
+			set_country_flag = DA_Runic_Heart_gives.Incompatible_Host
+		}
+		10 = {
+			trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_Frail_bones } }
+			modifier = {
+				factor = 10
+				ruler_has_personality = DA_Runic_Heart_Trait_Incompatible_Host
+			}
+			set_country_flag = DA_Runic_Heart_gives.Frail_bones
+		}
+		10 = {
+			trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_Chronic_Pain } }
+			modifier = {
+				factor = 10
+				ruler_has_personality = DA_Runic_Heart_Trait_Incompatible_Host
+			}
+			set_country_flag = DA_Runic_Heart_gives.Chronic_Pain
+		}
+		10 = {
+			trigger = { NOT = { ruler_has_personality = DA_Runic_Heart_Trait_Vegetative_State } }
+			modifier = {
+				factor = 10
+				ruler_has_personality = DA_Runic_Heart_Trait_Incompatible_Host
+			}
+			set_country_flag = DA_Runic_Heart_gives.Vegetative_State
+		}
+	}
+}
+
+
+# ---------------------------------------------------------------- Aetherium Ingots
+
+# Any scope: one ingot out of the Reliquary (the Wardens' Instruments take one instead of 15 materials).
+DA_TVR_spend_aetherium_ingot = {
+	custom_tooltip = DA_TVR_spend_aetherium_ingot_tt
+	hidden_effect = {
+		4217 = {
+			subtract_variable = {
+				which = DA_Aetherium_Lingots
+				value = 1
+			}
+		}
+	}
+}
+
+
+# ---------------------------------------------------------------- the Last Warden's Keys
+
+# Province scope (4217). Three doors not yet opened are offered (flags DA_TVR_door_offer.<relic>); they
+# stay offered until a key is used, so closing the event and opening it again shows the same doors.
+DA_TVR_offer_doors = {
+	if = {
+		limit = {
+			NOT = { has_province_flag = DA_TVR_doors_offered }
+		}
+		set_province_flag = DA_TVR_doors_offered
+		DA_TVR_offer_one_door = yes
+		DA_TVR_offer_one_door = yes
+		DA_TVR_offer_one_door = yes
+	}
+}
+DA_TVR_offer_one_door = {
+	random_list = {
+		1 = {
+			trigger = {
+				NOT = { has_province_flag = DA_Titanium_Vault_Relic.Eternity_Clock }
+				NOT = { has_province_flag = DA_TVR_door_offer.Eternity_Clock }
+			}
+			set_province_flag = DA_TVR_door_offer.Eternity_Clock
+		}
+		1 = {
+			trigger = {
+				NOT = { has_province_flag = DA_Titanium_Vault_Relic.Earthshaper_Sphere }
+				NOT = { has_province_flag = DA_TVR_door_offer.Earthshaper_Sphere }
+			}
+			set_province_flag = DA_TVR_door_offer.Earthshaper_Sphere
+		}
+		1 = {
+			trigger = {
+				NOT = { has_province_flag = DA_Titanium_Vault_Relic.Codex_of_Infinite_Tactics }
+				NOT = { has_province_flag = DA_TVR_door_offer.Codex_of_Infinite_Tactics }
+			}
+			set_province_flag = DA_TVR_door_offer.Codex_of_Infinite_Tactics
+		}
+		1 = {
+			trigger = {
+				NOT = { has_province_flag = DA_Titanium_Vault_Relic.Crown_of_Dominion }
+				NOT = { has_province_flag = DA_TVR_door_offer.Crown_of_Dominion }
+			}
+			set_province_flag = DA_TVR_door_offer.Crown_of_Dominion
+		}
+		1 = {
+			trigger = {
+				NOT = { has_province_flag = DA_Titanium_Vault_Relic.RuneGold_Cache }
+				NOT = { has_province_flag = DA_TVR_door_offer.RuneGold_Cache }
+			}
+			set_province_flag = DA_TVR_door_offer.RuneGold_Cache
+		}
+		1 = {
+			trigger = {
+				NOT = { has_province_flag = DA_Titanium_Vault_Relic.Algorithm_of_Eternity }
+				NOT = { has_province_flag = DA_TVR_door_offer.Algorithm_of_Eternity }
+			}
+			set_province_flag = DA_TVR_door_offer.Algorithm_of_Eternity
+		}
+		1 = {
+			trigger = {
+				NOT = { has_province_flag = DA_Titanium_Vault_Relic.Half_Burned_Journal }
+				NOT = { has_province_flag = DA_TVR_door_offer.Half_Burned_Journal }
+			}
+			set_province_flag = DA_TVR_door_offer.Half_Burned_Journal
+		}
+		1 = {
+			trigger = {
+				NOT = { has_province_flag = DA_Titanium_Vault_Relic.Runic_Heart }
+				NOT = { has_province_flag = DA_TVR_door_offer.Runic_Heart }
+			}
+			set_province_flag = DA_TVR_door_offer.Runic_Heart
+		}
+		1 = {
+			trigger = {
+				NOT = { has_province_flag = DA_Titanium_Vault_Relic.Kolgrims_Lens }
+				NOT = { has_province_flag = DA_TVR_door_offer.Kolgrims_Lens }
+			}
+			set_province_flag = DA_TVR_door_offer.Kolgrims_Lens
+		}
+		1 = {
+			trigger = {
+				NOT = { has_province_flag = DA_Titanium_Vault_Relic.Mist_Censer }
+				NOT = { has_province_flag = DA_TVR_door_offer.Mist_Censer }
+			}
+			set_province_flag = DA_TVR_door_offer.Mist_Censer
+		}
+		1 = {
+			trigger = {
+				NOT = { has_province_flag = DA_Titanium_Vault_Relic.Obsidian_Seal }
+				NOT = { has_province_flag = DA_TVR_door_offer.Obsidian_Seal }
+			}
+			set_province_flag = DA_TVR_door_offer.Obsidian_Seal
+		}
+	}
+}
+DA_TVR_clear_door_offers = {
+	clr_province_flag = DA_TVR_doors_offered
+	clr_province_flag = DA_TVR_door_offer.Eternity_Clock
+	clr_province_flag = DA_TVR_door_offer.Earthshaper_Sphere
+	clr_province_flag = DA_TVR_door_offer.Codex_of_Infinite_Tactics
+	clr_province_flag = DA_TVR_door_offer.Crown_of_Dominion
+	clr_province_flag = DA_TVR_door_offer.RuneGold_Cache
+	clr_province_flag = DA_TVR_door_offer.Algorithm_of_Eternity
+	clr_province_flag = DA_TVR_door_offer.Half_Burned_Journal
+	clr_province_flag = DA_TVR_door_offer.Runic_Heart
+	clr_province_flag = DA_TVR_door_offer.Kolgrims_Lens
+	clr_province_flag = DA_TVR_door_offer.Mist_Censer
+	clr_province_flag = DA_TVR_door_offer.Obsidian_Seal
+}
+# Province scope (4217): a key turned in the door of $door$.
+DA_TVR_key_door = {
+	set_province_flag = DA_TVR_keyed_door
+	set_province_flag = DA_TVR_keyed.$door$
+	subtract_variable = {
+		which = DA_TVR_keys_left
+		value = 1
+	}
+	DA_TVR_clear_door_offers = yes
+}
+# Province scope (4217): the door has been opened, or its relic was found another way.
+DA_TVR_clear_keyed_door = {
+	clr_province_flag = DA_TVR_keyed_door
+	clr_province_flag = DA_TVR_keyed.Eternity_Clock
+	clr_province_flag = DA_TVR_keyed.Earthshaper_Sphere
+	clr_province_flag = DA_TVR_keyed.Codex_of_Infinite_Tactics
+	clr_province_flag = DA_TVR_keyed.Crown_of_Dominion
+	clr_province_flag = DA_TVR_keyed.RuneGold_Cache
+	clr_province_flag = DA_TVR_keyed.Algorithm_of_Eternity
+	clr_province_flag = DA_TVR_keyed.Half_Burned_Journal
+	clr_province_flag = DA_TVR_keyed.Runic_Heart
+	clr_province_flag = DA_TVR_keyed.Kolgrims_Lens
+	clr_province_flag = DA_TVR_keyed.Mist_Censer
+	clr_province_flag = DA_TVR_keyed.Obsidian_Seal
+}
+# Province scope (4217), from Da_explore_Titanium_artifact_effect: opens the keyed door if its relic is
+# still behind it, and says so with the flag DA_TVR_door_opened_now.
+DA_TVR_open_keyed_door = {
+	if = {
+		limit = {
+			has_province_flag = DA_TVR_keyed.Eternity_Clock
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Eternity_Clock }
+		}
+		set_province_flag = DA_TVR_door_opened_now
+		province_event = { id = DA_Hold_Gor_Vazumbrog.30 }
+	}
+	if = {
+		limit = {
+			has_province_flag = DA_TVR_keyed.Earthshaper_Sphere
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Earthshaper_Sphere }
+		}
+		set_province_flag = DA_TVR_door_opened_now
+		province_event = { id = DA_Hold_Gor_Vazumbrog.31 }
+	}
+	if = {
+		limit = {
+			has_province_flag = DA_TVR_keyed.Codex_of_Infinite_Tactics
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Codex_of_Infinite_Tactics }
+		}
+		set_province_flag = DA_TVR_door_opened_now
+		province_event = { id = DA_Hold_Gor_Vazumbrog.32 }
+	}
+	if = {
+		limit = {
+			has_province_flag = DA_TVR_keyed.Crown_of_Dominion
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Crown_of_Dominion }
+		}
+		set_province_flag = DA_TVR_door_opened_now
+		province_event = { id = DA_Hold_Gor_Vazumbrog.33 }
+	}
+	if = {
+		limit = {
+			has_province_flag = DA_TVR_keyed.RuneGold_Cache
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.RuneGold_Cache }
+		}
+		set_province_flag = DA_TVR_door_opened_now
+		province_event = { id = DA_Hold_Gor_Vazumbrog.34 }
+	}
+	if = {
+		limit = {
+			has_province_flag = DA_TVR_keyed.Algorithm_of_Eternity
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Algorithm_of_Eternity }
+		}
+		set_province_flag = DA_TVR_door_opened_now
+		province_event = { id = DA_Hold_Gor_Vazumbrog.35 }
+	}
+	if = {
+		limit = {
+			has_province_flag = DA_TVR_keyed.Half_Burned_Journal
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Half_Burned_Journal }
+		}
+		set_province_flag = DA_TVR_door_opened_now
+		province_event = { id = DA_Hold_Gor_Vazumbrog.36 }
+	}
+	if = {
+		limit = {
+			has_province_flag = DA_TVR_keyed.Runic_Heart
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Runic_Heart }
+		}
+		set_province_flag = DA_TVR_door_opened_now
+		province_event = { id = DA_Hold_Gor_Vazumbrog.38 }
+	}
+	if = {
+		limit = {
+			has_province_flag = DA_TVR_keyed.Kolgrims_Lens
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Kolgrims_Lens }
+		}
+		set_province_flag = DA_TVR_door_opened_now
+		province_event = { id = DA_Hold_Gor_Vazumbrog.39 }
+	}
+	if = {
+		limit = {
+			has_province_flag = DA_TVR_keyed.Mist_Censer
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Mist_Censer }
+		}
+		set_province_flag = DA_TVR_door_opened_now
+		province_event = { id = DA_Hold_Gor_Vazumbrog.42 }
+	}
+	if = {
+		limit = {
+			has_province_flag = DA_TVR_keyed.Obsidian_Seal
+			NOT = { has_province_flag = DA_Titanium_Vault_Relic.Obsidian_Seal }
+		}
+		set_province_flag = DA_TVR_door_opened_now
+		province_event = { id = DA_Hold_Gor_Vazumbrog.43 }
+	}
+	DA_TVR_clear_keyed_door = yes
+}
+
+
+# ---------------------------------------------------------------- once a year (on_yearly_pulse_2)
+
+# Country scope, players only (the AI never opens the Reliquary).
+DA_TVR_yearly_effect = {
+	if = {
+		limit = {
+			ai = no
+		}
+		# Gor Vazumbrog is lost: the relics at work for us go back behind their doors (.15).
+		if = {
+			limit = {
+				NOT = { owns = 4217 }
+				OR = {
+					has_country_modifier = DA_Codex_of_Infinite_Tactics_Modifier
+					has_country_modifier = DA_Crown_of_Dominion_Modifier
+					has_country_modifier = DA_Wardens_Tether_Held
+					has_country_modifier = DA_Mist_Censer_Lit
+				}
+			}
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.15
+			}
+		}
+		# The Runic Heart: its bearer is no longer on the throne (.382).
+		if = {
+			limit = {
+				has_country_flag = DA_Runic_Heart_has_bearer
+				NOT = { has_ruler_flag = DA_Titanium_Vault_Relic.Runic_Heart_in_use }
+			}
+			clr_country_flag = DA_Runic_Heart_has_bearer
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.382
+			}
+		}
+		# A bearer from a save before 21 November: the same rule from now on.
+		if = {
+			limit = {
+				has_ruler_flag = DA_Titanium_Vault_Relic.Runic_Heart_in_use
+				NOT = { has_country_flag = DA_Runic_Heart_has_bearer }
+			}
+			set_country_flag = DA_Runic_Heart_has_bearer
+		}
+		# The Mist Censer: its yield every third year while it burns (.421).
+		if = {
+			limit = {
+				has_country_modifier = DA_Mist_Censer_Lit
+				owns = 4217
+			}
+			4217 = {
+				change_variable = {
+					which = DA_TVR_censer_years
+					value = 1
+				}
+			}
+			if = {
+				limit = {
+					4217 = {
+						check_variable = {
+							which = DA_TVR_censer_years
+							value = 3
+						}
+					}
+				}
+				4217 = {
+					set_variable = {
+						which = DA_TVR_censer_years
+						value = 0
+					}
+				}
+				country_event = {
+					id = DA_Hold_Gor_Vazumbrog.421
+				}
+			}
+		}
+		# The steel ledger in saves already past DA_Hold_Gor_Vazumbrog.11 (the Vault at tier II or more):
+		# the doors count as marked.
+		if = {
+			limit = {
+				owns = 4217
+				4217 = {
+					has_great_project = {
+						type = DA_Titanium_Vault
+						tier = 2
+					}
+				}
+				NOT = { has_country_flag = DA_TVR_ledger_marks }
+				NOT = { has_country_flag = DA_TVR_ledger_signed }
+				NOT = { has_country_flag = DA_TVR_ledger_backfilled }
+			}
+			set_country_flag = DA_TVR_ledger_marks
+			set_country_flag = DA_TVR_ledger_backfilled
+		}
+		# The journal's gate stands open: whoever keeps the road comes up it in 5 to 15 years (.367).
+		# Also for a gate opened before 21 November.
+		if = {
+			limit = {
+				any_owned_province = { has_province_modifier = DA_Gate_primeval_serpentspine }
+				NOT = { has_country_flag = DA_TVR_keepers_coming }
+			}
+			set_country_flag = DA_TVR_keepers_coming
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.367
+				days = 1825
+				random = 3650
+			}
+		}
+	}
+}

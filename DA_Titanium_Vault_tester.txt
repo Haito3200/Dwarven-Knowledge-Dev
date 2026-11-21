@@ -1,0 +1,138 @@
+# Titanium Vault relics tester (21 November 2026). In the console: run DA_Titanium_Vault_tester.txt
+# It runs as the player's country. Own Gor Vazumbrog (4217) first.
+# Block A is active. For any other block, remove the "#" in front of its lines, save, and run the file again.
+# Events that wait years can be fired at once with the lines given; resting periods are skipped by block Y.
+
+# --- A. The Vault is found at every depth and stands at tier III; the antidote is researched (active by default)
+4217 = { set_province_flag = DA_Titanium_Vault_found set_province_flag = DA_Titanium_Vault_found_deep set_province_flag = DA_Titanium_Vault_found_abyss }
+4217 = { add_great_project = { type = DA_Titanium_Vault instant = yes } add_great_project_tier = { type = DA_Titanium_Vault tier = 3 } }
+set_country_flag = DA_Titanium_Vault_completed_Antidote
+
+# --- B. Every relic in the Reliquary, 20 Aetherium Ingots, three keys on the ring, materials, ducats and knowledge
+# 4217 = { set_province_flag = DA_Titanium_Vault_Relic.Eternity_Clock set_province_flag = DA_Titanium_Vault_Relic.Earthshaper_Sphere set_province_flag = DA_Titanium_Vault_Relic.Codex_of_Infinite_Tactics set_province_flag = DA_Titanium_Vault_Relic.Crown_of_Dominion set_province_flag = DA_Titanium_Vault_Relic.RuneGold_Cache set_province_flag = DA_Titanium_Vault_Relic.Algorithm_of_Eternity set_province_flag = DA_Titanium_Vault_Relic.Half_Burned_Journal set_province_flag = DA_Titanium_Vault_Relic.Aetherium_Lingots set_province_flag = DA_Titanium_Vault_Relic.Runic_Heart }
+# 4217 = { set_province_flag = DA_Titanium_Vault_Relic.Kolgrims_Lens set_province_flag = DA_Titanium_Vault_Relic.Wardens_Keys set_province_flag = DA_Titanium_Vault_Relic.Mist_Censer set_province_flag = DA_Titanium_Vault_Relic.Obsidian_Seal }
+# 4217 = { set_variable = { which = DA_Aetherium_Lingots value = 20 } set_variable = { which = DA_TVR_keys_left value = 3 } }
+# set_variable = { which = DA_arcane_metal_total value = 100 }
+# set_variable = { which = DA_enchanted_building_material_total value = 100 }
+# set_variable = { which = DA_alchemy_reagents_total value = 100 }
+# add_treasury = 5000
+# change_variable = { ancientDwarvenKnowledge = 30 }
+
+# --- C. Only the four new relics are found: their discovery events now (Lens, Keys, Censer, Seal)
+# 4217 = { province_event = { id = DA_Hold_Gor_Vazumbrog.39 } }
+# 4217 = { province_event = { id = DA_Hold_Gor_Vazumbrog.41 } }
+# 4217 = { province_event = { id = DA_Hold_Gor_Vazumbrog.42 } }
+# 4217 = { province_event = { id = DA_Hold_Gor_Vazumbrog.43 } }
+
+# --- D. The relics not yet found, for the keys and the door search: clear one or more relic flags
+# 4217 = { clr_province_flag = DA_Titanium_Vault_Relic.Eternity_Clock clr_province_flag = DA_Titanium_Vault_Relic.Runic_Heart clr_province_flag = DA_Titanium_Vault_Relic.Obsidian_Seal }
+
+# --- E. An Abyss expedition brings back a vault relic now (a key waiting in a door opens that door)
+# 4217 = { set_province_flag = DA_Wonder_Titanium_expedition_in_progress_3 Da_explore_Titanium_artifact_effect = yes clr_province_flag = DA_Wonder_Titanium_expedition_in_progress_3 }
+
+# --- E2. The same from the Deep (two ingots instead of three, keyed doors stay shut)
+# 4217 = { set_province_flag = DA_Wonder_Titanium_expedition_in_progress_2 Da_explore_Titanium_artifact_effect = yes clr_province_flag = DA_Wonder_Titanium_expedition_in_progress_2 }
+
+# --- F. The steel ledger now (.11), then the watch resumed (.14)
+# country_event = { id = DA_Hold_Gor_Vazumbrog.11 }
+# country_event = { id = DA_Hold_Gor_Vazumbrog.14 }
+
+# --- G. The Eternity Clock: the activation now (.300; needs a core cavern of 15 development or more)
+# country_event = { id = DA_Hold_Gor_Vazumbrog.300 }
+
+# --- G2. The Clock is running: its prosperity now (.301), then its accidents now (.302)
+# every_owned_province = { limit = { has_province_modifier = DA_Eternity_Clock_province } province_event = { id = DA_Hold_Gor_Vazumbrog.301 } }
+# every_owned_province = { limit = { has_province_modifier = DA_Eternity_Clock_province } province_event = { id = DA_Hold_Gor_Vazumbrog.302 } }
+
+# --- H. The Earthshaper Sphere: choose the ground now (.307; needs a cavern under 15 development)
+# remove_country_modifier = DA_Titanium_Vault_Earthshaper_Sphere_CD
+# country_event = { id = DA_Hold_Gor_Vazumbrog.307 }
+
+# --- I. The Codex open and the Crown worn, then their four-year rolls now (.322, .332)
+# add_country_modifier = { name = DA_Codex_of_Infinite_Tactics_Modifier duration = -1 }
+# add_country_modifier = { name = DA_Crown_of_Dominion_Modifier duration = -1 }
+# country_event = { id = DA_Hold_Gor_Vazumbrog.322 }
+# country_event = { id = DA_Hold_Gor_Vazumbrog.332 }
+
+# --- I2. The betrayals now (.321 the Codex, .331 the Crown)
+# country_event = { id = DA_Hold_Gor_Vazumbrog.321 }
+# country_event = { id = DA_Hold_Gor_Vazumbrog.331 }
+
+# --- J. The RuneGold Cache: sell, read or keep (.340)
+# country_event = { id = DA_Hold_Gor_Vazumbrog.340 }
+
+# --- J2. The runes are read now (.342)
+# 4217 = { set_province_flag = DA_TVR_runegold_reading }
+# country_event = { id = DA_Hold_Gor_Vazumbrog.342 }
+
+# --- J3. The black metal is burned out now (.343)
+# 4217 = { clr_province_flag = DA_TVR_runegold_read set_province_flag = DA_TVR_runegold_burning }
+# country_event = { id = DA_Hold_Gor_Vazumbrog.343 }
+
+# --- K. The Algorithm of Eternity: Vordin at work, the last step now (.353)
+# set_country_flag = DA_TVR_vordin_at_work
+# country_event = { id = DA_Hold_Gor_Vazumbrog.353 }
+
+# --- K2. Sealed in, or among us (.356)
+# country_event = { id = DA_Hold_Gor_Vazumbrog.356 }
+
+# --- K3. They live among us: lost hours now (.358)
+# set_country_flag = DA_TVR_vordin_among_us
+# country_event = { id = DA_Hold_Gor_Vazumbrog.358 }
+
+# --- K4. Fifty years have passed: the vault speaks now (.359 sends .357 while Gor Vazumbrog is ours)
+# 4217 = { set_province_flag = DA_TVR_vordin_sealed_in }
+# country_event = { id = DA_Hold_Gor_Vazumbrog.359 }
+
+# --- L. The Half-Burned Journal: send the expedition now (.360; needs a hold that is not the capital)
+# country_event = { id = DA_Hold_Gor_Vazumbrog.360 }
+
+# --- L2. A gate to the Primeval Serpentspine stands open below one of our provinces that is not the capital
+# random_owned_province = { limit = { is_capital = no NOT = { province_id = 4217 } } add_permanent_province_modifier = { name = DA_Gate_primeval_serpentspine duration = -1 } }
+
+# --- L3. The keepers of the road come up it now (.367; needs L2, or a gate shut with the Obsidian Seal)
+# clr_country_flag = DA_TVR_keepers_done
+# country_event = { id = DA_Hold_Gor_Vazumbrog.367 }
+
+# --- M. Aetherium Ingots: sell, draw into wire or study (.370); the first study ends now (.371); the second (.372)
+# country_event = { id = DA_Hold_Gor_Vazumbrog.370 }
+# country_event = { id = DA_Hold_Gor_Vazumbrog.371 }
+# country_event = { id = DA_Hold_Gor_Vazumbrog.372 }
+
+# --- N. The Runic Heart: the operation now (.380), and its first change now (.381)
+# country_event = { id = DA_Hold_Gor_Vazumbrog.380 }
+# country_event = { id = DA_Hold_Gor_Vazumbrog.381 }
+
+# --- N2. The bearer dies (run this block, then block X once the new ruler is on the throne: .382 follows)
+# kill_ruler = yes
+
+# --- O. Kolgrim's Lens: lend it now (.390); the rune-smiths report now (.391)
+# country_event = { id = DA_Hold_Gor_Vazumbrog.390 }
+# country_event = { id = DA_Hold_Gor_Vazumbrog.391 }
+
+# --- P. The Last Warden's Keys: which door (.410); then block E brings back what is behind it
+# country_event = { id = DA_Hold_Gor_Vazumbrog.410 }
+
+# --- Q. The Mist Censer: light it or put it out (.420); a harvest now (.421)
+# country_event = { id = DA_Hold_Gor_Vazumbrog.420 }
+# country_event = { id = DA_Hold_Gor_Vazumbrog.421 }
+
+# --- R. The Obsidian Seal: which gate (.430; to shut a gate, run block L2 first)
+# country_event = { id = DA_Hold_Gor_Vazumbrog.430 }
+
+# --- S. The Aetherium repairs of the Wardens' Instruments: the Nadir found, the three Instruments broken
+# 4217 = { set_province_flag = DA_Titanium_Vault_found_Hunter_of_the_deeps clr_province_flag = DA_Nadir_lost clr_province_flag = DA_Nadir_repaired.Dreaming_Bell clr_province_flag = DA_Nadir_repaired.Stormcage clr_province_flag = DA_Nadir_repaired.Wardens_Tether }
+# country_event = { id = DA_Hold_Gor_Vazumbrog.610 }
+
+# --- X. The yearly checks now: the relics put away if the hold is lost, the Heart's bearer gone, the Censer's
+#        harvest, the ledger for older saves, the keepers queued for an open gate
+# DA_TVR_yearly_effect = yes
+
+# --- Y. Skip every resting period of the relics
+# remove_country_modifier = DA_Titanium_Vault_Earthshaper_Sphere_CD
+# remove_country_modifier = DA_Codex_of_Infinite_Tactics_CD
+# remove_country_modifier = DA_Crown_of_Dominion_CD
+# remove_country_modifier = DA_Runic_Heart_resting
+# remove_country_modifier = DA_Kolgrims_Lens_resting
+# remove_country_modifier = DA_Mist_Censer_resting
+# remove_country_modifier = DA_Obsidian_Seal_resting

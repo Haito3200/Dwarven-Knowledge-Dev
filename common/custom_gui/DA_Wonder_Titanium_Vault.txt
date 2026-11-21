@@ -523,27 +523,31 @@ custom_button = {
 		if = {
 			limit = {
 				4217 = {
-					has_province_flag = DA_Titanium_Vault_Relic.Eternity_Clock_sealed
-				}
-			}
-			custom_trigger_tooltip = {
-				tooltip = DA_Relic_sealed_or_used_tt
-				always = no
-			}
-		}
-		if = {
-			limit = {
-				4217 = {
 					has_province_flag = DA_Titanium_Vault_Relic.Eternity_Clock
 				}
 			}
-			all_owned_province = {
-				NOT = { has_province_modifier = DA_Eternity_Clock_province }
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_clock_not_sealed_tt
+				4217 = {
+					NOT = { has_province_flag = DA_Titanium_Vault_Relic.Eternity_Clock_sealed }
+				}
 			}
-			any_core_province = {
-				owned_by = prev
-				development = 15
-				has_terrain = cavern
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_clock_not_running_tt
+				4217 = {
+					NOT = { has_province_flag = DA_Titanium_Vault_Relic.Eternity_Clock_running }
+				}
+				all_owned_province = {
+					NOT = { has_province_modifier = DA_Eternity_Clock_province }
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_clock_site_tt
+				any_core_province = {
+					owned_by = prev
+					development = 15
+					has_terrain = cavern
+				}
 			}
 		}
 	}
@@ -583,25 +587,26 @@ custom_button = {
 		if = {
 			limit = {
 				4217 = {
-					has_province_flag = DA_Titanium_Vault_Relic.Earthshaper_Sphere_sealed
-				}
-			}
-			custom_trigger_tooltip = {
-				tooltip = DA_Relic_sealed_or_used_tt
-				always = no
-			}
-		}
-		if = {
-			limit = {
-				4217 = {
 					has_province_flag = DA_Titanium_Vault_Relic.Earthshaper_Sphere
 				}
 			}
-			any_owned_province = {
-				has_terrain = cavern
-				NOT = { development = 15 }
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_sphere_not_lost_tt
+				4217 = {
+					NOT = { has_province_flag = DA_Titanium_Vault_Relic.Earthshaper_Sphere_sealed }
+				}
 			}
-			NOT =  { has_country_modifier = DA_Titanium_Vault_Earthshaper_Sphere_CD }
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_sphere_rested_tt
+				NOT = { has_country_modifier = DA_Titanium_Vault_Earthshaper_Sphere_CD }
+			}
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_sphere_site_tt
+				any_owned_province = {
+					has_terrain = cavern
+					NOT = { development = 15 }
+				}
+			}
 		}
 	}
 	effect = {
@@ -612,15 +617,8 @@ custom_button = {
 				}
 			}
 			custom_tooltip = DA_Titanium_Vault_Relic.Earthshaper_Sphere_activation_tt
-			custom_tooltip = DA_CD_4_tt
-			hidden_effect = {
-				add_country_modifier = {
-					name = DA_Titanium_Vault_Earthshaper_Sphere_CD
-					duration = 1460
-				}
-				country_event = {
-					id = DA_Hold_Gor_Vazumbrog.309
-				}
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.307
 			}
 		}
 	}
@@ -784,18 +782,20 @@ custom_button = {
 		if = {
 			limit = {
 				4217 = {
-					has_province_flag = DA_Titanium_Vault_Relic.RuneGold_Cache_sealed
+					has_province_flag = DA_Titanium_Vault_Relic.RuneGold_Cache
 				}
 			}
 			custom_trigger_tooltip = {
-				tooltip = DA_Relic_sealed_or_used_tt
-				always = no
-			}
-		}
-		if = {
-			limit = {
+				tooltip = DA_TVR_runegold_here_tt
 				4217 = {
-					has_province_flag = DA_Titanium_Vault_Relic.RuneGold_Cache
+					NOT = { has_province_flag = DA_Titanium_Vault_Relic.RuneGold_Cache_sealed }
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_runegold_busy_tt
+				4217 = {
+					NOT = { has_province_flag = DA_TVR_runegold_reading }
+					NOT = { has_province_flag = DA_TVR_runegold_burning }
 				}
 			}
 		}
@@ -804,9 +804,14 @@ custom_button = {
 		if = {
 			limit = {
 				4217 = {
-					has_province_flag = DA_Titanium_Vault_Relic.RuneGold_Cache
+					has_province_flag = DA_TVR_runegold_read
 				}
 			}
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.342
+			}
+		}
+		else = {
 			country_event = {
 				id = DA_Hold_Gor_Vazumbrog.340
 			}
@@ -841,15 +846,8 @@ custom_button = {
 				}
 			}
 			custom_trigger_tooltip = {
-				tooltip = DA_Relic_sealed_or_used_tt
+				tooltip = DA_TVR_algorithm_no_use_tt
 				always = no
-			}
-		}
-		if = {
-			limit = {
-				4217 = {
-					has_province_flag = DA_Titanium_Vault_Relic.Algorithm_of_Eternity
-				}
 			}
 		}
 	}
@@ -880,28 +878,26 @@ custom_button = {
 		if = {
 			limit = {
 				4217 = {
-					has_province_flag = DA_Titanium_Vault_Relic.Half_Burned_Journal_sealed
-				}
-			}
-			custom_trigger_tooltip = {
-				tooltip = DA_Relic_sealed_or_used_tt
-				always = no
-			}
-		}
-		if = {
-			limit = {
-				4217 = {
 					has_province_flag = DA_Titanium_Vault_Relic.Half_Burned_Journal
 				}
 			}
-			all_owned_province = {
-				NOT = { has_province_modifier = DA_Half_Burned_Journal_Expedition }
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_journal_unused_tt
+				4217 = {
+					NOT = { has_province_flag = DA_Titanium_Vault_Relic.Half_Burned_Journal_sealed }
+				}
+				all_owned_province = {
+					NOT = { has_province_modifier = DA_Half_Burned_Journal_Expedition }
+				}
 			}
-			any_owned_province = {
-				is_capital = no
-				OR = {
-					has_terrain = dwarven_hold
-					has_terrain = dwarven_hold_surface
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_journal_hold_tt
+				any_owned_province = {
+					is_capital = no
+					OR = {
+						has_terrain = dwarven_hold
+						has_terrain = dwarven_hold_surface
+					}
 				}
 			}
 		}
@@ -997,11 +993,24 @@ custom_button = {
 		}
 		if = {
 			limit = {
-				has_ruler_flag = DA_Titanium_Vault_Relic.Runic_Heart_in_use
+				4217 = {
+					has_province_flag = DA_Titanium_Vault_Relic.Runic_Heart
+				}
 			}
 			custom_trigger_tooltip = {
-				tooltip = DA_Relic_sealed_or_used_tt
-				always = no
+				tooltip = DA_TVR_heart_not_sealed_tt
+				4217 = {
+					NOT = { has_province_flag = DA_Titanium_Vault_Relic.Runic_Heart_sealed }
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_heart_no_bearer_tt
+				NOT = { has_country_flag = DA_Runic_Heart_has_bearer }
+				NOT = { has_ruler_flag = DA_Titanium_Vault_Relic.Runic_Heart_in_use }
+			}
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_heart_rested_tt
+				NOT = { has_country_modifier = DA_Runic_Heart_resting }
 			}
 		}
 	}
@@ -1045,7 +1054,7 @@ custom_button = {
 				4217 = { NOT = { has_province_flag = DA_Nadir_lost } }
 			}
 		}
-		# broken: what a repair asks for
+		# broken: what a repair asks for (15 Arcane Metals, or one Aetherium Ingot, and 500 ducats)
 		if = {
 			limit = {
 				DA_Hunter_found = yes
@@ -1055,10 +1064,21 @@ custom_button = {
 				}
 			}
 			DA_Nadir_instrument_can_be_repaired = yes
-			DA_arcane_metal_total_required = {
-				amount = 15
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_repair_price_Dreaming_Bell_tt
+				OR = {
+					AND = {
+						DA_arcane_metal_total_required = {
+							amount = 15
+						}
+						treasury = 500
+					}
+					AND = {
+						DA_TVR_has_aetherium_ingot = yes
+						treasury = 500
+					}
+				}
 			}
-			treasury = 500
 		}
 		# whole: what using it asks for
 		if = {
@@ -1121,7 +1141,7 @@ custom_button = {
 				4217 = { NOT = { has_province_flag = DA_Nadir_lost } }
 			}
 		}
-		# broken: what a repair asks for
+		# broken: what a repair asks for (15 Enchanted Building Materials, or one Aetherium Ingot, and 500 ducats)
 		if = {
 			limit = {
 				DA_Hunter_found = yes
@@ -1131,10 +1151,21 @@ custom_button = {
 				}
 			}
 			DA_Nadir_instrument_can_be_repaired = yes
-			DA_enchanted_building_material_total_required = {
-				amount = 15
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_repair_price_Stormcage_tt
+				OR = {
+					AND = {
+						DA_enchanted_building_material_total_required = {
+							amount = 15
+						}
+						treasury = 500
+					}
+					AND = {
+						DA_TVR_has_aetherium_ingot = yes
+						treasury = 500
+					}
+				}
 			}
-			treasury = 500
 		}
 		# whole: what using it asks for
 		if = {
@@ -1197,7 +1228,7 @@ custom_button = {
 				4217 = { NOT = { has_province_flag = DA_Nadir_lost } }
 			}
 		}
-		# broken: what a repair asks for
+		# broken: what a repair asks for (15 Alchemical Essence, or one Aetherium Ingot, and 500 ducats)
 		if = {
 			limit = {
 				DA_Hunter_found = yes
@@ -1207,10 +1238,21 @@ custom_button = {
 				}
 			}
 			DA_Nadir_instrument_can_be_repaired = yes
-			DA_alchemy_reagents_total_required = {
-				amount = 15
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_repair_price_Wardens_Tether_tt
+				OR = {
+					AND = {
+						DA_alchemy_reagents_total_required = {
+							amount = 15
+						}
+						treasury = 500
+					}
+					AND = {
+						DA_TVR_has_aetherium_ingot = yes
+						treasury = 500
+					}
+				}
 			}
-			treasury = 500
 		}
 		# whole: what using it asks for
 		if = {
@@ -1254,7 +1296,7 @@ custom_text_box = {
 }
 
 custom_button = {
-	name = DA_Titanium_Vault_Reliquary_button_25
+	name = DA_Titanium_Vault_Reliquary_button_25		# Kolgrim's Lens
 	tooltip = DA_Titanium_Vault_Reliquary_button_25_tt
 	potential = {
 		always = yes
@@ -1262,10 +1304,39 @@ custom_button = {
 	trigger = {
 		custom_trigger_tooltip = {
 			tooltip = DA_Relic_found_tt
-			always = no
+			4217 = {
+				has_province_flag = DA_Titanium_Vault_Relic.Kolgrims_Lens
+			}
+		}
+		if = {
+			limit = {
+				4217 = {
+					has_province_flag = DA_Titanium_Vault_Relic.Kolgrims_Lens
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_lens_home_tt
+				4217 = {
+					NOT = { has_province_flag = DA_TVR_lens_lent }
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_lens_rested_tt
+				NOT = { has_country_modifier = DA_Kolgrims_Lens_resting }
+			}
 		}
 	}
 	effect = {
+		if = {
+			limit = {
+				4217 = {
+					has_province_flag = DA_Titanium_Vault_Relic.Kolgrims_Lens
+				}
+			}
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.390
+			}
+		}
 	}
 }
 custom_text_box = {
@@ -1276,7 +1347,7 @@ custom_text_box = {
 }
 
 custom_button = {
-	name = DA_Titanium_Vault_Reliquary_button_26
+	name = DA_Titanium_Vault_Reliquary_button_26		# The Last Warden's Keys
 	tooltip = DA_Titanium_Vault_Reliquary_button_26_tt
 	potential = {
 		always = yes
@@ -1284,10 +1355,48 @@ custom_button = {
 	trigger = {
 		custom_trigger_tooltip = {
 			tooltip = DA_Relic_found_tt
-			always = no
+			4217 = {
+				has_province_flag = DA_Titanium_Vault_Relic.Wardens_Keys
+			}
+		}
+		if = {
+			limit = {
+				4217 = {
+					has_province_flag = DA_Titanium_Vault_Relic.Wardens_Keys
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_keys_left_tt
+				4217 = {
+					check_variable = {
+						which = DA_TVR_keys_left
+						value = 1
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_no_keyed_door_tt
+				4217 = {
+					NOT = { has_province_flag = DA_TVR_keyed_door }
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_door_left_tt
+				DA_TVR_unique_relics_remain = yes
+			}
 		}
 	}
 	effect = {
+		if = {
+			limit = {
+				4217 = {
+					has_province_flag = DA_Titanium_Vault_Relic.Wardens_Keys
+				}
+			}
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.410
+			}
+		}
 	}
 }
 custom_text_box = {
@@ -1298,7 +1407,7 @@ custom_text_box = {
 }
 
 custom_button = {
-	name = DA_Titanium_Vault_Reliquary_button_27
+	name = DA_Titanium_Vault_Reliquary_button_27		# The Mist Censer
 	tooltip = DA_Titanium_Vault_Reliquary_button_27_tt
 	potential = {
 		always = yes
@@ -1306,10 +1415,33 @@ custom_button = {
 	trigger = {
 		custom_trigger_tooltip = {
 			tooltip = DA_Relic_found_tt
-			always = no
+			4217 = {
+				has_province_flag = DA_Titanium_Vault_Relic.Mist_Censer
+			}
+		}
+		if = {
+			limit = {
+				4217 = {
+					has_province_flag = DA_Titanium_Vault_Relic.Mist_Censer
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_censer_rested_tt
+				NOT = { has_country_modifier = DA_Mist_Censer_resting }
+			}
 		}
 	}
 	effect = {
+		if = {
+			limit = {
+				4217 = {
+					has_province_flag = DA_Titanium_Vault_Relic.Mist_Censer
+				}
+			}
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.420
+			}
+		}
 	}
 }
 custom_text_box = {
@@ -1320,7 +1452,7 @@ custom_text_box = {
 }
 
 custom_button = {
-	name = DA_Titanium_Vault_Reliquary_button_28
+	name = DA_Titanium_Vault_Reliquary_button_28		# The Obsidian Seal
 	tooltip = DA_Titanium_Vault_Reliquary_button_28_tt
 	potential = {
 		always = yes
@@ -1328,10 +1460,42 @@ custom_button = {
 	trigger = {
 		custom_trigger_tooltip = {
 			tooltip = DA_Relic_found_tt
-			always = no
+			4217 = {
+				has_province_flag = DA_Titanium_Vault_Relic.Obsidian_Seal
+			}
+		}
+		if = {
+			limit = {
+				4217 = {
+					has_province_flag = DA_Titanium_Vault_Relic.Obsidian_Seal
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_seal_reachable_tt
+				NOT = {
+					AND = {
+						4217 = { has_province_flag = DA_TVR_seal_on_gate }
+						NOT = { any_owned_province = { has_province_modifier = DA_Gate_sealed_obsidian } }
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DA_TVR_seal_rested_tt
+				NOT = { has_country_modifier = DA_Obsidian_Seal_resting }
+			}
 		}
 	}
 	effect = {
+		if = {
+			limit = {
+				4217 = {
+					has_province_flag = DA_Titanium_Vault_Relic.Obsidian_Seal
+				}
+			}
+			country_event = {
+				id = DA_Hold_Gor_Vazumbrog.430
+			}
+		}
 	}
 }
 custom_text_box = {

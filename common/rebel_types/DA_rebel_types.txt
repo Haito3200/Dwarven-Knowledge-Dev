@@ -868,3 +868,110 @@ DA_Vault_Abominations = {
 		add_stability = -1
 	}
 }
+
+
+# BEGIN DA_TVR_2026_11_21
+# The Keepers of the Road: they came up the paved road beyond the journal's gate to shut it again
+# (DA_Hold_Gor_Vazumbrog.367, "Hold the gate"). If they take a province with the open gate, or win, they shut it.
+DA_Road_Keepers = {
+
+	color = { 46 46 56 }
+
+	area = nation 					# Stays within the nation
+	government = any
+	defection = none				# Does not defect
+	independence = none				# Does not strive for independence
+	gfx_type = culture_province
+
+	resilient = no
+	reinforcing = yes
+	general = yes
+	smart = yes
+	unit_transfer = yes
+	will_relocate = yes
+
+	artillery = 0.2
+	infantry = 0.8
+	cavalry = 0
+
+	morale = 1.5
+
+	# Possible handle actions
+	handle_action_negotiate = no
+	handle_action_stability = no
+	handle_action_build_core = no
+	handle_action_send_missionary = no
+
+	# Only spawned by the event
+	spawn_chance = {
+		factor = 0
+	}
+
+	# This is checked for EACH province in the Area of Operations
+	movement_evaluation = {
+		factor = 1
+		modifier = {
+			factor = 0.1
+			units_in_province = 1
+		}
+		modifier = {
+			factor = 0.001
+			controlled_by = REB
+		}
+		modifier = {
+			factor = 10
+			has_province_modifier = DA_Gate_primeval_serpentspine
+		}
+		modifier = {
+			factor = 3
+			province_id = 4217
+		}
+	}
+
+	# Province Scope
+	siege_won_trigger = {
+		always = yes
+	}
+	siege_won_effect = {
+		if = {
+			limit = { has_province_modifier = DA_Gate_primeval_serpentspine }
+			remove_province_modifier = DA_Gate_primeval_serpentspine
+			set_province_flag = DA_TVR_gate_closed
+		}
+		add_devastation = 25
+	}
+
+	# Country scope
+	can_negotiate_trigger = {
+		always = no
+	}
+
+	# Country scope
+	can_enforce_trigger = {
+		always = yes
+	}
+
+	# Localisation for their demands
+	demands_description = "DA_Road_Keepers_demand"
+
+	# Country Scope
+	demands_enforced_effect = {
+		hidden_effect = {
+			add_country_modifier = {
+				name = just_lost_to_rebels
+				duration = 10
+				hidden = yes
+			}
+		}
+		every_owned_province = {
+			limit = {
+				has_province_modifier = DA_Gate_primeval_serpentspine
+			}
+			remove_province_modifier = DA_Gate_primeval_serpentspine
+			set_province_flag = DA_TVR_gate_closed
+		}
+		add_prestige = -25
+		add_stability = -1
+	}
+}
+# END DA_TVR_2026_11_21

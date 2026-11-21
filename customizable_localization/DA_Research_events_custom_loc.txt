@@ -1,0 +1,33 @@
+# Random research events (events/DA_Research_events.txt): the line at the top of every description.
+# 21 November 2026, "Claude files/tools/apply_research_progress_line_2026-11-21.py".
+# It names Research Progress, so that "Warforged Infantry: 14 of 48" no longer reads as a count of
+# regiments. A research without a tile title (DA_PR_get_current gives "Research in progress" for it) gets
+# the line without a name: the general research of DA_General_Research_events.1 and the Mega Engineering
+# projects. The school studies have no title either, but get no random research event.
+
+defined_text = {
+	name = DA_research_event_status
+	random = no
+	text = {
+		localisation_key = DA_research_event_status_plain
+		trigger = {
+			OR = {
+				has_country_flag = DA_research_flag.general_arcane_research
+				has_country_flag = DA_research_flag.general_steam_research
+				has_country_flag = DA_research_flag.general_electric_research
+				has_country_flag = DA_research_flag.ME_Core_Driller
+				has_country_flag = DA_research_flag.ME_Mega_Hold
+				has_country_flag = DA_research_flag.ME_Mega_Port
+				has_country_flag = DA_research_flag.ME_Megalopolis
+				has_country_flag = DA_research_flag.ME_Floating_Fortress
+				has_country_flag = DA_research_flag.ME_Anti_Magic_Barrier
+				has_country_flag = DA_research_flag.ME_ambient_mana_collector
+				has_country_flag = DA_research_flag.ME_Hyper_Conductive_Mana_Reserve
+			}
+		}
+	}
+	text = {
+		localisation_key = DA_research_event_status_named
+		trigger = { always = yes }
+	}
+}
