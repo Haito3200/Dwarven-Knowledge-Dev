@@ -4,12 +4,15 @@ country_event = {
 	id = DA_Government_event.0 # opening explanation: the five schools, their buildings and the five-year report (first day of the game)
 	title = "DA_Government_event.0.t"
 	desc = "DA_Government_event.0.d"
-	picture = INVENTION_eventPicture
+	picture = DA_research_arcane_eventPicture
 
 	is_triggered_only = yes
-	fire_only_once = yes
-	trigger = {
+	trigger = {	# night check 2026-11-23: once per player (fire_only_once is once per game, so in multiplayer only one player saw it)
 		ai = no
+		NOT = { has_country_flag = DA_opening_explained }
+	}
+	immediate = {
+		hidden_effect = { set_country_flag = DA_opening_explained }
 	}
 
 	option = {

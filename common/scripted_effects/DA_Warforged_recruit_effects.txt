@@ -1,0 +1,99 @@
+# Warforged regiments raised from Metallurgy > Regiments: the x1 and x10 buttons of
+# common/custom_gui/DA_Metallurgy_interface_main.txt.
+# 23 November 2026, "Claude files/tools/apply_advisors_regiments_research_2026-11-23.py".
+#
+# A regiment is raised only while fewer of its kind are in service than its Warforged force limit: a limit of
+# 0.5 lets one in, never ten, and a whole limit is never passed. x10 raises up to ten, one at a time, and stops
+# at the limit or when the ducats or the men for the next one run out; each regiment is paid as it is raised.
+# The buttons show this as texts and run it hidden. Infantry: Artificer infantry (rajput) for a country with
+# DA_enable_metallurgy_System_artificer, Warforged infantry (musketeer) otherwise; both under the infantry limit.
+# No else in these effects: in a scripted effect an else branch can drop effects ("Else branches in scripted
+# effects", 16 November 2026).
+
+# The Warforged force limits and the regiments in service, the numbers Metallurgy > Regiments shows.
+# Variables only; country scope.
+DA_WF_refresh_counts = {
+	export_to_variable = { variable_name = DA_Max_amount_of_warforged_infantry value = modifier:DA_fake_warforged_infantry_force_limit }
+	export_to_variable = { variable_name = DA_amount_of_warforged_infantry_modifier value = modifier:DA_fake_warforged_infantry_force_limit_modifier }
+	change_variable = { which = DA_amount_of_warforged_infantry_modifier value = 1 }
+	multiply_variable = { which = DA_Max_amount_of_warforged_infantry which = DA_amount_of_warforged_infantry_modifier }
+	if = {
+		limit = { has_country_flag = DA_enable_metallurgy_System_artificer }
+		export_to_variable = { variable_name = DA_current_amount_of_warforged_infantry value = trigger_value:num_of_rajput }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = DA_enable_metallurgy_System_artificer } }
+		export_to_variable = { variable_name = DA_current_amount_of_warforged_infantry value = trigger_value:num_of_musketeers }
+	}
+	export_to_variable = { variable_name = DA_Max_amount_of_warforged_cavalry value = modifier:DA_fake_warforged_cavalry_force_limit }
+	export_to_variable = { variable_name = DA_amount_of_warforged_cavalry_modifier value = modifier:DA_fake_warforged_cavalry_force_limit_modifier }
+	change_variable = { which = DA_amount_of_warforged_cavalry_modifier value = 1 }
+	multiply_variable = { which = DA_Max_amount_of_warforged_cavalry which = DA_amount_of_warforged_cavalry_modifier }
+	export_to_variable = { variable_name = DA_current_amount_of_warforged_cavalry value = trigger_value:num_of_qizilbash }
+	export_to_variable = { variable_name = DA_Max_amount_of_warforged_artillery value = modifier:DA_fake_warforged_artillery_force_limit }
+	export_to_variable = { variable_name = DA_amount_of_warforged_artillery_modifier value = modifier:DA_fake_warforged_artillery_force_limit_modifier }
+	change_variable = { which = DA_amount_of_warforged_artillery_modifier value = 1 }
+	multiply_variable = { which = DA_Max_amount_of_warforged_artillery which = DA_amount_of_warforged_artillery_modifier }
+	export_to_variable = { variable_name = DA_current_amount_of_warforged_artillery value = trigger_value:num_of_streltsy }
+}
+
+# One regiment in the capital. create_unit_forcelimit_percentage raises 1% of the land force limit; the
+# temporary force-limit reducers of the old buttons keep that at one regiment, and come off at once.
+DA_WF_raise_one_infantry = {
+	if = {
+		limit = { has_country_flag = DA_enable_metallurgy_System_artificer }
+		if = {
+			limit = { land_forcelimit = 1000 }
+			add_country_modifier = { name = DA_land_force_limit_temp_reducer_99 duration = -1 }
+		}
+		if = {
+			limit = { land_forcelimit = 100 NOT = { land_forcelimit = 1000 } }
+			add_country_modifier = { name = DA_land_force_limit_temp_reducer_95 duration = -1 }
+		}
+		create_unit_forcelimit_percentage = { type = infantry special_unit_category = rajput force_limit_percentage = 0.01 }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = DA_enable_metallurgy_System_artificer } }
+		add_country_modifier = { name = DA_land_force_limit_temp_reducer_99 duration = -1 }
+		create_unit_forcelimit_percentage = { type = infantry special_unit_category = musketeer force_limit_percentage = 0.01 }
+	}
+	remove_country_modifier = DA_land_force_limit_temp_reducer_95
+	remove_country_modifier = DA_land_force_limit_temp_reducer_99
+}
+DA_WF_raise_one_cavalry = {
+	add_country_modifier = { name = DA_land_force_limit_temp_reducer_99 duration = -1 }
+	create_unit_forcelimit_percentage = { type = cavalry special_unit_category = qizilbash force_limit_percentage = 0.01 }
+	remove_country_modifier = DA_land_force_limit_temp_reducer_99
+}
+DA_WF_raise_one_artillery = {
+	add_country_modifier = { name = DA_land_force_limit_temp_reducer_99 duration = -1 }
+	create_unit_forcelimit_percentage = { type = artillery special_unit_category = streltsy force_limit_percentage = 0.01 }
+	remove_country_modifier = DA_land_force_limit_temp_reducer_99
+}
+
+# Up to $most$ regiments of $kind$ (infantry, cavalry or artillery) at $ducats$ ducats and 1,000 men each.
+# The flag is the guard of tooltip_guard.py: a tooltip walk finds it unset and skips the loop.
+DA_WF_recruit = {
+	set_country_flag = DA_hidden_effect_running
+	if = {
+		limit = { has_country_flag = DA_hidden_effect_running }
+		DA_WF_refresh_counts = yes
+		set_variable = { which = DA_WF_to_raise value = $most$ }
+		while = {
+			limit = {
+				check_variable = { which = DA_WF_to_raise value = 1 }
+				treasury = $ducats$
+				manpower = 1
+				NOT = { check_variable = { which = DA_current_amount_of_warforged_$kind$ which = DA_Max_amount_of_warforged_$kind$ } }
+			}
+			add_treasury = -$ducats$
+			add_manpower = -1
+			DA_WF_raise_one_$kind$ = yes
+			change_variable = { which = DA_current_amount_of_warforged_$kind$ value = 1 }
+			subtract_variable = { which = DA_WF_to_raise value = 1 }
+		}
+		set_variable = { which = DA_WF_to_raise value = 0 }
+		DA_WF_refresh_counts = yes
+	}
+	clr_country_flag = DA_hidden_effect_running
+}

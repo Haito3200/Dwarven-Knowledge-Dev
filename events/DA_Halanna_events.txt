@@ -524,6 +524,7 @@ country_event = { # Experiment III, the Awakening: Halanna steps out, in the lik
 			clr_country_flag = DA_Wonder_DA_Ancient_Research_facility1_in_use
 			set_country_flag = DA_Halanna_exp_3_done
 			set_country_flag = DA_Halanna_awake
+			set_global_flag = DA_Halanna_woken	# night check 2026-11-23: she wakes once per world (multiplayer)
 			# her recovery starts at ten times the care the Heart was shown (20 to 50)
 			set_variable = { which = DA_Halanna_favor which = DA_Halanna_care }
 			multiply_variable = { which = DA_Halanna_favor value = 10 }
@@ -982,6 +983,10 @@ country_event = { # the Offer the Throne button
 			change_government = monarchy
 		}
 		custom_tooltip = DA_Halanna_ruler_tt
+		hidden_effect = {	# night check 2026-11-23: the ruler who steps down takes Anbennar's lich or vampire state along
+			if = { limit = { ruler_is_lich = yes } kill_a_lich_effect = yes }
+			if = { limit = { ruler_is_vampire = yes } remove_vampire_immortality = yes }
+		}
 		define_ruler = {
 			name = "Halanna"
 			dynasty = "Earthmother"
@@ -1057,5 +1062,49 @@ country_event = { # the coronation
 				duration = 3650
 			}
 		}
+	}
+}
+
+
+#######################################################
+# Halanna leaves the throne (night check 2026-11-23)
+#######################################################
+
+country_event = { # hidden: she no longer sits on our throne (on_new_monarch, on_monarch_death, yearly)
+	id = DA_Halanna_heart.84
+	title = "DA_Halanna_heart.85.t"
+	desc = "DA_Halanna_heart.85.d"
+	picture = PRAYING_eventPicture
+
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = DA_Halanna_rules
+		NOT = { has_ruler_flag = DA_Halanna_ruler }
+	}
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = DA_Halanna_rules
+			set_country_flag = DA_Halanna_fallen
+			country_event = { id = DA_Halanna_heart.85 }
+		}
+	}
+	option = {
+		name = "DA_Halanna_heart.85.a"
+	}
+}
+
+country_event = { # the player is told
+	id = DA_Halanna_heart.85
+	title = "DA_Halanna_heart.85.t"
+	desc = "DA_Halanna_heart.85.d"
+	picture = PRAYING_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = "DA_Halanna_heart.85.a"
+		goto = 4119
+		custom_tooltip = DA_Halanna_heart.85.a.tt
 	}
 }

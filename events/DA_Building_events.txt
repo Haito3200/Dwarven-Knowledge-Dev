@@ -867,10 +867,13 @@ country_event = {
 	picture = INVENTION_eventPicture
 	
 	is_triggered_only = yes
-	fire_only_once = yes
 	
-	trigger = {
-		always = yes
+	trigger = {	# night check 2026-11-23: once per player (fire_only_once is once per game, so in multiplayer only one player saw it)
+		ai = no
+		NOT = { has_country_flag = DA_railway_explained }
+	}
+	immediate = {
+		hidden_effect = { set_country_flag = DA_railway_explained }
 	}
 	
 	option = {

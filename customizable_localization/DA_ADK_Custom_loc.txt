@@ -209,8 +209,23 @@ defined_text = {
     text = { localisation_key = "0" }
 }
 
-
-
-
-
-
+# The hold's exploration numbers, shown from the hold exploration menu (error.log, 23 November 2026): a hold not yet
+# explored has neither variable, so print 0 / 1 until it has them. Called as [This.DA_HX_completion_now] (This = the hold).
+defined_text = {
+	name = DA_HX_completion_now
+    random = no
+    text = {
+        localisation_key = "[This.DA_exp_completion_rate.GetValue]"
+        trigger = { NOT = { is_variable_equal = { which = DA_exp_completion_rate value = 0 } } }
+    }
+    text = { localisation_key = "0" }
+}
+defined_text = {
+	name = DA_HX_completion_max
+    random = no
+    text = {
+        localisation_key = "[This.DA_exp_completion_rate_max.GetValue]"
+        trigger = { NOT = { is_variable_equal = { which = DA_exp_completion_rate_max value = 0 } } }
+    }
+    text = { localisation_key = "1" }
+}

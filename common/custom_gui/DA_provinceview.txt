@@ -728,7 +728,7 @@ custom_button = {
         } #First matched frame clause will be used.
     }
 	potential = {
-		always = yes
+		owned_by = FROM	# doc 116: only our own provinces; the frames test the owner's flags
 	}
 	trigger = {
 		owner = {
@@ -900,6 +900,7 @@ custom_button = { #Button for the UI when building UI is closed
 	tooltip = DA_Turrets_of_Orldhum_Province_Button
 	potential = {
 		region = west_dwarovar_region
+		owned_by = FROM	# doc 116: our build button; its trigger tests the owner
 	}
 	trigger = {
 		if = {
@@ -1057,8 +1058,9 @@ custom_icon = {
 custom_button = { #Button for the UI when targeting enemy provinces
 	name = DA_Medicine_poison_Province_Button
 	tooltip = DA_Medicine_poison_Province_Button
-	potential = {
-		always = yes
+	potential = {	# doc 116: only provinces of other countries; the trigger tests the owner's spy network
+		NOT = { is_empty = yes }
+		NOT = { owned_by = FROM }
 	}
 	trigger = {
 		from = {

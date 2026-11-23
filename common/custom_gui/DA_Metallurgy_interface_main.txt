@@ -202,304 +202,81 @@ custom_button = {
 
 
 custom_button = {
+	# One regiment at a time, within the force limit: DA_WF_recruit (common/scripted_effects/
+	# DA_Warforged_recruit_effects.txt), 23 November 2026.
 	name = DA_Metallurgy_recruit_x1_button_infantry
 	tooltip = DA_Metallurgy_recruit_x1_button_infantry_tt
 	potential = {
-        always = yes
+		always = yes
 	}
 	trigger = {
 		DA_can_use_infantry = yes
 		treasury = 10
-        manpower = 1
-        custom_trigger_tooltip = {
-            tooltip = DA_Warforged_Infantry_Forcelimit_tt
-            check_variable = {
-                which = DA_Max_amount_of_warforged_infantry
-                which = DA_current_amount_of_warforged_infantry
-            }
-        }
-        custom_trigger_tooltip = {
-            tooltip = DA_Warforged_infantry_enabled_tt
+		manpower = 1
+		custom_trigger_tooltip = {
+			tooltip = DA_Warforged_Infantry_Forcelimit_tt
+			NOT = {
+				check_variable = {
+					which = DA_current_amount_of_warforged_infantry
+					which = DA_Max_amount_of_warforged_infantry
+				}
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = DA_Warforged_infantry_enabled_tt
 			has_country_flag = DA_enable_metallurgy_System
-        }
+		}
 	}
 	effect = {
-        add_treasury = -10
-        add_manpower = -1
-        if = {
-            limit = { has_country_flag = DA_enable_metallurgy_System_artificer }
-            custom_tooltip = DA_create_1_Artificer_infantry_tt
-            hidden_effect = {
-                if = {
-                    limit = {
-                        land_forcelimit = 1000
-                    }
-                    add_country_modifier = {
-                        name = DA_land_force_limit_temp_reducer_99
-                        duration = -1
-                    }
-                }
-                else_if = {
-                    limit = {
-                        land_forcelimit = 100
-                    }
-                    add_country_modifier = {
-                        name = DA_land_force_limit_temp_reducer_95
-                        duration = -1
-                    }
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = rajput
-                    force_limit_percentage = 0.01
-                }
-                remove_country_modifier = DA_land_force_limit_temp_reducer_95
-                remove_country_modifier = DA_land_force_limit_temp_reducer_99
-            }
-        }
-        else = {
-            custom_tooltip = DA_create_1_Warforged_infantry_tt
-            hidden_effect = {
-                
-                add_country_modifier = {
-                    name = DA_land_force_limit_temp_reducer_99
-                    duration = -1
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = musketeer
-                    force_limit_percentage = 0.01
-                }
-                remove_country_modifier = DA_land_force_limit_temp_reducer_95
-                remove_country_modifier = DA_land_force_limit_temp_reducer_99
-            }
-        }
-        hidden_effect = {
-            export_to_variable = {
-                value = modifier:DA_fake_warforged_infantry_force_limit
-                variable_name = DA_Max_amount_of_warforged_infantry
-            }
-            export_to_variable = {
-                value = modifier:DA_fake_warforged_infantry_force_limit_modifier
-                variable_name = DA_amount_of_warforged_infantry_modifier
-            }
-            change_variable = {
-                which = DA_amount_of_warforged_infantry_modifier
-                value = 1
-            }
-            multiply_variable = {
-                which = DA_Max_amount_of_warforged_infantry
-                which = DA_amount_of_warforged_infantry_modifier
-            }
-            if = {
-                limit = { has_country_flag = DA_enable_metallurgy_System_artificer }
-                export_to_variable = {
-                    value = trigger_value:num_of_rajput
-                    variable_name = DA_current_amount_of_warforged_infantry
-                }
-            }
-            else = {
-                export_to_variable = {
-                    value = trigger_value:num_of_musketeers
-                    variable_name = DA_current_amount_of_warforged_infantry
-                }
-            }
-        }
+		if = {
+			limit = { has_country_flag = DA_enable_metallurgy_System_artificer }
+			custom_tooltip = DA_create_1_Artificer_infantry_tt
+		}
+		else = {
+			custom_tooltip = DA_create_1_Warforged_infantry_tt
+		}
+		hidden_effect = {
+			DA_WF_recruit = { kind = infantry ducats = 10 most = 1 }
+		}
 	}
 }
 custom_button = {
+	# One regiment at a time, within the force limit: DA_WF_recruit (common/scripted_effects/
+	# DA_Warforged_recruit_effects.txt), 23 November 2026.
 	name = DA_Metallurgy_recruit_x10_button_infantry
 	tooltip = DA_Metallurgy_recruit_x10_button_infantry_tt
 	potential = {
-        always = yes
+		always = yes
 	}
 	trigger = {
 		DA_can_use_infantry = yes
-		treasury = 100
-        manpower = 10
-        custom_trigger_tooltip = {
-            tooltip = DA_Warforged_Infantry_Forcelimit_tt
-            check_variable = {
-                which = DA_Max_amount_of_warforged_infantry
-                which = DA_current_amount_of_warforged_infantry
-            }
-        }
-        custom_trigger_tooltip = {
-            tooltip = DA_Warforged_infantry_enabled_tt
+		treasury = 10
+		manpower = 1
+		custom_trigger_tooltip = {
+			tooltip = DA_Warforged_Infantry_Forcelimit_tt
+			NOT = {
+				check_variable = {
+					which = DA_current_amount_of_warforged_infantry
+					which = DA_Max_amount_of_warforged_infantry
+				}
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = DA_Warforged_infantry_enabled_tt
 			has_country_flag = DA_enable_metallurgy_System
-        }
+		}
 	}
 	effect = {
-        add_treasury = -100
-        add_manpower = -10
-        if = {
-            limit = { has_country_flag = DA_enable_metallurgy_System_artificer }
-            custom_tooltip = DA_create_10_Artificer_infantry_tt
-            hidden_effect = {
-                if = {
-                    limit = {
-                        land_forcelimit = 1000
-                    }
-                    add_country_modifier = {
-                        name = DA_land_force_limit_temp_reducer_99
-                        duration = -1
-                    }
-                }
-                else_if = {
-                    limit = {
-                        land_forcelimit = 100
-                    }
-                    add_country_modifier = {
-                        name = DA_land_force_limit_temp_reducer_95
-                        duration = -1
-                    }
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = rajput
-                    force_limit_percentage = 0.01
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = rajput
-                    force_limit_percentage = 0.01
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = rajput
-                    force_limit_percentage = 0.01
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = rajput
-                    force_limit_percentage = 0.01
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = rajput
-                    force_limit_percentage = 0.01
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = rajput
-                    force_limit_percentage = 0.01
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = rajput
-                    force_limit_percentage = 0.01
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = rajput
-                    force_limit_percentage = 0.01
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = rajput
-                    force_limit_percentage = 0.01
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = rajput
-                    force_limit_percentage = 0.01
-                }
-                remove_country_modifier = DA_land_force_limit_temp_reducer_95
-                remove_country_modifier = DA_land_force_limit_temp_reducer_99
-            }
-        }
-        else = {
-            custom_tooltip = DA_create_10_Warforged_infantry_tt
-            hidden_effect = {
-                add_country_modifier = {
-                    name = DA_land_force_limit_temp_reducer_99
-                    duration = -1
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = musketeer
-                    force_limit_percentage = 0.01
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = musketeer
-                    force_limit_percentage = 0.01
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = musketeer
-                    force_limit_percentage = 0.01
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = musketeer
-                    force_limit_percentage = 0.01
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = musketeer
-                    force_limit_percentage = 0.01
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = musketeer
-                    force_limit_percentage = 0.01
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = musketeer
-                    force_limit_percentage = 0.01
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = musketeer
-                    force_limit_percentage = 0.01
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = musketeer
-                    force_limit_percentage = 0.01
-                }
-                create_unit_forcelimit_percentage = {
-                    type = infantry
-                    special_unit_category = musketeer
-                    force_limit_percentage = 0.01
-                }
-                remove_country_modifier = DA_land_force_limit_temp_reducer_95
-                remove_country_modifier = DA_land_force_limit_temp_reducer_99
-            }
-        }
-        hidden_effect = {
-            export_to_variable = {
-                value = modifier:DA_fake_warforged_infantry_force_limit
-                variable_name = DA_Max_amount_of_warforged_infantry
-            }
-            export_to_variable = {
-                value = modifier:DA_fake_warforged_infantry_force_limit_modifier
-                variable_name = DA_amount_of_warforged_infantry_modifier
-            }
-            change_variable = {
-                which = DA_amount_of_warforged_infantry_modifier
-                value = 1
-            }
-            multiply_variable = {
-                which = DA_Max_amount_of_warforged_infantry
-                which = DA_amount_of_warforged_infantry_modifier
-            }
-            if = {
-                limit = { has_country_flag = DA_enable_metallurgy_System_artificer }
-                export_to_variable = {
-                    value = trigger_value:num_of_rajput
-                    variable_name = DA_current_amount_of_warforged_infantry
-                }
-            }
-            else = {
-                export_to_variable = {
-                    value = trigger_value:num_of_musketeers
-                    variable_name = DA_current_amount_of_warforged_infantry
-                }
-            }
-        }
+		if = {
+			limit = { has_country_flag = DA_enable_metallurgy_System_artificer }
+			custom_tooltip = DA_create_10_Artificer_infantry_tt
+		}
+		else = {
+			custom_tooltip = DA_create_10_Warforged_infantry_tt
+		}
+		hidden_effect = {
+			DA_WF_recruit = { kind = infantry ducats = 10 most = 10 }
+		}
 	}
 }
 custom_button = {
@@ -524,170 +301,69 @@ custom_text_box = {
 
 
 custom_button = {
+	# One regiment at a time, within the force limit: DA_WF_recruit (common/scripted_effects/
+	# DA_Warforged_recruit_effects.txt), 23 November 2026.
 	name = DA_Metallurgy_recruit_x1_button_cavalry
 	tooltip = DA_Metallurgy_recruit_x1_button_cavalry_tt
 	potential = {
-        always = yes
+		always = yes
 	}
 	trigger = {
 		DA_can_use_cavalry = yes
 		treasury = 30
-        manpower = 1
-        custom_trigger_tooltip = {
-            tooltip = DA_Warforged_Juggernauts_Forcelimit_tt
-            check_variable = {
-                which = DA_Max_amount_of_warforged_cavalry
-                which = DA_current_amount_of_warforged_cavalry
-            }
-        }
-        custom_trigger_tooltip = {
-            tooltip = DA_Warforged_juggernauts_enabled_tt
+		manpower = 1
+		custom_trigger_tooltip = {
+			tooltip = DA_Warforged_Juggernauts_Forcelimit_tt
+			NOT = {
+				check_variable = {
+					which = DA_current_amount_of_warforged_cavalry
+					which = DA_Max_amount_of_warforged_cavalry
+				}
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = DA_Warforged_juggernauts_enabled_tt
 			has_country_flag = DA_enable_metallurgy_System_cav
-        }
+		}
 	}
 	effect = {
-        add_treasury = -30
-        add_manpower = -1
-        custom_tooltip = DA_create_1_Warforged_cavalry_tt
-        hidden_effect = {
-            add_country_modifier = {
-                name = DA_land_force_limit_temp_reducer_99
-                duration = -1
-            }
-            create_unit_forcelimit_percentage = {
-                type = cavalry
-                special_unit_category = qizilbash
-                force_limit_percentage = 0.01
-            }
-            remove_country_modifier = DA_land_force_limit_temp_reducer_95
-            remove_country_modifier = DA_land_force_limit_temp_reducer_99
-            export_to_variable = {
-                value = modifier:DA_fake_warforged_cavalry_force_limit
-                variable_name = DA_Max_amount_of_warforged_cavalry
-            }
-            export_to_variable = {
-                value = modifier:DA_fake_warforged_cavalry_force_limit_modifier
-                variable_name = DA_amount_of_warforged_cavalry_modifier
-            }
-            change_variable = {
-                which = DA_amount_of_warforged_cavalry_modifier
-                value = 1
-            }
-            multiply_variable = {
-                which = DA_Max_amount_of_warforged_cavalry
-                which = DA_amount_of_warforged_cavalry_modifier
-            }
-            export_to_variable = {
-                value = trigger_value:num_of_qizilbash
-                variable_name = DA_current_amount_of_warforged_cavalry
-            }
-        }
+		custom_tooltip = DA_create_1_Warforged_cavalry_tt
+		hidden_effect = {
+			DA_WF_recruit = { kind = cavalry ducats = 30 most = 1 }
+		}
 	}
 }
 custom_button = {
+	# One regiment at a time, within the force limit: DA_WF_recruit (common/scripted_effects/
+	# DA_Warforged_recruit_effects.txt), 23 November 2026.
 	name = DA_Metallurgy_recruit_x10_button_cavalry
 	tooltip = DA_Metallurgy_recruit_x10_button_cavalry_tt
 	potential = {
-        always = yes
+		always = yes
 	}
 	trigger = {
 		DA_can_use_cavalry = yes
-		treasury = 300
-        manpower = 10
-        custom_trigger_tooltip = {
-            tooltip = DA_Warforged_Juggernauts_Forcelimit_tt
-            check_variable = {
-                which = DA_Max_amount_of_warforged_cavalry
-                which = DA_current_amount_of_warforged_cavalry
-            }
-        }
-        custom_trigger_tooltip = {
-            tooltip = DA_Warforged_juggernauts_enabled_tt
+		treasury = 30
+		manpower = 1
+		custom_trigger_tooltip = {
+			tooltip = DA_Warforged_Juggernauts_Forcelimit_tt
+			NOT = {
+				check_variable = {
+					which = DA_current_amount_of_warforged_cavalry
+					which = DA_Max_amount_of_warforged_cavalry
+				}
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = DA_Warforged_juggernauts_enabled_tt
 			has_country_flag = DA_enable_metallurgy_System_cav
-        }
+		}
 	}
 	effect = {
-        add_treasury = -300
-        add_manpower = -10
-        custom_tooltip = DA_create_10_Warforged_cavalry_tt
-        hidden_effect = {
-            add_country_modifier = {
-                name = DA_land_force_limit_temp_reducer_99
-                duration = -1
-            }
-            create_unit_forcelimit_percentage = {
-                type = cavalry
-                special_unit_category = qizilbash
-                force_limit_percentage = 0.01
-            }
-            create_unit_forcelimit_percentage = {
-                type = cavalry
-                special_unit_category = qizilbash
-                force_limit_percentage = 0.01
-            }
-            create_unit_forcelimit_percentage = {
-                type = cavalry
-                special_unit_category = qizilbash
-                force_limit_percentage = 0.01
-            }
-            create_unit_forcelimit_percentage = {
-                type = cavalry
-                special_unit_category = qizilbash
-                force_limit_percentage = 0.01
-            }
-            create_unit_forcelimit_percentage = {
-                type = cavalry
-                special_unit_category = qizilbash
-                force_limit_percentage = 0.01
-            }
-            create_unit_forcelimit_percentage = {
-                type = cavalry
-                special_unit_category = qizilbash
-                force_limit_percentage = 0.01
-            }
-            create_unit_forcelimit_percentage = {
-                type = cavalry
-                special_unit_category = qizilbash
-                force_limit_percentage = 0.01
-            }
-            create_unit_forcelimit_percentage = {
-                type = cavalry
-                special_unit_category = qizilbash
-                force_limit_percentage = 0.01
-            }
-            create_unit_forcelimit_percentage = {
-                type = cavalry
-                special_unit_category = qizilbash
-                force_limit_percentage = 0.01
-            }
-            create_unit_forcelimit_percentage = {
-                type = cavalry
-                special_unit_category = qizilbash
-                force_limit_percentage = 0.01
-            }
-            remove_country_modifier = DA_land_force_limit_temp_reducer_95
-            remove_country_modifier = DA_land_force_limit_temp_reducer_99
-            export_to_variable = {
-                value = modifier:DA_fake_warforged_cavalry_force_limit
-                variable_name = DA_Max_amount_of_warforged_cavalry
-            }
-            export_to_variable = {
-                value = modifier:DA_fake_warforged_cavalry_force_limit_modifier
-                variable_name = DA_amount_of_warforged_cavalry_modifier
-            }
-            change_variable = {
-                which = DA_amount_of_warforged_cavalry_modifier
-                value = 1
-            }
-            multiply_variable = {
-                which = DA_Max_amount_of_warforged_cavalry
-                which = DA_amount_of_warforged_cavalry_modifier
-            }
-            export_to_variable = {
-                value = trigger_value:num_of_qizilbash
-                variable_name = DA_current_amount_of_warforged_cavalry
-            }
-        }
+		custom_tooltip = DA_create_10_Warforged_cavalry_tt
+		hidden_effect = {
+			DA_WF_recruit = { kind = cavalry ducats = 30 most = 10 }
+		}
 	}
 }
 custom_button = {
@@ -711,168 +387,67 @@ custom_text_box = {
 
 
 custom_button = {
+	# One regiment at a time, within the force limit: DA_WF_recruit (common/scripted_effects/
+	# DA_Warforged_recruit_effects.txt), 23 November 2026.
 	name = DA_Metallurgy_recruit_x1_button_artillery
 	tooltip = DA_Metallurgy_recruit_x1_button_artillery_tt
 	potential = {
-        always = yes
+		always = yes
 	}
 	trigger = {
 		treasury = 35
-        manpower = 1
-        custom_trigger_tooltip = {
-            tooltip = DA_Warforged_artillery_Forcelimit_tt
-            check_variable = {
-                which = DA_Max_amount_of_warforged_artillery
-                which = DA_current_amount_of_warforged_artillery
-            }
-        }
-        custom_trigger_tooltip = {
-            tooltip = DA_Warforged_artillery_enabled_tt
+		manpower = 1
+		custom_trigger_tooltip = {
+			tooltip = DA_Warforged_artillery_Forcelimit_tt
+			NOT = {
+				check_variable = {
+					which = DA_current_amount_of_warforged_artillery
+					which = DA_Max_amount_of_warforged_artillery
+				}
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = DA_Warforged_artillery_enabled_tt
 			has_country_flag = DA_enable_metallurgy_System_art
-        }
+		}
 	}
 	effect = {
-        add_treasury = -35
-        add_manpower = -1
-        custom_tooltip = DA_create_1_Warforged_artillery_tt
-        hidden_effect = {
-            add_country_modifier = {
-                name = DA_land_force_limit_temp_reducer_99
-                duration = -1
-            }
-            create_unit_forcelimit_percentage = {
-                type = artillery
-                special_unit_category = streltsy
-                force_limit_percentage = 0.01
-            }
-            remove_country_modifier = DA_land_force_limit_temp_reducer_95
-            remove_country_modifier = DA_land_force_limit_temp_reducer_99
-            export_to_variable = {
-                value = modifier:DA_fake_warforged_artillery_force_limit
-                variable_name = DA_Max_amount_of_warforged_artillery
-            }
-            export_to_variable = {
-                value = modifier:DA_fake_warforged_artillery_force_limit_modifier
-                variable_name = DA_amount_of_warforged_artillery_modifier
-            }
-            change_variable = {
-                which = DA_amount_of_warforged_artillery_modifier
-                value = 1
-            }
-            multiply_variable = {
-                which = DA_Max_amount_of_warforged_artillery
-                which = DA_amount_of_warforged_artillery_modifier
-            }
-            export_to_variable = {
-                value = trigger_value:num_of_streltsy
-                variable_name = DA_current_amount_of_warforged_artillery
-            }
-        }
+		custom_tooltip = DA_create_1_Warforged_artillery_tt
+		hidden_effect = {
+			DA_WF_recruit = { kind = artillery ducats = 35 most = 1 }
+		}
 	}
 }
 custom_button = {
+	# One regiment at a time, within the force limit: DA_WF_recruit (common/scripted_effects/
+	# DA_Warforged_recruit_effects.txt), 23 November 2026.
 	name = DA_Metallurgy_recruit_x10_button_artillery
 	tooltip = DA_Metallurgy_recruit_x10_button_artillery_tt
 	potential = {
-        always = yes
+		always = yes
 	}
 	trigger = {
-		treasury = 350
-        manpower = 10
-        custom_trigger_tooltip = {
-            tooltip = DA_Warforged_artillery_Forcelimit_tt
-            check_variable = {
-                which = DA_Max_amount_of_warforged_artillery
-                which = DA_current_amount_of_warforged_artillery
-            }
-        }
-        custom_trigger_tooltip = {
-            tooltip = DA_Warforged_artillery_enabled_tt
+		treasury = 35
+		manpower = 1
+		custom_trigger_tooltip = {
+			tooltip = DA_Warforged_artillery_Forcelimit_tt
+			NOT = {
+				check_variable = {
+					which = DA_current_amount_of_warforged_artillery
+					which = DA_Max_amount_of_warforged_artillery
+				}
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = DA_Warforged_artillery_enabled_tt
 			has_country_flag = DA_enable_metallurgy_System_art
-        }
+		}
 	}
 	effect = {
-        add_treasury = -350
-        add_manpower = -10
-        custom_tooltip = DA_create_10_Warforged_artillery_tt
-        hidden_effect = {
-            add_country_modifier = {
-                name = DA_land_force_limit_temp_reducer_99
-                duration = -1
-            }
-            create_unit_forcelimit_percentage = {
-                type = artillery
-                special_unit_category = streltsy
-                force_limit_percentage = 0.01
-            }
-            create_unit_forcelimit_percentage = {
-                type = artillery
-                special_unit_category = streltsy
-                force_limit_percentage = 0.01
-            }
-            create_unit_forcelimit_percentage = {
-                type = artillery
-                special_unit_category = streltsy
-                force_limit_percentage = 0.01
-            }
-            create_unit_forcelimit_percentage = {
-                type = artillery
-                special_unit_category = streltsy
-                force_limit_percentage = 0.01
-            }
-            create_unit_forcelimit_percentage = {
-                type = artillery
-                special_unit_category = streltsy
-                force_limit_percentage = 0.01
-            }
-            create_unit_forcelimit_percentage = {
-                type = artillery
-                special_unit_category = streltsy
-                force_limit_percentage = 0.01
-            }
-            create_unit_forcelimit_percentage = {
-                type = artillery
-                special_unit_category = streltsy
-                force_limit_percentage = 0.01
-            }
-            create_unit_forcelimit_percentage = {
-                type = artillery
-                special_unit_category = streltsy
-                force_limit_percentage = 0.01
-            }
-            create_unit_forcelimit_percentage = {
-                type = artillery
-                special_unit_category = streltsy
-                force_limit_percentage = 0.01
-            }
-            create_unit_forcelimit_percentage = {
-                type = artillery
-                special_unit_category = streltsy
-                force_limit_percentage = 0.01
-            }
-            remove_country_modifier = DA_land_force_limit_temp_reducer_95
-            remove_country_modifier = DA_land_force_limit_temp_reducer_99
-            export_to_variable = {
-                value = modifier:DA_fake_warforged_artillery_force_limit
-                variable_name = DA_Max_amount_of_warforged_artillery
-            }
-            export_to_variable = {
-                value = modifier:DA_fake_warforged_artillery_force_limit_modifier
-                variable_name = DA_amount_of_warforged_artillery_modifier
-            }
-            change_variable = {
-                which = DA_amount_of_warforged_artillery_modifier
-                value = 1
-            }
-            multiply_variable = {
-                which = DA_Max_amount_of_warforged_artillery
-                which = DA_amount_of_warforged_artillery_modifier
-            }
-            export_to_variable = {
-                value = trigger_value:num_of_streltsy
-                variable_name = DA_current_amount_of_warforged_artillery
-            }
-        }
+		custom_tooltip = DA_create_10_Warforged_artillery_tt
+		hidden_effect = {
+			DA_WF_recruit = { kind = artillery ducats = 35 most = 10 }
+		}
 	}
 }
 custom_button = {

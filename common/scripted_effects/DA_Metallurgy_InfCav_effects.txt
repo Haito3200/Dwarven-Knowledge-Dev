@@ -599,6 +599,38 @@ DA_apply_Metal = {
 			value = 0
 		}
 	}
+	# BEGIN DA_RBU strength holds the runes (apply_rune_budget_2026-11-23.py, doc 129)
+	# One rune slot for every 2 points of Strength (rounded up, at least one), up to the slots of the blueprint
+	# and the Arcane Arts ideas; Master Runecraft's slot comes on top.
+	custom_tooltip = DA_RBU_strength_slots_tt
+	hidden_effect = {
+		set_variable = { which = DA_RBU_rune_slot_cap value = 1 }
+		if = {
+			limit = { check_variable = { which = DA_Metal_strength_STAT_$DA_unit$ value = 3 } }
+			set_variable = { which = DA_RBU_rune_slot_cap value = 2 }
+		}
+		if = {
+			limit = { check_variable = { which = DA_Metal_strength_STAT_$DA_unit$ value = 5 } }
+			set_variable = { which = DA_RBU_rune_slot_cap value = 3 }
+		}
+		if = {
+			limit = { check_variable = { which = DA_Metal_strength_STAT_$DA_unit$ value = 7 } }
+			set_variable = { which = DA_RBU_rune_slot_cap value = 4 }
+		}
+		if = {
+			limit = { check_variable = { which = DA_Metal_strength_STAT_$DA_unit$ value = 9 } }
+			set_variable = { which = DA_RBU_rune_slot_cap value = 5 }
+		}
+		if = {
+			limit = { has_country_flag = DA_Unique_mod.PUNK.Flag.$DA_unit$.Master_Runecraft }
+			change_variable = { which = DA_RBU_rune_slot_cap value = 1 }
+		}
+		if = {
+			limit = { check_variable = { which = DA_Runes_Slots_STAT_MAX_$DA_unit$ which = DA_RBU_rune_slot_cap } }
+			set_variable = { which = DA_Runes_Slots_STAT_MAX_$DA_unit$ which = DA_RBU_rune_slot_cap }
+		}
+	}
+	# END DA_RBU strength holds the runes
 }
 DA_apply_alloy = {
 	# DA_alloy_slot
@@ -958,6 +990,38 @@ DA_apply_alloy = {
 			value = 0
 		}
 	}
+	# BEGIN DA_RBU strength holds the runes (apply_rune_budget_2026-11-23.py, doc 129)
+	# One rune slot for every 2 points of Strength (rounded up, at least one), up to the slots of the blueprint
+	# and the Arcane Arts ideas; Master Runecraft's slot comes on top.
+	custom_tooltip = DA_RBU_strength_slots_tt
+	hidden_effect = {
+		set_variable = { which = DA_RBU_rune_slot_cap value = 1 }
+		if = {
+			limit = { check_variable = { which = DA_Metal_strength_STAT_$DA_unit$ value = 3 } }
+			set_variable = { which = DA_RBU_rune_slot_cap value = 2 }
+		}
+		if = {
+			limit = { check_variable = { which = DA_Metal_strength_STAT_$DA_unit$ value = 5 } }
+			set_variable = { which = DA_RBU_rune_slot_cap value = 3 }
+		}
+		if = {
+			limit = { check_variable = { which = DA_Metal_strength_STAT_$DA_unit$ value = 7 } }
+			set_variable = { which = DA_RBU_rune_slot_cap value = 4 }
+		}
+		if = {
+			limit = { check_variable = { which = DA_Metal_strength_STAT_$DA_unit$ value = 9 } }
+			set_variable = { which = DA_RBU_rune_slot_cap value = 5 }
+		}
+		if = {
+			limit = { has_country_flag = DA_Unique_mod.PUNK.Flag.$DA_unit$.Master_Runecraft }
+			change_variable = { which = DA_RBU_rune_slot_cap value = 1 }
+		}
+		if = {
+			limit = { check_variable = { which = DA_Runes_Slots_STAT_MAX_$DA_unit$ which = DA_RBU_rune_slot_cap } }
+			set_variable = { which = DA_Runes_Slots_STAT_MAX_$DA_unit$ which = DA_RBU_rune_slot_cap }
+		}
+	}
+	# END DA_RBU strength holds the runes
 }
 DA_apply_Runes = {			# make it so you avoid coming here if you end up with 0 MC
 	
@@ -1008,6 +1072,16 @@ DA_apply_Runes = {			# make it so you avoid coming here if you end up with 0 MC
 		tooltip = {
 			add_country_modifier = {
 				name = DA_Unique_mod.RUNE.$DA_unit$.$DA_Unique$
+				duration = -1
+			}
+		}
+	]
+	[[DA_Unique_2]
+	# DA_RBU (doc 129): a second fixed effect, where one level of a family cannot fill the rune's budget
+		set_country_flag = DA_Unique_mod.RUNE.Flag.$DA_unit$.$DA_Unique_2$
+		tooltip = {
+			add_country_modifier = {
+				name = DA_Unique_mod.RUNE.$DA_unit$.$DA_Unique_2$
 				duration = -1
 			}
 		}

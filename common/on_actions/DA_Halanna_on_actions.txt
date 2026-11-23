@@ -1,0 +1,23 @@
+# Halanna leaves the throne (night check 2026-11-23, "Claude files/tools/night_2026-11-23/apply_night_check_2026-11-23.py").
+# Her reign is the country flag DA_Halanna_rules and her person the ruler flag DA_Halanna_ruler. When the ruler changes
+# (death, a define_ruler of Anbennar or of the mod, a personal union), DA_Halanna_heart.84 clears the first one and tells
+# the player. A day later, so that the new ruler is in place; once a year as a safety net.
+
+on_new_monarch = {
+	if = {
+		limit = { has_country_flag = DA_Halanna_rules }
+		country_event = { id = DA_Halanna_heart.84 days = 1 }
+	}
+}
+on_monarch_death = {
+	if = {
+		limit = { has_country_flag = DA_Halanna_rules }
+		country_event = { id = DA_Halanna_heart.84 days = 1 }
+	}
+}
+on_yearly_pulse_2 = {
+	if = {
+		limit = { has_country_flag = DA_Halanna_rules }
+		country_event = { id = DA_Halanna_heart.84 }
+	}
+}
