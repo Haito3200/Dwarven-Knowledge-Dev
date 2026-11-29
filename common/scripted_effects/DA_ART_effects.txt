@@ -1,0 +1,29 @@
+# Artifice capacity from buildings (night of 27 November 2026, docs 141 and 142).
+# Written by "Claude files/tools/night_2026-11-27/step_artifice.py".
+
+# Once a year (on_yearly_pulse_4, DA_ART_on_actions.txt), every country. The old share out, the new share in: half the
+# buildings' Production Capacity, rounded down to whole points.
+DA_ART_building_share = {
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { which = DA_ART_bld_share value = 0.001 } }
+			subtract_variable = { which = StaticArtificePoints which = DA_ART_bld_share }
+			set_variable = { which = DA_ART_bld_share value = 0 }
+		}
+		if = {
+			limit = { DA_ART_gets_share = yes }
+			export_to_variable = { which = DA_ART_bld_half value = modifier:DA_fake_production_capacity_from_buildings }
+			divide_variable = { which = DA_ART_bld_half value = 2 }
+			while = {
+				limit = { check_variable = { which = DA_ART_bld_half value = 1 } }
+				change_variable = { which = DA_ART_bld_share value = 1 }
+				subtract_variable = { which = DA_ART_bld_half value = 1 }
+			}
+			change_variable = { which = StaticArtificePoints which = DA_ART_bld_share }
+		}
+		if = {
+			limit = { has_country_flag = artifice_set_up }
+			update_artifice_points = yes
+		}
+	}
+}

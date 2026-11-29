@@ -92,6 +92,14 @@ on_yearly_pulse_2 = {
 }
 on_yearly_pulse_4 = {
 	every_owned_province = {
+		limit = {	# P3 (doc 155): only a mine gets the mine upgrade events (their triggers ask for DA_Mine_1-4)
+			OR = {
+				has_province_modifier = DA_Mine_1
+				has_province_modifier = DA_Mine_2
+				has_province_modifier = DA_Mine_3
+				has_province_modifier = DA_Mine_4
+			}
+		}
 		province_event = {
 			id = DA_Metallurgy_events.1
 		}
@@ -108,12 +116,10 @@ on_yearly_pulse_4 = {
 	events = {
 		DA_Hold_Ovdal_Kanzad_event.1
 		DA_adk.1001
-		DA_adk.150
 		DA_adk.81
 		DA_adk.82
-		DA_building_event.2
-		DA_building_event.3
-		DA_building_event.4
+		DA_building_event.5	# P6 (doc 155): the materials' yearly income and the production capacity, one event (was
+								# DA_adk.150 and DA_building_event.2-4)
 	}
 	if = {
 		limit = {
@@ -243,10 +249,24 @@ on_thri_yearly_pulse = {
 	
     # DA_ILL (doc 81): the random clearing of a quarantined province is gone
 }
-on_thri_yearly_pulse_2 = {
-	every_owned_province = {
-		province_event = {
-			id = DA_adk.1000
+on_thri_yearly_pulse_2 = {	# P2 (doc 155): one province of a dwarven realm that can take migrants, not every province of
+							# every country; one event, so the migration cannot be taken three times on the same day
+	if = {
+		limit = {
+			culture_group = dwarven
+			has_country_flag = DA_can_build_Runic_barrier
+			NOT = { has_country_modifier = DA_recent_dwarven_migration_CD }
+		}
+		random_owned_province = {
+			limit = {
+				DA_is_Runic_barrier_province = yes
+				is_colony = no
+				NOT = { has_integrated_dwarven_pop_trigger = yes }
+				has_dwarven_minority_trigger = no
+			}
+			province_event = {
+				id = DA_adk.1000
+			}
 		}
 	}
 }

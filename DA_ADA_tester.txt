@@ -1,0 +1,22 @@
+# Average Development and Autonomy tester (doc 145). In the console: run DA_ADA_tester.txt
+# It runs as the player's country. Remove the "#" in front of the lines of a block, save, and run the file.
+# Then hover the research progress bar of Projects & Research: the multiplier's lines are at the bottom.
+# Written by "Claude files/tools/apply_average_dev_autonomy_2026-11-28.py".
+
+# --- A. A research to see it on (96 points) if none runs, and the multiplier read now (active)
+if = {
+	limit = { NOT = { has_country_flag = DA_research_in_progress } }
+	DA_start_research = { flag = general_arcane_research time = 96 arcane = yes }
+}
+DA_ADA_read = yes
+
+# --- B. 25 more autonomy in every province (at most 100): the autonomy line rises, the multiplier falls
+#every_owned_province = { add_local_autonomy = 25 }
+#DA_ADA_read = yes
+
+# --- C. 10 more development in the capital: D rises by 10 / the number of provinces
+#capital_scope = { add_base_tax = 4 add_base_production = 3 add_base_manpower = 3 }
+#DA_ADA_read = yes
+
+# --- D. Unset the multiplier: the next monthly tick reads it again before it multiplies
+#set_variable = { which = DA_ADA_mult value = 0 }

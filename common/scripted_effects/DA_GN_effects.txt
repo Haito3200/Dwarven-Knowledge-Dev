@@ -545,15 +545,27 @@ DA_GN_start_engine = {
 	custom_tooltip = DA_GN_engine_go_tt
 	hidden_effect = { DA_GN_start_job = { code = 600 months = 36 fast = 29 eng = 27 both = 22 } }
 }
-# A Gommo branch: the on_accept of DA_GN_open_branch (ROOT us, FROM the host).
+# A Gommo branch, from the province buttons (doc 146): ROOT a province of the host, FROM our country.
 DA_GN_start_branch = {
-	add_treasury = -500
+	custom_tooltip = DA_GN_gold_pay_tt.500
 	custom_tooltip = DA_GN_mat_pay_tt.building.10
-	hidden_effect = { change_variable = { which = DA_enchanted_building_material_total value = -10 } }
 	custom_tooltip = DA_GN_branch_go_tt
 	hidden_effect = {
-		FROM = { set_country_flag = DA_GN_branch_pending_@ROOT }
-		DA_GN_start_job = { code = 500 months = 12 fast = 10 eng = 9 both = 7 }
+		FROM = {
+			add_treasury = -500
+			change_variable = { which = DA_enchanted_building_material_total value = -10 }
+			DA_GN_start_job = { code = 500 months = 12 fast = 10 eng = 9 both = 7 }
+		}
+		owner = { set_country_flag = DA_GN_branch_pending_@FROM }
+	}
+}
+# A licence, from the same province buttons (doc 146): DA_GN_event.10 asks which patent (ROOT a province of the
+# licensee, FROM our country).
+DA_GN_offer_licence = {
+	custom_tooltip = DA_GN_lic_go_tt
+	hidden_effect = {
+		owner = { save_event_target_as = DA_GN_licensee }
+		FROM = { country_event = { id = DA_GN_event.10 } }
 	}
 }
 

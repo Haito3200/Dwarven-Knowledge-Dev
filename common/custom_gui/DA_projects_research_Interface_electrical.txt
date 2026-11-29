@@ -120,6 +120,7 @@ custom_button = {
 	}
 }
 
+# DA_PQ (doc 140): Conceptual Research also studies a law not yet unlocked (DA_conceptual_research_can_tt)
 custom_button = {
 	name = DA_projects_research_buttons_background_conceptual_magic_repeatable
 	tooltip = DA_projects_research_buttons_background_conceptual_magic_repeatable_tt
@@ -127,11 +128,18 @@ custom_button = {
 	trigger = {
 		DA_available_research = yes
 		DA_completed.Magic_Theory_3 = yes
-		OR = {
-			DA_completed.Universal_Law_Life = yes
-			DA_completed.Universal_Law_Death = yes
-			DA_completed.Universal_Law_Time = yes
-			DA_completed.Universal_Law_Space = yes
+		custom_trigger_tooltip = {
+			tooltip = DA_conceptual_research_can_tt
+			OR = {
+				NOT = { has_country_flag = DA_Project.Allowed.Universal_Law_Life }
+				NOT = { has_country_flag = DA_Project.Allowed.Universal_Law_Death }
+				NOT = { has_country_flag = DA_Project.Allowed.Universal_Law_Time }
+				NOT = { has_country_flag = DA_Project.Allowed.Universal_Law_Space }
+				DA_completed.Universal_Law_Life = yes
+				DA_completed.Universal_Law_Death = yes
+				DA_completed.Universal_Law_Time = yes
+				DA_completed.Universal_Law_Space = yes
+			}
 		}
 	}
 	effect = {
@@ -185,6 +193,7 @@ custom_button = {
 		DA_available_research = yes
 		DA_completed.Dimensional_Eng = yes
 		DA_completed.Electric_Power_Project = yes
+		DA_PR_can_find.Old_Dimensional_Engineering_2 = yes
 	}
 	effect = {
 		DA_start_research = {
@@ -250,6 +259,7 @@ custom_button = {
 		DA_available_research = yes
 		DA_completed.Airships = yes
 		DA_completed.Electric_Power_Project = yes
+		DA_PR_can_find.Old_Airships_2 = yes
 	}
 	effect = {
 		DA_start_research = {
@@ -302,6 +312,7 @@ custom_button = {
 		DA_available_research = yes
 		DA_completed.Resonance = yes
 		DA_completed.Electric_Power_Project = yes
+		DA_PR_can_find.Old_Resonance_2 = yes
 	}
 	effect = {
 		DA_start_research = {
@@ -354,6 +365,7 @@ custom_button = {
 		DA_available_research = yes
 		DA_completed.Tesla = yes
 		DA_completed.Electric_Power_Project = yes
+		DA_PR_can_find.Old_Tesla_2 = yes
 	}
 	effect = {
 		DA_start_research = {

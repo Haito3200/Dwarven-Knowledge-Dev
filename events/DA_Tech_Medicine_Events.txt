@@ -316,6 +316,9 @@ country_event = {
 			duration = -1
 		}
 	}
+	after = {
+		hidden_effect = { DA_Medicine_policy_refresh = yes }   # DA_FX (doc 148): the illness numbers follow the new policy
+	}
 }
 
 country_event = {
@@ -416,6 +419,9 @@ country_event = {
 			name = DA_Medicine.Health_Policy.HC_statal_all_purpose_magic_healing_device
 			duration = -1
 		}
+	}
+	after = {
+		hidden_effect = { DA_Medicine_policy_refresh = yes }   # DA_FX (doc 148): the illness numbers follow the new policy
 	}
 }
 
@@ -1264,3 +1270,21 @@ country_event = {
 	}
 }
 
+# DA_FX (doc 148): the illness numbers again, the day after a food or health policy changed (DA_Medicine_policy_refresh)
+country_event = {
+	id = DA_Tech_Medicine_event.6
+	title = DA_Tech_Medicine_event.6.t
+	desc = DA_Tech_Medicine_event.6.d
+	picture = DA_Alchemy_material_image_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			DA_ILL_monthly = yes
+			DA_SCH_refresh = yes
+		}
+	}
+	option = {
+		name = DA_Tech_Medicine_event.6.a
+	}
+}

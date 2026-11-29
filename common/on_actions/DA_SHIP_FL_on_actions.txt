@@ -1,0 +1,12 @@
+# DA_FX (doc 148, 28 November 2026): a save of before gets the naval force limit of its Ironclad design once
+# (DA_Apply_cost_SHIP_FL, build_ship_metallurgy.py). Additive: merges with the other files' on_startup.
+on_startup = {
+	if = {
+		limit = {
+			check_variable = { which = DA_Cost_SHIP value = 1 }
+			NOT = { has_country_flag = DA_SHIP_FL_set }
+		}
+		DA_Apply_cost_SHIP_FL = yes
+		set_country_flag = DA_SHIP_FL_set
+	}
+}

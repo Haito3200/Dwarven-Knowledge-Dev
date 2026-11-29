@@ -2090,133 +2090,145 @@ DA_GN_can_engine = {
 	}
 }
 
-# ---- Gommo Branches (doc 48, section 6.5). The diplomatic action DA_GN_open_branch: ROOT is our country, FROM the
-# country that would host the branch. A host carries DA_GN_branch_<our tag> (DA_GN_branch_pending_<tag> while it
-# is on our bench). ----
-DA_GN_branch_target_ok = {
-	custom_trigger_tooltip = {
-		tooltip = DA_GN_ally_tt
-		FROM = { OR = { alliance_with = ROOT is_subject_of = ROOT } }
-	}
-	custom_trigger_tooltip = {
-		tooltip = DA_GN_branch_none_tt
-		FROM = {
-			NOT = { has_country_flag = DA_GN_branch_@ROOT }
-			NOT = { has_country_flag = DA_GN_branch_pending_@ROOT }
-		}
-	}
+# ---- Gommo Branches (doc 48, section 6.5), from the province buttons of an ally's or a subject's province (doc
+# 146; a diplomatic action until 28 November 2026). ROOT is the province, FROM our country, its owner the country
+# that would host the branch. A host carries DA_GN_branch_<our tag> (DA_GN_branch_pending_<tag> while it is on our
+# bench). ----
+DA_GN_branch_shown = {
+	NOT = { is_empty = yes }
+	NOT = { owned_by = FROM }
+	FROM = { has_country_flag = DA_PR_done.GN_Branches }
+	owner = { OR = { alliance_with = FROM is_subject_of = FROM } }
 }
 DA_GN_can_branch = {
 	custom_trigger_tooltip = {
-		tooltip = DA_GN_needs_branches_tt
-		has_country_flag = DA_PR_done.GN_Branches
+		tooltip = DA_GN_branch_none_tt
+		owner = {
+			NOT = { has_country_flag = DA_GN_branch_@FROM }
+			NOT = { has_country_flag = DA_GN_branch_pending_@FROM }
+		}
 	}
-	DA_GN_bench_free = yes
+	custom_trigger_tooltip = {
+		tooltip = DA_GN_bench_open_tt
+		FROM = { DA_GN_has_bench = yes }
+	}
+	custom_trigger_tooltip = {
+		tooltip = DA_GN_bench_free_tt
+		FROM = { DA_GN_bench_free = yes }
+	}
 	custom_trigger_tooltip = {
 		tooltip = DA_GN_branch_max_tt
-		NOT = { check_variable = { which = DA_GN_branch_count value = 3 } }
+		FROM = { NOT = { check_variable = { which = DA_GN_branch_count value = 3 } } }
 	}
-	treasury = 500
 	custom_trigger_tooltip = {
-		tooltip = DA_GN_mat_tt.building.10
-		check_variable = { which = DA_enchanted_building_material_total value = 10 }
+		tooltip = DA_GN_gold_tt.500
+		FROM = { treasury = 500 }
+	}
+	custom_trigger_tooltip = {
+		tooltip = DA_GN_has_mat_tt.building.10
+		FROM = { check_variable = { which = DA_enchanted_building_material_total value = 10 } }
 	}
 }
 
-# ---- Licences (doc 48, section 6.5). The diplomatic action DA_GN_license_patent: ROOT is our country, FROM the
-# country that would take the licence. A licensee carries DA_GN_lic_<patent>_<our tag>. ----
-DA_GN_lic_target_ok = {
+# ---- Licences (doc 48, section 6.5), from the same province buttons (doc 146). ROOT is the province, FROM our
+# country, its owner the country that would take the licence. A licensee carries DA_GN_lic_<patent>_<our tag>. ----
+DA_GN_licence_shown = {
+	NOT = { is_empty = yes }
+	NOT = { owned_by = FROM }
+	FROM = { has_country_flag = DA_PR_done.GN_International }
+	owner = { OR = { alliance_with = FROM is_subject_of = FROM } }
+}
+DA_GN_can_license = {
 	custom_trigger_tooltip = {
-		tooltip = DA_GN_ally_tt
-		FROM = { OR = { alliance_with = ROOT is_subject_of = ROOT } }
+		tooltip = DA_GN_active_tt
+		FROM = { DA_RH_active_gnomish = yes }
+	}
+	custom_trigger_tooltip = {
+		tooltip = DA_GN_lic_max_tt
+		FROM = {
+			NOT = { check_variable = { which = DA_GN_lic_count value = 3 } }
+			NOT = { has_country_flag = DA_GN_lic_pending }
+		}
 	}
 	custom_trigger_tooltip = {
 		tooltip = DA_GN_lic_any_tt
 		OR = {
 			AND = {
-				has_country_flag = DA_GN_on.cocolocogram
-				FROM = { NOT = { has_country_flag = DA_GN_lic_cocolocogram_@ROOT } }
+				FROM = { has_country_flag = DA_GN_on.cocolocogram }
+				owner = { NOT = { has_country_flag = DA_GN_lic_cocolocogram_@FROM } }
 			}
 			AND = {
-				has_country_flag = DA_GN_on.recuverinator
-				FROM = { NOT = { has_country_flag = DA_GN_lic_recuverinator_@ROOT } }
+				FROM = { has_country_flag = DA_GN_on.recuverinator }
+				owner = { NOT = { has_country_flag = DA_GN_lic_recuverinator_@FROM } }
 			}
 			AND = {
-				has_country_flag = DA_GN_on.dynamos
-				FROM = { NOT = { has_country_flag = DA_GN_lic_dynamos_@ROOT } }
+				FROM = { has_country_flag = DA_GN_on.dynamos }
+				owner = { NOT = { has_country_flag = DA_GN_lic_dynamos_@FROM } }
 			}
 			AND = {
-				has_country_flag = DA_GN_on.bombards
-				FROM = { NOT = { has_country_flag = DA_GN_lic_bombards_@ROOT } }
+				FROM = { has_country_flag = DA_GN_on.bombards }
+				owner = { NOT = { has_country_flag = DA_GN_lic_bombards_@FROM } }
 			}
 			AND = {
-				has_country_flag = DA_GN_on.crammers
-				FROM = { NOT = { has_country_flag = DA_GN_lic_crammers_@ROOT } }
+				FROM = { has_country_flag = DA_GN_on.crammers }
+				owner = { NOT = { has_country_flag = DA_GN_lic_crammers_@FROM } }
 			}
 			AND = {
-				has_country_flag = DA_GN_on.spyglass
-				FROM = { NOT = { has_country_flag = DA_GN_lic_spyglass_@ROOT } }
+				FROM = { has_country_flag = DA_GN_on.spyglass }
+				owner = { NOT = { has_country_flag = DA_GN_lic_spyglass_@FROM } }
 			}
 			AND = {
-				has_country_flag = DA_GN_on.monocles
-				FROM = { NOT = { has_country_flag = DA_GN_lic_monocles_@ROOT } }
+				FROM = { has_country_flag = DA_GN_on.monocles }
+				owner = { NOT = { has_country_flag = DA_GN_lic_monocles_@FROM } }
 			}
 			AND = {
-				has_country_flag = DA_GN_on.looms
-				FROM = { NOT = { has_country_flag = DA_GN_lic_looms_@ROOT } }
+				FROM = { has_country_flag = DA_GN_on.looms }
+				owner = { NOT = { has_country_flag = DA_GN_lic_looms_@FROM } }
 			}
 			AND = {
-				has_country_flag = DA_GN_on.cranes
-				FROM = { NOT = { has_country_flag = DA_GN_lic_cranes_@ROOT } }
+				FROM = { has_country_flag = DA_GN_on.cranes }
+				owner = { NOT = { has_country_flag = DA_GN_lic_cranes_@FROM } }
 			}
 			AND = {
-				has_country_flag = DA_GN_on.tugs
-				FROM = { NOT = { has_country_flag = DA_GN_lic_tugs_@ROOT } }
+				FROM = { has_country_flag = DA_GN_on.tugs }
+				owner = { NOT = { has_country_flag = DA_GN_lic_tugs_@FROM } }
 			}
 			AND = {
-				has_country_flag = DA_GN_on.walking
-				FROM = { NOT = { has_country_flag = DA_GN_lic_walking_@ROOT } }
+				FROM = { has_country_flag = DA_GN_on.walking }
+				owner = { NOT = { has_country_flag = DA_GN_lic_walking_@FROM } }
 			}
 			AND = {
-				has_country_flag = DA_GN_on.ledgers
-				FROM = { NOT = { has_country_flag = DA_GN_lic_ledgers_@ROOT } }
+				FROM = { has_country_flag = DA_GN_on.ledgers }
+				owner = { NOT = { has_country_flag = DA_GN_lic_ledgers_@FROM } }
 			}
 			AND = {
-				has_country_flag = DA_GN_on.arcades
-				FROM = { NOT = { has_country_flag = DA_GN_lic_arcades_@ROOT } }
+				FROM = { has_country_flag = DA_GN_on.arcades }
+				owner = { NOT = { has_country_flag = DA_GN_lic_arcades_@FROM } }
 			}
 			AND = {
-				has_country_flag = DA_GN_on.bulkheads
-				FROM = { NOT = { has_country_flag = DA_GN_lic_bulkheads_@ROOT } }
+				FROM = { has_country_flag = DA_GN_on.bulkheads }
+				owner = { NOT = { has_country_flag = DA_GN_lic_bulkheads_@FROM } }
 			}
 			AND = {
-				has_country_flag = DA_GN_on.lenses
-				FROM = { NOT = { has_country_flag = DA_GN_lic_lenses_@ROOT } }
+				FROM = { has_country_flag = DA_GN_on.lenses }
+				owner = { NOT = { has_country_flag = DA_GN_lic_lenses_@FROM } }
 			}
 			AND = {
-				has_country_flag = DA_GN_on.lockers
-				FROM = { NOT = { has_country_flag = DA_GN_lic_lockers_@ROOT } }
+				FROM = { has_country_flag = DA_GN_on.lockers }
+				owner = { NOT = { has_country_flag = DA_GN_lic_lockers_@FROM } }
 			}
 			AND = {
-				has_country_flag = DA_GN_on.coils
-				FROM = { NOT = { has_country_flag = DA_GN_lic_coils_@ROOT } }
+				FROM = { has_country_flag = DA_GN_on.coils }
+				owner = { NOT = { has_country_flag = DA_GN_lic_coils_@FROM } }
 			}
 		}
 	}
 }
-DA_GN_can_license = {
-	custom_trigger_tooltip = {
-		tooltip = DA_GN_needs_international_tt
-		has_country_flag = DA_PR_done.GN_International
-	}
-	custom_trigger_tooltip = {
-		tooltip = DA_GN_active_tt
-		DA_RH_active_gnomish = yes
-	}
-	custom_trigger_tooltip = {
-		tooltip = DA_GN_lic_max_tt
-		NOT = { check_variable = { which = DA_GN_lic_count value = 3 } }
-		NOT = { has_country_flag = DA_GN_lic_pending }
+# One of the two is offered here: an ally's province shows its province buttons (DA_abroad_triggers.txt)
+DA_GN_abroad_shown = {
+	OR = {
+		DA_GN_branch_shown = yes
+		DA_GN_licence_shown = yes
 	}
 }
 # A country that holds at least one of our licences (in its scope; ROOT is our country).

@@ -1,0 +1,45 @@
+# DA_FX (doc 148, 28 November 2026): the secret societies' services and artifacts that restore a share of the maximum
+# manpower (Call volunteer surgeons, the Cradle of Borrowed Forms, the Unfinished Heart, the Suture of Returning
+# Spring). add_manpower counts thousands of men: add_manpower = 0.1 is 100 men in every realm. Written by hand;
+# the societies builder (AI files/Tools/societies) calls it.
+
+# share: the percentage of the maximum manpower (10 = 10%).
+DA_SS_restore_manpower = {
+	custom_tooltip = DA_SS_restore_manpower_tt.$share$
+	hidden_effect = {
+		export_to_variable = { variable_name = DA_SS_mp_add value = trigger_value:max_manpower }
+		multiply_variable = { which = DA_SS_mp_add value = $share$ }
+		divide_variable = { which = DA_SS_mp_add value = 100 }
+		DA_SS_add_manpower_variable = yes
+	}
+}
+
+# Adds DA_SS_mp_add thousand men: add_manpower takes a number, not a variable, so the sum is paid in parts.
+DA_SS_add_manpower_variable = {
+	while = {
+		limit = { check_variable = { which = DA_SS_mp_add value = 100 } }
+		add_manpower = 100
+		subtract_variable = { which = DA_SS_mp_add value = 100 }
+	}
+	while = {
+		limit = { check_variable = { which = DA_SS_mp_add value = 10 } }
+		add_manpower = 10
+		subtract_variable = { which = DA_SS_mp_add value = 10 }
+	}
+	while = {
+		limit = { check_variable = { which = DA_SS_mp_add value = 1 } }
+		add_manpower = 1
+		subtract_variable = { which = DA_SS_mp_add value = 1 }
+	}
+	while = {
+		limit = { check_variable = { which = DA_SS_mp_add value = 0.1 } }
+		add_manpower = 0.1
+		subtract_variable = { which = DA_SS_mp_add value = 0.1 }
+	}
+	while = {
+		limit = { check_variable = { which = DA_SS_mp_add value = 0.01 } }
+		add_manpower = 0.01
+		subtract_variable = { which = DA_SS_mp_add value = 0.01 }
+	}
+	set_variable = { which = DA_SS_mp_add value = 0 }
+}

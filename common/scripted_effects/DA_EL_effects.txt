@@ -308,6 +308,7 @@ DA_EL_refresh = {
 	update_mana_regen_vars = yes
 	export_to_variable = { which = mages_mana_capacity_val value = modifier:mages_mana_capacity }
 	DA_EL_wyrmbane_sync = yes
+	DA_EL_refresh_156 = yes   # doc 156
 }
 # Wyrmbane (Evocation III) against the dragon legends: the flag le_rules.ARMY_BONUS reads, while the tile is done
 # and the Precursor heritage is active. From DA_EL_refresh and DA_EL_sync.
@@ -324,7 +325,7 @@ DA_EL_wyrmbane_sync = {
 
 # The window (elven_archive_ui.py)
 DA_EL_open_archive = {
-	hidden_effect = { DA_EL_refresh = yes }
+	hidden_effect = { DA_EL_refresh = yes clr_country_flag = DA_AM_el_aside DA_EL_ruins_refresh = yes }
 	set_country_flag = DA_EL_archive_on
 }
 DA_EL_close_archive = {
@@ -359,6 +360,8 @@ DA_EL_build.3 = {
 	add_treasury = -400
 	DA_EL_pay_lore = { amount = 10 }
 	custom_tooltip = DA_EL_build_tt.3
+	tooltip = { add_country_modifier = { name = DA_EL_level.3 duration = -1 } }
+	custom_tooltip = DA_EL_living_tt
 	hidden_effect = {
 		set_variable = { which = DA_EL_level value = 3 }
 		DA_RH_grant_elven_level3 = yes
@@ -381,6 +384,8 @@ DA_EL_build.5 = {
 	DA_EL_pay_lore = { amount = 25 }
 	DA_EL_pay_building = { amount = 20 }
 	custom_tooltip = DA_EL_build_tt.5
+	tooltip = { add_country_modifier = { name = DA_EL_level.5 duration = -1 } }
+	custom_tooltip = DA_EL_living_tt
 	hidden_effect = {
 		set_variable = { which = DA_EL_level value = 5 }
 		DA_RH_grant_elven_level5 = yes
@@ -392,6 +397,8 @@ DA_EL_build.6 = {
 	DA_EL_pay_lore = { amount = 40 }
 	DA_EL_pay_building = { amount = 30 }
 	custom_tooltip = DA_EL_build_tt.6
+	tooltip = { add_country_modifier = { name = DA_EL_level.6 duration = -1 } }
+	custom_tooltip = DA_EL_living_tt
 	hidden_effect = {
 		set_variable = { which = DA_EL_level value = 6 }
 		DA_RH_grant_elven_level6 = yes
@@ -403,6 +410,8 @@ DA_EL_build.7 = {
 	DA_EL_pay_lore = { amount = 60 }
 	DA_EL_pay_building = { amount = 40 }
 	custom_tooltip = DA_EL_build_tt.7
+	tooltip = { add_country_modifier = { name = DA_EL_level.7 duration = -1 } }
+	custom_tooltip = DA_EL_living_tt
 	hidden_effect = {
 		set_variable = { which = DA_EL_level value = 7 }
 		DA_RH_grant_elven_level7 = yes
@@ -472,6 +481,7 @@ DA_EL_poles = {
 DA_EL_study = {
 	DA_EL_add_lore = { amount = 3 }
 	hidden_effect = { clr_country_flag = DA_EL_cd.study set_country_flag = DA_EL_cd.study }
+	if = { limit = { DA_EL_is_ruinborn = yes } hidden_effect = { change_variable = { which = DA_EL_pole_reads value = 1 } } }   # doc 156: a carving
 }
 
 # The running research advances: by a share of its target, or of what remains
@@ -963,6 +973,7 @@ DA_EL_shortfall = {
 			remove_estate_privilege = DA_EL_art_fragment
 			change_variable = { which = DA_EL_m value = 0.3 }
 			set_country_flag = DA_EL_short.fragment
+			set_country_flag = DA_AM_el_aside   # doc 156: the marker
 		}
 		if = {
 			limit = {
@@ -972,6 +983,7 @@ DA_EL_shortfall = {
 			remove_estate_privilege = DA_EL_art_necromancy
 			change_variable = { which = DA_EL_m value = 0.3 }
 			set_country_flag = DA_EL_short.necromancy
+			set_country_flag = DA_AM_el_aside   # doc 156: the marker
 		}
 		if = {
 			limit = {
@@ -981,6 +993,7 @@ DA_EL_shortfall = {
 			remove_estate_privilege = DA_EL_art_abjuration
 			change_variable = { which = DA_EL_m value = 0.2 }
 			set_country_flag = DA_EL_short.abjuration
+			set_country_flag = DA_AM_el_aside   # doc 156: the marker
 		}
 		if = {
 			limit = {
@@ -990,6 +1003,7 @@ DA_EL_shortfall = {
 			remove_estate_privilege = DA_EL_art_conjuration
 			change_variable = { which = DA_EL_m value = 0.2 }
 			set_country_flag = DA_EL_short.conjuration
+			set_country_flag = DA_AM_el_aside   # doc 156: the marker
 		}
 		if = {
 			limit = {
@@ -999,6 +1013,7 @@ DA_EL_shortfall = {
 			remove_estate_privilege = DA_EL_art_evocation
 			change_variable = { which = DA_EL_m value = 0.2 }
 			set_country_flag = DA_EL_short.evocation
+			set_country_flag = DA_AM_el_aside   # doc 156: the marker
 		}
 		if = {
 			limit = {
@@ -1008,6 +1023,7 @@ DA_EL_shortfall = {
 			remove_estate_privilege = DA_EL_art_illusion
 			change_variable = { which = DA_EL_m value = 0.2 }
 			set_country_flag = DA_EL_short.illusion
+			set_country_flag = DA_AM_el_aside   # doc 156: the marker
 		}
 		if = {
 			limit = {
@@ -1017,6 +1033,7 @@ DA_EL_shortfall = {
 			remove_estate_privilege = DA_EL_art_transmutation
 			change_variable = { which = DA_EL_m value = 0.2 }
 			set_country_flag = DA_EL_short.transmutation
+			set_country_flag = DA_AM_el_aside   # doc 156: the marker
 		}
 		if = {
 			limit = {
@@ -1026,6 +1043,7 @@ DA_EL_shortfall = {
 			remove_estate_privilege = DA_EL_art_divination
 			change_variable = { which = DA_EL_m value = 0.1 }
 			set_country_flag = DA_EL_short.divination
+			set_country_flag = DA_AM_el_aside   # doc 156: the marker
 		}
 		if = {
 			limit = {
@@ -1035,6 +1053,7 @@ DA_EL_shortfall = {
 			remove_estate_privilege = DA_EL_art_enchantment
 			change_variable = { which = DA_EL_m value = 0.1 }
 			set_country_flag = DA_EL_short.enchantment
+			set_country_flag = DA_AM_el_aside   # doc 156: the marker
 		}
 		country_event = { id = DA_EL_event.5 }
 	}
@@ -1093,6 +1112,7 @@ DA_EL_raise.gardens.1 = {
 		945 = {
 			set_province_flag = DA_EL_mv_raising
 			add_province_modifier = { name = DA_EL_mv_timer duration = 360 hidden = yes }
+			owner = { set_variable = { which = DA_EL_mvl_gardens value = 12 } }   # doc 156: the months to go
 		}
 		set_country_flag = DA_EL_raising
 	}
@@ -1110,6 +1130,7 @@ DA_EL_raise.gardens.2 = {
 		945 = {
 			set_province_flag = DA_EL_mv_raising
 			add_province_modifier = { name = DA_EL_mv_timer duration = 720 hidden = yes }
+			owner = { set_variable = { which = DA_EL_mvl_gardens value = 24 } }   # doc 156: the months to go
 		}
 		set_country_flag = DA_EL_raising
 	}
@@ -1127,6 +1148,7 @@ DA_EL_raise.gardens.3 = {
 		945 = {
 			set_province_flag = DA_EL_mv_raising
 			add_province_modifier = { name = DA_EL_mv_timer duration = 1080 hidden = yes }
+			owner = { set_variable = { which = DA_EL_mvl_gardens value = 36 } }   # doc 156: the months to go
 		}
 		set_country_flag = DA_EL_raising
 	}
@@ -1144,6 +1166,7 @@ DA_EL_raise.docks.1 = {
 		1068 = {
 			set_province_flag = DA_EL_mv_raising
 			add_province_modifier = { name = DA_EL_mv_timer duration = 360 hidden = yes }
+			owner = { set_variable = { which = DA_EL_mvl_docks value = 12 } }   # doc 156: the months to go
 		}
 		set_country_flag = DA_EL_raising
 	}
@@ -1161,6 +1184,7 @@ DA_EL_raise.docks.2 = {
 		1068 = {
 			set_province_flag = DA_EL_mv_raising
 			add_province_modifier = { name = DA_EL_mv_timer duration = 720 hidden = yes }
+			owner = { set_variable = { which = DA_EL_mvl_docks value = 24 } }   # doc 156: the months to go
 		}
 		set_country_flag = DA_EL_raising
 	}
@@ -1178,6 +1202,7 @@ DA_EL_raise.docks.3 = {
 		1068 = {
 			set_province_flag = DA_EL_mv_raising
 			add_province_modifier = { name = DA_EL_mv_timer duration = 1080 hidden = yes }
+			owner = { set_variable = { which = DA_EL_mvl_docks value = 36 } }   # doc 156: the months to go
 		}
 		set_country_flag = DA_EL_raising
 	}
@@ -1195,6 +1220,7 @@ DA_EL_raise.tower.1 = {
 		2497 = {
 			set_province_flag = DA_EL_mv_raising
 			add_province_modifier = { name = DA_EL_mv_timer duration = 360 hidden = yes }
+			owner = { set_variable = { which = DA_EL_mvl_tower value = 12 } }   # doc 156: the months to go
 		}
 		set_country_flag = DA_EL_raising
 	}
@@ -1212,6 +1238,7 @@ DA_EL_raise.tower.2 = {
 		2497 = {
 			set_province_flag = DA_EL_mv_raising
 			add_province_modifier = { name = DA_EL_mv_timer duration = 720 hidden = yes }
+			owner = { set_variable = { which = DA_EL_mvl_tower value = 24 } }   # doc 156: the months to go
 		}
 		set_country_flag = DA_EL_raising
 	}
@@ -1229,6 +1256,7 @@ DA_EL_raise.tower.3 = {
 		2497 = {
 			set_province_flag = DA_EL_mv_raising
 			add_province_modifier = { name = DA_EL_mv_timer duration = 1080 hidden = yes }
+			owner = { set_variable = { which = DA_EL_mvl_tower value = 36 } }   # doc 156: the months to go
 		}
 		set_country_flag = DA_EL_raising
 	}
@@ -1246,6 +1274,7 @@ DA_EL_raise.wells.1 = {
 		2112 = {
 			set_province_flag = DA_EL_mv_raising
 			add_province_modifier = { name = DA_EL_mv_timer duration = 360 hidden = yes }
+			owner = { set_variable = { which = DA_EL_mvl_wells value = 12 } }   # doc 156: the months to go
 		}
 		set_country_flag = DA_EL_raising
 	}
@@ -1263,6 +1292,7 @@ DA_EL_raise.wells.2 = {
 		2112 = {
 			set_province_flag = DA_EL_mv_raising
 			add_province_modifier = { name = DA_EL_mv_timer duration = 720 hidden = yes }
+			owner = { set_variable = { which = DA_EL_mvl_wells value = 24 } }   # doc 156: the months to go
 		}
 		set_country_flag = DA_EL_raising
 	}
@@ -1280,6 +1310,7 @@ DA_EL_raise.wells.3 = {
 		2112 = {
 			set_province_flag = DA_EL_mv_raising
 			add_province_modifier = { name = DA_EL_mv_timer duration = 1080 hidden = yes }
+			owner = { set_variable = { which = DA_EL_mvl_wells value = 36 } }   # doc 156: the months to go
 		}
 		set_country_flag = DA_EL_raising
 	}
@@ -1297,6 +1328,7 @@ DA_EL_raise.stacks.1 = {
 		2745 = {
 			set_province_flag = DA_EL_mv_raising
 			add_province_modifier = { name = DA_EL_mv_timer duration = 360 hidden = yes }
+			owner = { set_variable = { which = DA_EL_mvl_stacks value = 12 } }   # doc 156: the months to go
 		}
 		set_country_flag = DA_EL_raising
 	}
@@ -1314,6 +1346,7 @@ DA_EL_raise.stacks.2 = {
 		2745 = {
 			set_province_flag = DA_EL_mv_raising
 			add_province_modifier = { name = DA_EL_mv_timer duration = 720 hidden = yes }
+			owner = { set_variable = { which = DA_EL_mvl_stacks value = 24 } }   # doc 156: the months to go
 		}
 		set_country_flag = DA_EL_raising
 	}
@@ -1331,6 +1364,7 @@ DA_EL_raise.stacks.3 = {
 		2745 = {
 			set_province_flag = DA_EL_mv_raising
 			add_province_modifier = { name = DA_EL_mv_timer duration = 1080 hidden = yes }
+			owner = { set_variable = { which = DA_EL_mvl_stacks value = 36 } }   # doc 156: the months to go
 		}
 		set_country_flag = DA_EL_raising
 	}
@@ -1348,6 +1382,7 @@ DA_EL_raise.lab.1 = {
 		2201 = {
 			set_province_flag = DA_EL_mv_raising
 			add_province_modifier = { name = DA_EL_mv_timer duration = 360 hidden = yes }
+			owner = { set_variable = { which = DA_EL_mvl_lab value = 12 } }   # doc 156: the months to go
 		}
 		set_country_flag = DA_EL_raising
 	}
@@ -1365,6 +1400,7 @@ DA_EL_raise.lab.2 = {
 		2201 = {
 			set_province_flag = DA_EL_mv_raising
 			add_province_modifier = { name = DA_EL_mv_timer duration = 720 hidden = yes }
+			owner = { set_variable = { which = DA_EL_mvl_lab value = 24 } }   # doc 156: the months to go
 		}
 		set_country_flag = DA_EL_raising
 	}
@@ -1382,6 +1418,7 @@ DA_EL_raise.lab.3 = {
 		2201 = {
 			set_province_flag = DA_EL_mv_raising
 			add_province_modifier = { name = DA_EL_mv_timer duration = 1080 hidden = yes }
+			owner = { set_variable = { which = DA_EL_mvl_lab value = 36 } }   # doc 156: the months to go
 		}
 		set_country_flag = DA_EL_raising
 	}
@@ -1396,26 +1433,32 @@ DA_EL_monthly = {
 			limit = { OR = { has_province_flag = DA_EL_mv_raising has_province_flag = DA_EL_ws_raising has_province_flag = DA_EL_sp_raising } }
 			owner = { set_country_flag = DA_EL_raising }
 		}
+		if = { limit = { 945 = { owned_by = ROOT has_province_flag = DA_EL_mv_raising } check_variable = { which = DA_EL_mvl_gardens value = 1 } } change_variable = { which = DA_EL_mvl_gardens value = -1 } }   # doc 156
 		if = {
 			limit = { 945 = { owned_by = ROOT has_province_flag = DA_EL_mv_raising NOT = { has_province_modifier = DA_EL_mv_timer } } }
 			945 = { province_event = { id = DA_EL_event.81 } }
 		}
+		if = { limit = { 1068 = { owned_by = ROOT has_province_flag = DA_EL_mv_raising } check_variable = { which = DA_EL_mvl_docks value = 1 } } change_variable = { which = DA_EL_mvl_docks value = -1 } }   # doc 156
 		if = {
 			limit = { 1068 = { owned_by = ROOT has_province_flag = DA_EL_mv_raising NOT = { has_province_modifier = DA_EL_mv_timer } } }
 			1068 = { province_event = { id = DA_EL_event.82 } }
 		}
+		if = { limit = { 2497 = { owned_by = ROOT has_province_flag = DA_EL_mv_raising } check_variable = { which = DA_EL_mvl_tower value = 1 } } change_variable = { which = DA_EL_mvl_tower value = -1 } }   # doc 156
 		if = {
 			limit = { 2497 = { owned_by = ROOT has_province_flag = DA_EL_mv_raising NOT = { has_province_modifier = DA_EL_mv_timer } } }
 			2497 = { province_event = { id = DA_EL_event.83 } }
 		}
+		if = { limit = { 2112 = { owned_by = ROOT has_province_flag = DA_EL_mv_raising } check_variable = { which = DA_EL_mvl_wells value = 1 } } change_variable = { which = DA_EL_mvl_wells value = -1 } }   # doc 156
 		if = {
 			limit = { 2112 = { owned_by = ROOT has_province_flag = DA_EL_mv_raising NOT = { has_province_modifier = DA_EL_mv_timer } } }
 			2112 = { province_event = { id = DA_EL_event.84 } }
 		}
+		if = { limit = { 2745 = { owned_by = ROOT has_province_flag = DA_EL_mv_raising } check_variable = { which = DA_EL_mvl_stacks value = 1 } } change_variable = { which = DA_EL_mvl_stacks value = -1 } }   # doc 156
 		if = {
 			limit = { 2745 = { owned_by = ROOT has_province_flag = DA_EL_mv_raising NOT = { has_province_modifier = DA_EL_mv_timer } } }
 			2745 = { province_event = { id = DA_EL_event.85 } }
 		}
+		if = { limit = { 2201 = { owned_by = ROOT has_province_flag = DA_EL_mv_raising } check_variable = { which = DA_EL_mvl_lab value = 1 } } change_variable = { which = DA_EL_mvl_lab value = -1 } }   # doc 156
 		if = {
 			limit = { 2201 = { owned_by = ROOT has_province_flag = DA_EL_mv_raising NOT = { has_province_modifier = DA_EL_mv_timer } } }
 			2201 = { province_event = { id = DA_EL_event.86 } }
@@ -2025,3 +2068,407 @@ DA_EL_ai_act = {
 		}
 	}
 }
+
+# doc 156: what the window reads besides (DA_EL_refresh calls it): the bars, the pole, Ready now, the markers.
+# doc 157: it fires DA_EL_event.132, which runs DA_EL_refresh_156_now, copied once when the game loads (doc 111).
+DA_EL_refresh_156 = {
+	hidden_effect = { country_event = { id = DA_EL_event.132 } }
+}
+DA_EL_refresh_156_now = {
+	change_variable = { which = DA_RX_parties value = 0 }
+	change_variable = { which = DA_RX_open value = 0 }
+	change_variable = { which = DA_EL_lore value = 0 }
+	change_variable = { which = DA_EL_level value = 0 }
+	change_variable = { which = DA_EL_waygates value = 0 }
+	change_variable = { which = DA_EL_wardstones value = 0 }
+	change_variable = { which = DA_EL_spires value = 0 }
+	change_variable = { which = DA_EL_sleepers value = 0 }
+	change_variable = { which = DA_EL_ring_max value = 0 }
+	set_variable = { which = DA_EL_mana_bar value = 0 }
+	if = {
+		limit = { check_variable = { which = mages_mana_capacity_val value = 1 } }
+		set_variable = { which = DA_EL_mana_bar which = currentMana }
+		multiply_variable = { which = DA_EL_mana_bar value = 10 }
+		divide_variable = { which = DA_EL_mana_bar which = mages_mana_capacity_val }
+	}
+	set_variable = { which = DA_EL_pole_marks which = DA_EL_pole_reads }
+	if = { limit = { has_country_flag = DA_EL_codex.conjuration } change_variable = { which = DA_EL_pole_marks value = 1 } }
+	if = { limit = { has_country_flag = DA_EL_codex.necromancy } change_variable = { which = DA_EL_pole_marks value = 1 } }
+	if = { limit = { has_country_flag = DA_EL_codex.transmutation } change_variable = { which = DA_EL_pole_marks value = 1 } }
+	if = { limit = { check_variable = { which = DA_EL_pole_marks value = 5 } } set_variable = { which = DA_EL_pole_marks value = 5 } }
+	clr_country_flag = DA_EL_rdy_any
+	clr_country_flag = DA_EL_rdy_exp
+	if = {
+		limit = { DA_EL_heritage = yes any_owned_province = { has_province_flag = DA_RX_site_f NOT = { DA_RX_lz = yes } DA_RX_idle = yes DA_RX_room = yes DA_RX_affordable = yes } }
+		set_country_flag = DA_EL_rdy_exp
+		set_country_flag = DA_EL_rdy_any
+	}
+	clr_country_flag = DA_EL_rdy_lvl
+	if = {
+		limit = { DA_EL_heritage = yes OR = { AND = { is_variable_equal = { which = DA_EL_level value = 0 } treasury = 100 } AND = { is_variable_equal = { which = DA_EL_level value = 1 } treasury = 200 DA_EL_has_lore = { amount = 5 } } AND = { is_variable_equal = { which = DA_EL_level value = 2 } treasury = 400 DA_EL_has_lore = { amount = 10 } DA_EL_ring.2 = yes } AND = { is_variable_equal = { which = DA_EL_level value = 3 } treasury = 700 DA_EL_has_lore = { amount = 15 } DA_EL_has_building = { amount = 10 } DA_EL_ring.3 = yes } AND = { is_variable_equal = { which = DA_EL_level value = 4 } treasury = 1200 DA_EL_has_lore = { amount = 25 } DA_EL_has_building = { amount = 20 } DA_EL_ring.4 = yes } AND = { is_variable_equal = { which = DA_EL_level value = 5 } treasury = 2000 DA_EL_has_lore = { amount = 40 } DA_EL_has_building = { amount = 30 } DA_EL_ring.5 = yes } AND = { is_variable_equal = { which = DA_EL_level value = 6 } treasury = 3500 DA_EL_has_lore = { amount = 60 } DA_EL_has_building = { amount = 40 } DA_EL_ring.6 = yes } } }
+		set_country_flag = DA_EL_rdy_lvl
+		set_country_flag = DA_EL_rdy_any
+	}
+	clr_country_flag = DA_EL_rdy_logs
+	if = {
+		limit = { DA_EL_heritage = yes DA_EL_level_at.1 = yes OR = { AND = { OR = { AND = { NOT = { DA_EL_is_ruinborn = yes } DA_EL_logs_left = yes } AND = { DA_EL_is_ruinborn = yes DA_EL_poles_left = yes } } treasury = 50 } AND = { OR = { AND = { NOT = { DA_EL_is_ruinborn = yes } NOT = { DA_EL_logs_left = yes } } AND = { DA_EL_is_ruinborn = yes NOT = { DA_EL_poles_left = yes } } } DA_EL_rested.study = yes } } }
+		set_country_flag = DA_EL_rdy_logs
+		set_country_flag = DA_EL_rdy_any
+	}
+	clr_country_flag = DA_EL_rdy_recollect
+	if = {
+		limit = { DA_EL_heritage = yes DA_EL_level_at.2 = yes DA_EL_has_lore = { amount = 5 } DA_EL_can_recollect = yes }
+		set_country_flag = DA_EL_rdy_recollect
+		set_country_flag = DA_EL_rdy_any
+	}
+	clr_country_flag = DA_EL_rdy_vigil
+	if = {
+		limit = { DA_EL_heritage = yes DA_EL_level_at.3 = yes treasury = 200 DA_EL_has_lore = { amount = 5 } DA_EL_rested.vigil = yes }
+		set_country_flag = DA_EL_rdy_vigil
+		set_country_flag = DA_EL_rdy_any
+	}
+	clr_country_flag = DA_EL_rdy_commune
+	if = {
+		limit = { DA_EL_heritage = yes DA_EL_level_at.4 = yes treasury = 300 DA_EL_rested.commune = yes }
+		set_country_flag = DA_EL_rdy_commune
+		set_country_flag = DA_EL_rdy_any
+	}
+	clr_country_flag = DA_EL_rdy_prophecy
+	if = {
+		limit = { DA_EL_heritage = yes has_country_flag = DA_PR_done.EL_Div4 DA_EL_rested.prophecy = yes }
+		set_country_flag = DA_EL_rdy_prophecy
+		set_country_flag = DA_EL_rdy_any
+	}
+	clr_country_flag = DA_EL_rdy_captain
+	if = {
+		limit = { DA_EL_heritage = yes has_country_flag = DA_PR_done.EL_Evo1 DA_EL_rested.captain = yes treasury = 250 mil_power = 50 }
+		set_country_flag = DA_EL_rdy_captain
+		set_country_flag = DA_EL_rdy_any
+	}
+	clr_country_flag = DA_EL_rdy_mv
+	if = {
+		limit = { DA_EL_heritage = yes OR = { AND = { 945 = { owned_by = ROOT has_province_flag = DA_EL_mv_found NOT = { has_province_flag = DA_EL_mv_raising } is_variable_equal = { which = DA_EL_mv value = 0 }  } treasury = 750 DA_EL_has_lore = { amount = 10 } OR = { ai = yes DA_EL_has_mana = { amount = 20 } } DA_EL_has_building = { amount = 10 }  } AND = { 945 = { owned_by = ROOT has_province_flag = DA_EL_mv_found NOT = { has_province_flag = DA_EL_mv_raising } is_variable_equal = { which = DA_EL_mv value = 1 } has_province_flag = DA_RX_lw2 } treasury = 2000 DA_EL_has_lore = { amount = 25 } OR = { ai = yes DA_EL_has_mana = { amount = 40 } } DA_EL_has_building = { amount = 25 }  } AND = { 945 = { owned_by = ROOT has_province_flag = DA_EL_mv_found NOT = { has_province_flag = DA_EL_mv_raising } is_variable_equal = { which = DA_EL_mv value = 2 } OR = { has_province_flag = DA_RX_lw3 DA_RX_lw3_closed = yes } } treasury = 4000 DA_EL_has_lore = { amount = 50 } OR = { ai = yes DA_EL_has_mana = { amount = 60 } } DA_EL_has_building = { amount = 50 }  } AND = { 1068 = { owned_by = ROOT has_province_flag = DA_EL_mv_found NOT = { has_province_flag = DA_EL_mv_raising } is_variable_equal = { which = DA_EL_mv value = 0 }  } treasury = 750 DA_EL_has_lore = { amount = 10 } OR = { ai = yes DA_EL_has_mana = { amount = 20 } } DA_EL_has_building = { amount = 10 }  } AND = { 1068 = { owned_by = ROOT has_province_flag = DA_EL_mv_found NOT = { has_province_flag = DA_EL_mv_raising } is_variable_equal = { which = DA_EL_mv value = 1 } has_province_flag = DA_RX_lw2 } treasury = 2000 DA_EL_has_lore = { amount = 25 } OR = { ai = yes DA_EL_has_mana = { amount = 40 } } DA_EL_has_building = { amount = 25 }  } AND = { 1068 = { owned_by = ROOT has_province_flag = DA_EL_mv_found NOT = { has_province_flag = DA_EL_mv_raising } is_variable_equal = { which = DA_EL_mv value = 2 } OR = { has_province_flag = DA_RX_lw3 DA_RX_lw3_closed = yes } } treasury = 4000 DA_EL_has_lore = { amount = 50 } OR = { ai = yes DA_EL_has_mana = { amount = 60 } } DA_EL_has_building = { amount = 50 }  } AND = { 2497 = { owned_by = ROOT has_province_flag = DA_EL_mv_found NOT = { has_province_flag = DA_EL_mv_raising } is_variable_equal = { which = DA_EL_mv value = 0 }  } treasury = 750 DA_EL_has_lore = { amount = 10 } OR = { ai = yes DA_EL_has_mana = { amount = 20 } } DA_EL_has_building = { amount = 10 }  } AND = { 2497 = { owned_by = ROOT has_province_flag = DA_EL_mv_found NOT = { has_province_flag = DA_EL_mv_raising } is_variable_equal = { which = DA_EL_mv value = 1 } has_province_flag = DA_RX_lw2 } treasury = 2000 DA_EL_has_lore = { amount = 25 } OR = { ai = yes DA_EL_has_mana = { amount = 40 } } DA_EL_has_building = { amount = 25 }  } AND = { 2497 = { owned_by = ROOT has_province_flag = DA_EL_mv_found NOT = { has_province_flag = DA_EL_mv_raising } is_variable_equal = { which = DA_EL_mv value = 2 } OR = { has_province_flag = DA_RX_lw3 DA_RX_lw3_closed = yes } } treasury = 4000 DA_EL_has_lore = { amount = 50 } OR = { ai = yes DA_EL_has_mana = { amount = 60 } } DA_EL_has_building = { amount = 50 }  } AND = { 2112 = { owned_by = ROOT has_province_flag = DA_EL_mv_found NOT = { has_province_flag = DA_EL_mv_raising } is_variable_equal = { which = DA_EL_mv value = 0 }  } treasury = 750 DA_EL_has_lore = { amount = 10 } OR = { ai = yes DA_EL_has_mana = { amount = 20 } } DA_EL_has_building = { amount = 10 }  } AND = { 2112 = { owned_by = ROOT has_province_flag = DA_EL_mv_found NOT = { has_province_flag = DA_EL_mv_raising } is_variable_equal = { which = DA_EL_mv value = 1 } has_province_flag = DA_RX_lw2 } treasury = 2000 DA_EL_has_lore = { amount = 25 } OR = { ai = yes DA_EL_has_mana = { amount = 40 } } DA_EL_has_building = { amount = 25 }  } AND = { 2112 = { owned_by = ROOT has_province_flag = DA_EL_mv_found NOT = { has_province_flag = DA_EL_mv_raising } is_variable_equal = { which = DA_EL_mv value = 2 } OR = { has_province_flag = DA_RX_lw3 DA_RX_lw3_closed = yes } } treasury = 4000 DA_EL_has_lore = { amount = 50 } OR = { ai = yes DA_EL_has_mana = { amount = 60 } } DA_EL_has_building = { amount = 50 }  } AND = { 2745 = { owned_by = ROOT has_province_flag = DA_EL_mv_found NOT = { has_province_flag = DA_EL_mv_raising } is_variable_equal = { which = DA_EL_mv value = 0 }  } treasury = 750 DA_EL_has_lore = { amount = 10 } OR = { ai = yes DA_EL_has_mana = { amount = 20 } } DA_EL_has_building = { amount = 10 }  } AND = { 2745 = { owned_by = ROOT has_province_flag = DA_EL_mv_found NOT = { has_province_flag = DA_EL_mv_raising } is_variable_equal = { which = DA_EL_mv value = 1 } has_province_flag = DA_RX_lw2 } treasury = 2000 DA_EL_has_lore = { amount = 25 } OR = { ai = yes DA_EL_has_mana = { amount = 40 } } DA_EL_has_building = { amount = 25 }  } AND = { 2745 = { owned_by = ROOT has_province_flag = DA_EL_mv_found NOT = { has_province_flag = DA_EL_mv_raising } is_variable_equal = { which = DA_EL_mv value = 2 } OR = { has_province_flag = DA_RX_lw3 DA_RX_lw3_closed = yes } } treasury = 4000 DA_EL_has_lore = { amount = 50 } OR = { ai = yes DA_EL_has_mana = { amount = 60 } } DA_EL_has_building = { amount = 50 }  } AND = { 2201 = { owned_by = ROOT has_province_flag = DA_EL_mv_found NOT = { has_province_flag = DA_EL_mv_raising } is_variable_equal = { which = DA_EL_mv value = 0 }  } treasury = 750 DA_EL_has_lore = { amount = 10 } OR = { ai = yes DA_EL_has_mana = { amount = 20 } } DA_EL_has_building = { amount = 10 }  } AND = { 2201 = { owned_by = ROOT has_province_flag = DA_EL_mv_found NOT = { has_province_flag = DA_EL_mv_raising } is_variable_equal = { which = DA_EL_mv value = 1 } has_province_flag = DA_RX_lw2 } treasury = 2000 DA_EL_has_lore = { amount = 25 } OR = { ai = yes DA_EL_has_mana = { amount = 40 } } DA_EL_has_building = { amount = 25 }  } AND = { 2201 = { owned_by = ROOT has_province_flag = DA_EL_mv_found NOT = { has_province_flag = DA_EL_mv_raising } is_variable_equal = { which = DA_EL_mv value = 2 } OR = { has_province_flag = DA_RX_lw3 DA_RX_lw3_closed = yes } } treasury = 4000 DA_EL_has_lore = { amount = 50 } OR = { ai = yes DA_EL_has_mana = { amount = 60 } } DA_EL_has_building = { amount = 50 }  } } }
+		set_country_flag = DA_EL_rdy_mv
+		set_country_flag = DA_EL_rdy_any
+	}
+	clr_country_flag = DA_AM_el_exp
+	if = { limit = { has_country_flag = DA_EL_rdy_exp } set_country_flag = DA_AM_el_exp }
+	clr_country_flag = DA_AM_el_level
+	if = { limit = { has_country_flag = DA_EL_rdy_lvl } set_country_flag = DA_AM_el_level }
+	clr_country_flag = DA_AM_el_marvel
+	if = { limit = { has_country_flag = DA_EL_rdy_mv } set_country_flag = DA_AM_el_marvel }
+}
+
+# doc 156: the four elven markers of the top bar (DA_Attention_Markers_on_actions.txt, monthly, players with the Archive);
+# doc 157: and the Ruins page, while it is open
+DA_EL_markers = {
+	DA_EL_refresh_156 = yes
+	if = { limit = { has_country_flag = DA_EL_archive_on has_country_flag = DA_EL_pg_ruins } DA_EL_ruins_refresh = yes }
+}
+
+# doc 157: the Ruins page. DA_EL_ruins_refresh fires DA_EL_event.131, which runs DA_EL_ruins_refresh_now (copied once).
+DA_EL_ruins_refresh = {
+	hidden_effect = { country_event = { id = DA_EL_event.131 } }
+}
+# The 39 ruins are marked once a game (DA_EL_rsite: their number in the list, kind and rings). One pass reads each
+# ruin's state for us (DA_EL_t_state), whether it passes the filter (DA_EL_rpass) and the selected ruin; then the
+# rows are numbered in the list's order, eight to a page. The window reads only variables of the country.
+DA_EL_ruins_refresh_now = {
+	if = {
+		limit = { NOT = { has_global_flag = DA_EL_rsites_1 } }
+		set_global_flag = DA_EL_rsites_1
+		945 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 1 } set_variable = { which = DA_EL_t_kind value = 1 } set_variable = { which = DA_EL_t_max value = 6 } }
+		932 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 2 } set_variable = { which = DA_EL_t_kind value = 1 } set_variable = { which = DA_EL_t_max value = 6 } }
+		1044 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 3 } set_variable = { which = DA_EL_t_kind value = 1 } set_variable = { which = DA_EL_t_max value = 6 } }
+		1948 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 4 } set_variable = { which = DA_EL_t_kind value = 1 } set_variable = { which = DA_EL_t_max value = 6 } }
+		1068 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 5 } set_variable = { which = DA_EL_t_kind value = 1 } set_variable = { which = DA_EL_t_max value = 6 } }
+		1201 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 6 } set_variable = { which = DA_EL_t_kind value = 1 } set_variable = { which = DA_EL_t_max value = 6 } }
+		2745 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 7 } set_variable = { which = DA_EL_t_kind value = 1 } set_variable = { which = DA_EL_t_max value = 6 } }
+		2023 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 8 } set_variable = { which = DA_EL_t_kind value = 1 } set_variable = { which = DA_EL_t_max value = 6 } }
+		2520 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 9 } set_variable = { which = DA_EL_t_kind value = 1 } set_variable = { which = DA_EL_t_max value = 6 } }
+		2112 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 10 } set_variable = { which = DA_EL_t_kind value = 1 } set_variable = { which = DA_EL_t_max value = 6 } }
+		2497 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 11 } set_variable = { which = DA_EL_t_kind value = 1 } set_variable = { which = DA_EL_t_max value = 6 } }
+		2454 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 12 } set_variable = { which = DA_EL_t_kind value = 1 } set_variable = { which = DA_EL_t_max value = 6 } }
+		2201 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 13 } set_variable = { which = DA_EL_t_kind value = 1 } set_variable = { which = DA_EL_t_max value = 6 } }
+		5200 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 14 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		5392 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 15 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		1791 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 16 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		2020 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 17 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		2388 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 18 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		2736 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 19 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		1967 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 20 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		2477 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 21 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		5387 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 22 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		6821 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 23 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		2036 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 24 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		2005 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 25 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		1974 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 26 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		2503 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 27 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		2495 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 28 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		5419 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 29 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		2586 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 30 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		6753 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 31 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		2633 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 32 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		6838 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 33 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		2500 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 34 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		3675 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 35 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		2467 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 36 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		6841 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 37 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		2534 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 38 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+		2026 = { set_province_flag = DA_EL_rsite set_variable = { which = DA_EL_site_idx value = 39 } set_variable = { which = DA_EL_t_kind value = 2 } set_variable = { which = DA_EL_t_max value = 3 } }
+	}
+	if = { limit = { NOT = { check_variable = { which = DA_EL_rpage value = 1 } } } set_variable = { which = DA_EL_rpage value = 1 } }
+	set_variable = { which = DA_EL_rcount value = 0 }
+	set_variable = { which = DA_EL_rs_1_site value = 0 }
+	set_variable = { which = DA_EL_rs_2_site value = 0 }
+	set_variable = { which = DA_EL_rs_3_site value = 0 }
+	set_variable = { which = DA_EL_rs_4_site value = 0 }
+	set_variable = { which = DA_EL_rs_5_site value = 0 }
+	set_variable = { which = DA_EL_rs_6_site value = 0 }
+	set_variable = { which = DA_EL_rs_7_site value = 0 }
+	set_variable = { which = DA_EL_rs_8_site value = 0 }
+	set_variable = { which = DA_EL_rc_rings value = 0 }
+	set_variable = { which = DA_EL_rc_lw value = 0 }
+	set_variable = { which = DA_EL_rc_mv value = 0 }
+	set_variable = { which = DA_EL_rc_sv value = 0 }
+	if = { limit = { has_country_flag = DA_RX_sv_out } set_variable = { which = DA_EL_rc_sv value = 1 } }
+	if = { limit = { 945 = { has_province_flag = DA_EL_mv_found } } change_variable = { which = DA_EL_rc_mv value = 1 } }
+	if = { limit = { 1068 = { has_province_flag = DA_EL_mv_found } } change_variable = { which = DA_EL_rc_mv value = 1 } }
+	if = { limit = { 2497 = { has_province_flag = DA_EL_mv_found } } change_variable = { which = DA_EL_rc_mv value = 1 } }
+	if = { limit = { 2112 = { has_province_flag = DA_EL_mv_found } } change_variable = { which = DA_EL_rc_mv value = 1 } }
+	if = { limit = { 2745 = { has_province_flag = DA_EL_mv_found } } change_variable = { which = DA_EL_rc_mv value = 1 } }
+	if = { limit = { 2201 = { has_province_flag = DA_EL_mv_found } } change_variable = { which = DA_EL_rc_mv value = 1 } }
+	every_owned_province = {
+		limit = { has_province_flag = DA_RX_site_f NOT = { DA_RX_lz = yes } check_variable = { which = DA_RX_ring value = 1 } }
+		PREV = { set_variable = { which = DA_RX_ring which = PREV } change_variable = { which = DA_EL_rc_rings which = DA_RX_ring } }
+	}
+	every_owned_province = { limit = { has_province_flag = DA_RX_site_f has_province_flag = DA_RX_lw1 } owner = { change_variable = { which = DA_EL_rc_lw value = 1 } } }
+	every_owned_province = { limit = { has_province_flag = DA_RX_site_f has_province_flag = DA_RX_lw2 } owner = { change_variable = { which = DA_EL_rc_lw value = 1 } } }
+	every_owned_province = { limit = { has_province_flag = DA_RX_site_f has_province_flag = DA_RX_lw3 } owner = { change_variable = { which = DA_EL_rc_lw value = 1 } } }
+	set_variable = { which = DA_EL_rbase which = DA_EL_rpage }
+	change_variable = { which = DA_EL_rbase value = -1 }
+	multiply_variable = { which = DA_EL_rbase value = 8 }
+	clr_country_flag = DA_EL_rsel_ours
+	clr_country_flag = DA_EL_rsel_empty
+	set_variable = { which = DA_EL_rs_sel_state value = 0 }
+	set_variable = { which = DA_EL_rs_sel_ring value = 0 }
+	set_variable = { which = DA_EL_rs_sel_gone value = 0 }
+	set_variable = { which = DA_EL_rs_sel_dur value = 0 }
+	set_variable = { which = DA_EL_rsel_lw value = 0 }
+	set_variable = { which = DA_EL_rsel_bar value = 0 }
+	every_province = {
+		limit = { has_province_flag = DA_EL_rsite }
+		# the state for us: 1 ours and idle, 2 an expedition out, 3 every ring unsealed, 4 a survey of ours can go,
+		# 5 another country's, 6 no owner, 7 ours and idle, but we cannot send now
+		set_variable = { which = DA_EL_t_state value = 5 }
+		if = { limit = { NOT = { is_city = yes } } set_variable = { which = DA_EL_t_state value = 6 } }
+		if = { limit = { ROOT = { DA_RX_surveyor = yes } DA_RX_survey_ok = yes } set_variable = { which = DA_EL_t_state value = 4 } }
+		if = {
+			limit = { owned_by = ROOT }
+			set_variable = { which = DA_EL_t_state value = 7 }
+			if = { limit = { DA_RX_room = yes DA_RX_affordable = yes } set_variable = { which = DA_EL_t_state value = 1 } }
+			if = { limit = { NOT = { DA_RX_room = yes } } set_variable = { which = DA_EL_t_state value = 3 } }
+			if = { limit = { has_province_flag = DA_RX_out } set_variable = { which = DA_EL_t_state value = 2 } }
+		}
+		# the filter: 0 ours, 1 in reach (ours, or a survey of ours can go), 2 all
+		clr_province_flag = DA_EL_rpass
+		if = {
+			limit = {
+				OR = {
+					AND = { ROOT = { NOT = { check_variable = { which = DA_EL_rfilter value = 1 } } } owned_by = ROOT }
+					AND = { ROOT = { is_variable_equal = { which = DA_EL_rfilter value = 1 } } OR = { owned_by = ROOT is_variable_equal = { which = DA_EL_t_state value = 4 } } }
+					ROOT = { is_variable_equal = { which = DA_EL_rfilter value = 2 } }
+				}
+			}
+			set_province_flag = DA_EL_rpass
+		}
+		# the selected ruin (its number is the country's DA_EL_rsel)
+		set_variable = { which = DA_EL_rsel which = PREV }
+		if = {
+			limit = { is_variable_equal = { which = DA_EL_rsel which = DA_EL_site_idx } }
+			PREV = {
+				set_variable = { which = DA_RX_ring which = PREV }
+				set_variable = { which = DA_RX_gone which = PREV }
+				set_variable = { which = DA_RX_dur which = PREV }
+				set_variable = { which = DA_RX_bar which = PREV }
+				set_variable = { which = DA_EL_t_state which = PREV }
+				set_variable = { which = DA_EL_rs_sel_ring which = DA_RX_ring }
+				set_variable = { which = DA_EL_rs_sel_gone which = DA_RX_gone }
+				set_variable = { which = DA_EL_rs_sel_dur which = DA_RX_dur }
+				set_variable = { which = DA_EL_rsel_bar which = DA_RX_bar }
+				set_variable = { which = DA_EL_rs_sel_state which = DA_EL_t_state }
+			}
+			if = { limit = { owned_by = ROOT } ROOT = { set_country_flag = DA_EL_rsel_ours } }
+			if = { limit = { NOT = { is_city = yes } } ROOT = { set_country_flag = DA_EL_rsel_empty } }
+			if = { limit = { has_province_flag = DA_RX_lw1 } ROOT = { change_variable = { which = DA_EL_rsel_lw value = 1 } } }
+			if = { limit = { has_province_flag = DA_RX_lw2 } ROOT = { change_variable = { which = DA_EL_rsel_lw value = 1 } } }
+			if = { limit = { has_province_flag = DA_RX_lw3 } ROOT = { change_variable = { which = DA_EL_rsel_lw value = 1 } } }
+		}
+	}
+	945 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	932 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	1044 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	1948 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	1068 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	1201 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2745 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2023 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2520 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2112 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2497 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2454 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2201 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	5200 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	5392 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	1791 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2020 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2388 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2736 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	1967 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2477 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	5387 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	6821 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2036 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2005 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	1974 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2503 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2495 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	5419 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2586 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	6753 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2633 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	6838 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2500 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	3675 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2467 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	6841 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2534 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	2026 = { if = { limit = { has_province_flag = DA_EL_rpass } DA_EL_rs_assign = yes } }
+	set_variable = { which = DA_EL_rpages value = 1 }
+	if = { limit = { check_variable = { which = DA_EL_rcount value = 9 } } set_variable = { which = DA_EL_rpages value = 2 } }
+	if = { limit = { check_variable = { which = DA_EL_rcount value = 17 } } set_variable = { which = DA_EL_rpages value = 3 } }
+	if = { limit = { check_variable = { which = DA_EL_rcount value = 25 } } set_variable = { which = DA_EL_rpages value = 4 } }
+	if = { limit = { check_variable = { which = DA_EL_rcount value = 33 } } set_variable = { which = DA_EL_rpages value = 5 } }
+	if = { limit = { check_variable = { which = DA_EL_rpage which = DA_EL_rpages } } set_variable = { which = DA_EL_rpage which = DA_EL_rpages } }
+	set_variable = { which = DA_EL_rpage_next which = DA_EL_rpage }
+	change_variable = { which = DA_EL_rpage_next value = 1 }
+	set_variable = { which = DA_EL_rsel_price value = 0 }
+	if = { limit = { is_variable_equal = { which = DA_EL_rs_sel_ring value = 0 } } set_variable = { which = DA_EL_rsel_price value = 50 } }
+	if = { limit = { is_variable_equal = { which = DA_EL_rs_sel_ring value = 1 } } set_variable = { which = DA_EL_rsel_price value = 100 } }
+	if = { limit = { is_variable_equal = { which = DA_EL_rs_sel_ring value = 2 } } set_variable = { which = DA_EL_rsel_price value = 200 } }
+	if = { limit = { is_variable_equal = { which = DA_EL_rs_sel_ring value = 3 } } set_variable = { which = DA_EL_rsel_price value = 400 } }
+	if = { limit = { is_variable_equal = { which = DA_EL_rs_sel_ring value = 4 } } set_variable = { which = DA_EL_rsel_price value = 800 } }
+	if = { limit = { is_variable_equal = { which = DA_EL_rs_sel_ring value = 5 } } set_variable = { which = DA_EL_rsel_price value = 1600 } }
+}
+
+# doc 157: a row of the Ruins page (province scope; DA_EL_ruins_refresh_now calls it in the list's order): the next
+# number, and the ruin's copy in the row of that number when the row is on the page
+DA_EL_rs_assign = {
+	PREV = {
+		set_variable = { which = DA_RX_ring which = PREV }
+		set_variable = { which = DA_RX_gone which = PREV }
+		set_variable = { which = DA_RX_dur which = PREV }
+		set_variable = { which = DA_EL_t_state which = PREV }
+		set_variable = { which = DA_EL_site_idx which = PREV }
+		set_variable = { which = DA_EL_t_kind which = PREV }
+		set_variable = { which = DA_EL_t_max which = PREV }
+		change_variable = { which = DA_EL_rcount value = 1 }
+		set_variable = { which = DA_EL_rslot which = DA_EL_rcount }
+		subtract_variable = { which = DA_EL_rslot which = DA_EL_rbase }
+		if = {
+			limit = { is_variable_equal = { which = DA_EL_rslot value = 1 } }
+			set_variable = { which = DA_EL_rs_1_site which = DA_EL_site_idx }
+			set_variable = { which = DA_EL_rs_1_kind which = DA_EL_t_kind }
+			set_variable = { which = DA_EL_rs_1_max which = DA_EL_t_max }
+			set_variable = { which = DA_EL_rs_1_ring which = DA_RX_ring }
+			set_variable = { which = DA_EL_rs_1_gone which = DA_RX_gone }
+			set_variable = { which = DA_EL_rs_1_dur which = DA_RX_dur }
+			set_variable = { which = DA_EL_rs_1_state which = DA_EL_t_state }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_EL_rslot value = 2 } }
+			set_variable = { which = DA_EL_rs_2_site which = DA_EL_site_idx }
+			set_variable = { which = DA_EL_rs_2_kind which = DA_EL_t_kind }
+			set_variable = { which = DA_EL_rs_2_max which = DA_EL_t_max }
+			set_variable = { which = DA_EL_rs_2_ring which = DA_RX_ring }
+			set_variable = { which = DA_EL_rs_2_gone which = DA_RX_gone }
+			set_variable = { which = DA_EL_rs_2_dur which = DA_RX_dur }
+			set_variable = { which = DA_EL_rs_2_state which = DA_EL_t_state }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_EL_rslot value = 3 } }
+			set_variable = { which = DA_EL_rs_3_site which = DA_EL_site_idx }
+			set_variable = { which = DA_EL_rs_3_kind which = DA_EL_t_kind }
+			set_variable = { which = DA_EL_rs_3_max which = DA_EL_t_max }
+			set_variable = { which = DA_EL_rs_3_ring which = DA_RX_ring }
+			set_variable = { which = DA_EL_rs_3_gone which = DA_RX_gone }
+			set_variable = { which = DA_EL_rs_3_dur which = DA_RX_dur }
+			set_variable = { which = DA_EL_rs_3_state which = DA_EL_t_state }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_EL_rslot value = 4 } }
+			set_variable = { which = DA_EL_rs_4_site which = DA_EL_site_idx }
+			set_variable = { which = DA_EL_rs_4_kind which = DA_EL_t_kind }
+			set_variable = { which = DA_EL_rs_4_max which = DA_EL_t_max }
+			set_variable = { which = DA_EL_rs_4_ring which = DA_RX_ring }
+			set_variable = { which = DA_EL_rs_4_gone which = DA_RX_gone }
+			set_variable = { which = DA_EL_rs_4_dur which = DA_RX_dur }
+			set_variable = { which = DA_EL_rs_4_state which = DA_EL_t_state }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_EL_rslot value = 5 } }
+			set_variable = { which = DA_EL_rs_5_site which = DA_EL_site_idx }
+			set_variable = { which = DA_EL_rs_5_kind which = DA_EL_t_kind }
+			set_variable = { which = DA_EL_rs_5_max which = DA_EL_t_max }
+			set_variable = { which = DA_EL_rs_5_ring which = DA_RX_ring }
+			set_variable = { which = DA_EL_rs_5_gone which = DA_RX_gone }
+			set_variable = { which = DA_EL_rs_5_dur which = DA_RX_dur }
+			set_variable = { which = DA_EL_rs_5_state which = DA_EL_t_state }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_EL_rslot value = 6 } }
+			set_variable = { which = DA_EL_rs_6_site which = DA_EL_site_idx }
+			set_variable = { which = DA_EL_rs_6_kind which = DA_EL_t_kind }
+			set_variable = { which = DA_EL_rs_6_max which = DA_EL_t_max }
+			set_variable = { which = DA_EL_rs_6_ring which = DA_RX_ring }
+			set_variable = { which = DA_EL_rs_6_gone which = DA_RX_gone }
+			set_variable = { which = DA_EL_rs_6_dur which = DA_RX_dur }
+			set_variable = { which = DA_EL_rs_6_state which = DA_EL_t_state }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_EL_rslot value = 7 } }
+			set_variable = { which = DA_EL_rs_7_site which = DA_EL_site_idx }
+			set_variable = { which = DA_EL_rs_7_kind which = DA_EL_t_kind }
+			set_variable = { which = DA_EL_rs_7_max which = DA_EL_t_max }
+			set_variable = { which = DA_EL_rs_7_ring which = DA_RX_ring }
+			set_variable = { which = DA_EL_rs_7_gone which = DA_RX_gone }
+			set_variable = { which = DA_EL_rs_7_dur which = DA_RX_dur }
+			set_variable = { which = DA_EL_rs_7_state which = DA_EL_t_state }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_EL_rslot value = 8 } }
+			set_variable = { which = DA_EL_rs_8_site which = DA_EL_site_idx }
+			set_variable = { which = DA_EL_rs_8_kind which = DA_EL_t_kind }
+			set_variable = { which = DA_EL_rs_8_max which = DA_EL_t_max }
+			set_variable = { which = DA_EL_rs_8_ring which = DA_RX_ring }
+			set_variable = { which = DA_EL_rs_8_gone which = DA_RX_gone }
+			set_variable = { which = DA_EL_rs_8_dur which = DA_RX_dur }
+			set_variable = { which = DA_EL_rs_8_state which = DA_EL_t_state }
+		}
+	}
+}
+
+# doc 157: Send expedition on the Ruins page (DA_EL_event.133): the selected ruin, if it is ours and can go now, sends
+# its expedition as its Excavation panel does, with the charter last chosen there
+DA_EL_rr_send_now = {
+	every_owned_province = {
+		limit = { has_province_flag = DA_EL_rsite }
+		set_variable = { which = DA_EL_rsel which = PREV }
+		if = {
+			limit = { is_variable_equal = { which = DA_EL_rsel which = DA_EL_site_idx } DA_RX_idle = yes DA_RX_room = yes DA_RX_affordable = yes }
+			DA_RX_send = yes
+		}
+	}
+	DA_EL_ruins_refresh = yes
+}
+

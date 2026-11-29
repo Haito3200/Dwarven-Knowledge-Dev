@@ -18,13 +18,16 @@ custom_button = {
 	name = DA_EL_tab_archive
 	tooltip = DA_EL_tab_archive_tt
 	potential = { always = yes }
-	frame = { number = 2 trigger = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } } }
+	frame = { number = 4 trigger = { DA_EL_is_ruinborn = yes NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } } }
+	frame = { number = 3 trigger = { DA_EL_is_ruinborn = yes } }
+	frame = { number = 2 trigger = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } } }
 	frame = { number = 1 trigger = { always = yes } }
 	effect = {
 		hidden_effect = {
 			clr_country_flag = DA_EL_pg_guide
 			clr_country_flag = DA_EL_pg_arts
 			clr_country_flag = DA_EL_pg_marvels
+			clr_country_flag = DA_EL_pg_ruins
 		}
 	}
 }
@@ -32,12 +35,15 @@ custom_button = {
 	name = DA_EL_tab_arts
 	tooltip = DA_EL_tab_arts_tt
 	potential = { always = yes }
+	frame = { number = 4 trigger = { DA_EL_is_ruinborn = yes has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } } }
+	frame = { number = 3 trigger = { DA_EL_is_ruinborn = yes } }
 	frame = { number = 2 trigger = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } } }
 	frame = { number = 1 trigger = { always = yes } }
 	effect = {
 		hidden_effect = {
 			clr_country_flag = DA_EL_pg_guide
 			clr_country_flag = DA_EL_pg_marvels
+			clr_country_flag = DA_EL_pg_ruins
 			set_country_flag = DA_EL_pg_arts
 		}
 	}
@@ -46,13 +52,34 @@ custom_button = {
 	name = DA_EL_tab_marvels
 	tooltip = DA_EL_tab_marvels_tt
 	potential = { always = yes }
+	frame = { number = 4 trigger = { DA_EL_is_ruinborn = yes has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } } }
+	frame = { number = 3 trigger = { DA_EL_is_ruinborn = yes } }
 	frame = { number = 2 trigger = { has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } } }
 	frame = { number = 1 trigger = { always = yes } }
 	effect = {
 		hidden_effect = {
 			clr_country_flag = DA_EL_pg_guide
 			clr_country_flag = DA_EL_pg_arts
+			clr_country_flag = DA_EL_pg_ruins
 			set_country_flag = DA_EL_pg_marvels
+		}
+	}
+}
+custom_button = {
+	name = DA_EL_tab_ruins
+	tooltip = DA_EL_tab_ruins_tt
+	potential = { always = yes }
+	frame = { number = 4 trigger = { DA_EL_is_ruinborn = yes has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } } }
+	frame = { number = 3 trigger = { DA_EL_is_ruinborn = yes } }
+	frame = { number = 2 trigger = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } } }
+	frame = { number = 1 trigger = { always = yes } }
+	effect = {
+		hidden_effect = {
+			clr_country_flag = DA_EL_pg_guide
+			clr_country_flag = DA_EL_pg_arts
+			clr_country_flag = DA_EL_pg_marvels
+			set_country_flag = DA_EL_pg_ruins
+			DA_EL_ruins_refresh = yes
 		}
 	}
 }
@@ -71,6 +98,8 @@ custom_button = {
 	name = DA_EL_tab_guide
 	tooltip = DA_EL_tab_guide_tt
 	potential = { always = yes }
+	frame = { number = 4 trigger = { DA_EL_is_ruinborn = yes has_country_flag = DA_EL_pg_guide } }
+	frame = { number = 3 trigger = { DA_EL_is_ruinborn = yes } }
 	frame = { number = 2 trigger = { has_country_flag = DA_EL_pg_guide } }
 	frame = { number = 1 trigger = { always = yes } }
 	effect = {
@@ -92,6 +121,8 @@ custom_button = {
 	name = DA_EL_nav_research
 	tooltip = DA_EL_nav_research_tt
 	potential = { always = yes }
+	frame = { number = 2 trigger = { DA_EL_is_ruinborn = yes } }
+	frame = { number = 1 trigger = { always = yes } }
 	effect = {
 		hidden_effect = {
 			DA_EL_close_archive = yes
@@ -104,6 +135,8 @@ custom_button = {
 	name = DA_EL_nav_schools
 	tooltip = DA_EL_nav_schools_tt
 	potential = { always = yes }
+	frame = { number = 2 trigger = { DA_EL_is_ruinborn = yes } }
+	frame = { number = 1 trigger = { always = yes } }
 	effect = {
 		hidden_effect = {
 			DA_EL_close_archive = yes
@@ -149,79 +182,79 @@ custom_icon = {
 }
 custom_text_box = {
 	name = DA_EL_lp_head
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 }
 custom_text_box = {
 	name = DA_EL_lv_1
 	tooltip = DA_EL_lv_tt.1
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 }
 custom_text_box = {
 	name = DA_EL_lvs_1
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 }
 custom_text_box = {
 	name = DA_EL_lv_2
 	tooltip = DA_EL_lv_tt.2
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 }
 custom_text_box = {
 	name = DA_EL_lvs_2
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 }
 custom_text_box = {
 	name = DA_EL_lv_3
 	tooltip = DA_EL_lv_tt.3
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 }
 custom_text_box = {
 	name = DA_EL_lvs_3
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 }
 custom_text_box = {
 	name = DA_EL_lv_4
 	tooltip = DA_EL_lv_tt.4
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 }
 custom_text_box = {
 	name = DA_EL_lvs_4
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 }
 custom_text_box = {
 	name = DA_EL_lv_5
 	tooltip = DA_EL_lv_tt.5
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 }
 custom_text_box = {
 	name = DA_EL_lvs_5
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 }
 custom_text_box = {
 	name = DA_EL_lv_6
 	tooltip = DA_EL_lv_tt.6
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 }
 custom_text_box = {
 	name = DA_EL_lvs_6
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 }
 custom_text_box = {
 	name = DA_EL_lv_7
 	tooltip = DA_EL_lv_tt.7
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 }
 custom_text_box = {
 	name = DA_EL_lvs_7
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 }
 custom_text_box = {
 	name = DA_EL_lv_next
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 }
 custom_button = {
 	name = DA_EL_build_1
 	tooltip = DA_EL_build_btn_tt.1
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_level value = 0 } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_level value = 0 } }
 	trigger = {
 		DA_EL_heritage = yes
 		treasury = 100
@@ -233,7 +266,7 @@ custom_button = {
 custom_button = {
 	name = DA_EL_build_2
 	tooltip = DA_EL_build_btn_tt.2
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_level value = 1 } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_level value = 1 } }
 	trigger = {
 		DA_EL_heritage = yes
 		treasury = 200
@@ -246,7 +279,7 @@ custom_button = {
 custom_button = {
 	name = DA_EL_build_3
 	tooltip = DA_EL_build_btn_tt.3
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_level value = 2 } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_level value = 2 } }
 	trigger = {
 		DA_EL_heritage = yes
 		treasury = 400
@@ -260,7 +293,7 @@ custom_button = {
 custom_button = {
 	name = DA_EL_build_4
 	tooltip = DA_EL_build_btn_tt.4
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_level value = 3 } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_level value = 3 } }
 	trigger = {
 		DA_EL_heritage = yes
 		treasury = 700
@@ -275,7 +308,7 @@ custom_button = {
 custom_button = {
 	name = DA_EL_build_5
 	tooltip = DA_EL_build_btn_tt.5
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_level value = 4 } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_level value = 4 } }
 	trigger = {
 		DA_EL_heritage = yes
 		treasury = 1200
@@ -290,7 +323,7 @@ custom_button = {
 custom_button = {
 	name = DA_EL_build_6
 	tooltip = DA_EL_build_btn_tt.6
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_level value = 5 } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_level value = 5 } }
 	trigger = {
 		DA_EL_heritage = yes
 		treasury = 2000
@@ -305,7 +338,7 @@ custom_button = {
 custom_button = {
 	name = DA_EL_build_7
 	tooltip = DA_EL_build_btn_tt.7
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_level value = 6 } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_level value = 6 } }
 	trigger = {
 		DA_EL_heritage = yes
 		treasury = 3500
@@ -338,7 +371,7 @@ custom_text_box = {
 custom_button = {
 	name = DA_EL_cx_abjuration
 	tooltip = DA_EL_cx_tt.abjuration
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 	frame = { number = 2 trigger = { has_country_flag = DA_EL_codex.abjuration } }
 	frame = { number = 1 trigger = { always = yes } }
 	effect = {
@@ -359,32 +392,34 @@ custom_button = {
 }
 custom_icon = {
 	name = DA_EL_pip_abjuration_1
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.abjuration }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.abjuration }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Abj1 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_abjuration_2
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.abjuration }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.abjuration }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Abj2 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_abjuration_3
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.abjuration }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.abjuration }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Abj3 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_abjuration_4
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.abjuration }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.abjuration }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Abj4 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_button = {
 	name = DA_EL_cx_conjuration
 	tooltip = DA_EL_cx_tt.conjuration
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
+	frame = { number = 4 trigger = { DA_EL_is_ruinborn = yes has_country_flag = DA_EL_codex.conjuration } }
+	frame = { number = 3 trigger = { DA_EL_is_ruinborn = yes } }
 	frame = { number = 2 trigger = { has_country_flag = DA_EL_codex.conjuration } }
 	frame = { number = 1 trigger = { always = yes } }
 	effect = {
@@ -395,6 +430,10 @@ custom_button = {
 	name = DA_EL_art_conjuration
 	tooltip = DA_EL_art_tt.conjuration
 	potential = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } }
+	frame = { number = 8 trigger = { DA_EL_is_ruinborn = yes has_country_flag = DA_EL_art_on.conjuration has_country_flag = DA_EL_up.conjuration } }
+	frame = { number = 7 trigger = { DA_EL_is_ruinborn = yes has_country_flag = DA_EL_art_on.conjuration } }
+	frame = { number = 6 trigger = { DA_EL_is_ruinborn = yes has_country_flag = DA_PR_done.EL_Con1 } }
+	frame = { number = 5 trigger = { DA_EL_is_ruinborn = yes } }
 	frame = { number = 4 trigger = { has_country_flag = DA_EL_art_on.conjuration has_country_flag = DA_EL_up.conjuration } }
 	frame = { number = 3 trigger = { has_country_flag = DA_EL_art_on.conjuration } }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Con1 } }
@@ -405,32 +444,32 @@ custom_button = {
 }
 custom_icon = {
 	name = DA_EL_pip_conjuration_1
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.conjuration }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.conjuration }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Con1 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_conjuration_2
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.conjuration }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.conjuration }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Con2 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_conjuration_3
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.conjuration }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.conjuration }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Con3 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_conjuration_4
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.conjuration }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.conjuration }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Con4 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_button = {
 	name = DA_EL_cx_divination
 	tooltip = DA_EL_cx_tt.divination
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 	frame = { number = 2 trigger = { has_country_flag = DA_EL_codex.divination } }
 	frame = { number = 1 trigger = { always = yes } }
 	effect = {
@@ -451,32 +490,32 @@ custom_button = {
 }
 custom_icon = {
 	name = DA_EL_pip_divination_1
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.divination }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.divination }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Div1 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_divination_2
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.divination }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.divination }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Div2 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_divination_3
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.divination }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.divination }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Div3 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_divination_4
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.divination }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.divination }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Div4 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_button = {
 	name = DA_EL_cx_enchantment
 	tooltip = DA_EL_cx_tt.enchantment
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 	frame = { number = 2 trigger = { has_country_flag = DA_EL_codex.enchantment } }
 	frame = { number = 1 trigger = { always = yes } }
 	effect = {
@@ -497,32 +536,32 @@ custom_button = {
 }
 custom_icon = {
 	name = DA_EL_pip_enchantment_1
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.enchantment }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.enchantment }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Enc1 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_enchantment_2
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.enchantment }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.enchantment }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Enc2 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_enchantment_3
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.enchantment }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.enchantment }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Enc3 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_enchantment_4
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.enchantment }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.enchantment }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Enc4 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_button = {
 	name = DA_EL_cx_fragment
 	tooltip = DA_EL_cx_tt.fragment
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 	frame = { number = 2 trigger = { has_country_flag = DA_EL_codex.fragment } }
 	frame = { number = 1 trigger = { always = yes } }
 	effect = {
@@ -543,26 +582,26 @@ custom_button = {
 }
 custom_icon = {
 	name = DA_EL_pip_fragment_1
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.fragment }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.fragment }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Fra1 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_fragment_2
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.fragment }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.fragment }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Fra2 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_fragment_3
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.fragment }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.fragment }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Fra3 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_button = {
 	name = DA_EL_cx_evocation
 	tooltip = DA_EL_cx_tt.evocation
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 	frame = { number = 2 trigger = { has_country_flag = DA_EL_codex.evocation } }
 	frame = { number = 1 trigger = { always = yes } }
 	effect = {
@@ -583,32 +622,32 @@ custom_button = {
 }
 custom_icon = {
 	name = DA_EL_pip_evocation_1
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.evocation }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.evocation }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Evo1 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_evocation_2
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.evocation }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.evocation }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Evo2 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_evocation_3
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.evocation }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.evocation }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Evo3 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_evocation_4
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.evocation }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.evocation }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Evo4 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_button = {
 	name = DA_EL_cx_illusion
 	tooltip = DA_EL_cx_tt.illusion
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 	frame = { number = 2 trigger = { has_country_flag = DA_EL_codex.illusion } }
 	frame = { number = 1 trigger = { always = yes } }
 	effect = {
@@ -629,32 +668,34 @@ custom_button = {
 }
 custom_icon = {
 	name = DA_EL_pip_illusion_1
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.illusion }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.illusion }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Ill1 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_illusion_2
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.illusion }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.illusion }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Ill2 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_illusion_3
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.illusion }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.illusion }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Ill3 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_illusion_4
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.illusion }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.illusion }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Ill4 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_button = {
 	name = DA_EL_cx_necromancy
 	tooltip = DA_EL_cx_tt.necromancy
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
+	frame = { number = 4 trigger = { DA_EL_is_ruinborn = yes has_country_flag = DA_EL_codex.necromancy } }
+	frame = { number = 3 trigger = { DA_EL_is_ruinborn = yes } }
 	frame = { number = 2 trigger = { has_country_flag = DA_EL_codex.necromancy } }
 	frame = { number = 1 trigger = { always = yes } }
 	effect = {
@@ -665,6 +706,10 @@ custom_button = {
 	name = DA_EL_art_necromancy
 	tooltip = DA_EL_art_tt.necromancy
 	potential = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } }
+	frame = { number = 8 trigger = { DA_EL_is_ruinborn = yes has_country_flag = DA_EL_art_on.necromancy has_country_flag = DA_EL_up.necromancy } }
+	frame = { number = 7 trigger = { DA_EL_is_ruinborn = yes has_country_flag = DA_EL_art_on.necromancy } }
+	frame = { number = 6 trigger = { DA_EL_is_ruinborn = yes has_country_flag = DA_PR_done.EL_Nec1 } }
+	frame = { number = 5 trigger = { DA_EL_is_ruinborn = yes } }
 	frame = { number = 4 trigger = { has_country_flag = DA_EL_art_on.necromancy has_country_flag = DA_EL_up.necromancy } }
 	frame = { number = 3 trigger = { has_country_flag = DA_EL_art_on.necromancy } }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Nec1 } }
@@ -675,32 +720,34 @@ custom_button = {
 }
 custom_icon = {
 	name = DA_EL_pip_necromancy_1
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.necromancy }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.necromancy }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Nec1 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_necromancy_2
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.necromancy }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.necromancy }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Nec2 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_necromancy_3
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.necromancy }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.necromancy }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Nec3 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_necromancy_4
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.necromancy }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.necromancy }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Nec4 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_button = {
 	name = DA_EL_cx_transmutation
 	tooltip = DA_EL_cx_tt.transmutation
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
+	frame = { number = 4 trigger = { DA_EL_is_ruinborn = yes has_country_flag = DA_EL_codex.transmutation } }
+	frame = { number = 3 trigger = { DA_EL_is_ruinborn = yes } }
 	frame = { number = 2 trigger = { has_country_flag = DA_EL_codex.transmutation } }
 	frame = { number = 1 trigger = { always = yes } }
 	effect = {
@@ -711,6 +758,10 @@ custom_button = {
 	name = DA_EL_art_transmutation
 	tooltip = DA_EL_art_tt.transmutation
 	potential = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } }
+	frame = { number = 8 trigger = { DA_EL_is_ruinborn = yes has_country_flag = DA_EL_art_on.transmutation has_country_flag = DA_EL_up.transmutation } }
+	frame = { number = 7 trigger = { DA_EL_is_ruinborn = yes has_country_flag = DA_EL_art_on.transmutation } }
+	frame = { number = 6 trigger = { DA_EL_is_ruinborn = yes has_country_flag = DA_PR_done.EL_Tra1 } }
+	frame = { number = 5 trigger = { DA_EL_is_ruinborn = yes } }
 	frame = { number = 4 trigger = { has_country_flag = DA_EL_art_on.transmutation has_country_flag = DA_EL_up.transmutation } }
 	frame = { number = 3 trigger = { has_country_flag = DA_EL_art_on.transmutation } }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Tra1 } }
@@ -721,25 +772,25 @@ custom_button = {
 }
 custom_icon = {
 	name = DA_EL_pip_transmutation_1
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.transmutation }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.transmutation }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Tra1 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_transmutation_2
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.transmutation }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.transmutation }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Tra2 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_transmutation_3
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.transmutation }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.transmutation }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Tra3 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
 custom_icon = {
 	name = DA_EL_pip_transmutation_4
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_codex.transmutation }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_codex.transmutation }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.EL_Tra4 } }
 	frame = { number = 1 trigger = { always = yes } }
 }
@@ -844,96 +895,98 @@ custom_button = {
 }
 custom_text_box = {
 	name = DA_EL_cl_1
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } }
 }
 custom_icon = {
 	name = DA_EL_sel_1
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_sel value = 1 } }
+	potential = { has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_sel value = 1 } }
 }
 custom_text_box = {
 	name = DA_EL_cl_2
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } }
 }
 custom_icon = {
 	name = DA_EL_sel_2
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_sel value = 2 } }
+	potential = { has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_sel value = 2 } }
 }
 custom_text_box = {
 	name = DA_EL_cl_3
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } }
 }
 custom_icon = {
 	name = DA_EL_sel_3
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_sel value = 3 } }
+	potential = { has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_sel value = 3 } }
 }
 custom_text_box = {
 	name = DA_EL_cl_4
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } }
 }
 custom_icon = {
 	name = DA_EL_sel_4
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_sel value = 4 } }
+	potential = { has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_sel value = 4 } }
 }
 custom_text_box = {
 	name = DA_EL_cl_5
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } }
 }
 custom_icon = {
 	name = DA_EL_sel_5
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_sel value = 5 } }
+	potential = { has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_sel value = 5 } }
 }
 custom_text_box = {
 	name = DA_EL_cl_6
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } }
 }
 custom_icon = {
 	name = DA_EL_sel_6
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_sel value = 6 } }
+	potential = { has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_sel value = 6 } }
 }
 custom_text_box = {
 	name = DA_EL_cl_7
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } }
 }
 custom_icon = {
 	name = DA_EL_sel_7
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_sel value = 7 } }
+	potential = { has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_sel value = 7 } }
 }
 custom_text_box = {
 	name = DA_EL_cl_8
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } }
 }
 custom_icon = {
 	name = DA_EL_sel_8
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_sel value = 8 } }
+	potential = { has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_sel value = 8 } }
 }
 custom_text_box = {
 	name = DA_EL_cl_9
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } }
 }
 custom_icon = {
 	name = DA_EL_sel_9
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_sel value = 9 } }
+	potential = { has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } is_variable_equal = { which = DA_EL_sel value = 9 } }
 }
 custom_icon = {
 	name = DA_EL_cover
-	potential = { has_country_flag = DA_EL_pg_guide }
+	potential = { OR = { has_country_flag = DA_EL_pg_guide has_country_flag = DA_EL_pg_ruins } }
+	frame = { number = 2 trigger = { DA_EL_is_ruinborn = yes } }
+	frame = { number = 1 trigger = { always = yes } }
 }
 custom_text_box = {
 	name = DA_EL_rp_title
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 }
 custom_text_box = {
 	name = DA_EL_rp_meta
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 }
 custom_text_box = {
 	name = DA_EL_rp_text
-	potential = { NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
 }
 custom_button = {
 	name = DA_EL_w_logs
 	tooltip = DA_EL_w_logs_tt
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { DA_EL_is_ruinborn = yes } DA_EL_logs_left = yes }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } NOT = { DA_EL_is_ruinborn = yes } DA_EL_logs_left = yes NOT = { check_variable = { which = DA_EL_wpage value = 2 } } }
 	trigger = {
 		DA_EL_heritage = yes
 		DA_EL_level_at.1 = yes
@@ -946,7 +999,7 @@ custom_button = {
 custom_button = {
 	name = DA_EL_w_poles
 	tooltip = DA_EL_w_poles_tt
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } DA_EL_is_ruinborn = yes DA_EL_poles_left = yes }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } DA_EL_is_ruinborn = yes DA_EL_poles_left = yes NOT = { check_variable = { which = DA_EL_wpage value = 2 } } }
 	trigger = {
 		DA_EL_heritage = yes
 		DA_EL_level_at.1 = yes
@@ -959,7 +1012,7 @@ custom_button = {
 custom_button = {
 	name = DA_EL_w_study
 	tooltip = DA_EL_w_study_tt
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { DA_EL_is_ruinborn = yes } NOT = { DA_EL_logs_left = yes } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } NOT = { DA_EL_is_ruinborn = yes } NOT = { DA_EL_logs_left = yes } NOT = { check_variable = { which = DA_EL_wpage value = 2 } } }
 	trigger = {
 		DA_EL_heritage = yes
 		DA_EL_level_at.1 = yes
@@ -972,7 +1025,7 @@ custom_button = {
 custom_button = {
 	name = DA_EL_w_study_rb
 	tooltip = DA_EL_w_study_rb_tt
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } DA_EL_is_ruinborn = yes NOT = { DA_EL_poles_left = yes } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } DA_EL_is_ruinborn = yes NOT = { DA_EL_poles_left = yes } NOT = { check_variable = { which = DA_EL_wpage value = 2 } } }
 	trigger = {
 		DA_EL_heritage = yes
 		DA_EL_level_at.1 = yes
@@ -985,7 +1038,7 @@ custom_button = {
 custom_button = {
 	name = DA_EL_w_recollect
 	tooltip = DA_EL_w_recollect_tt
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } NOT = { check_variable = { which = DA_EL_wpage value = 2 } } }
 	trigger = {
 		DA_EL_heritage = yes
 		DA_EL_level_at.2 = yes
@@ -999,7 +1052,7 @@ custom_button = {
 custom_button = {
 	name = DA_EL_w_vigil
 	tooltip = DA_EL_w_vigil_tt
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } NOT = { check_variable = { which = DA_EL_wpage value = 2 } } }
 	trigger = {
 		DA_EL_heritage = yes
 		DA_EL_level_at.3 = yes
@@ -1014,7 +1067,7 @@ custom_button = {
 custom_button = {
 	name = DA_EL_w_commune
 	tooltip = DA_EL_w_commune_tt
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { DA_EL_is_ruinborn = yes } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } NOT = { DA_EL_is_ruinborn = yes } NOT = { check_variable = { which = DA_EL_wpage value = 2 } } }
 	trigger = {
 		DA_EL_heritage = yes
 		DA_EL_level_at.4 = yes
@@ -1029,7 +1082,7 @@ custom_button = {
 custom_button = {
 	name = DA_EL_w_speak
 	tooltip = DA_EL_w_speak_tt
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } DA_EL_is_ruinborn = yes }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } DA_EL_is_ruinborn = yes NOT = { check_variable = { which = DA_EL_wpage value = 2 } } }
 	trigger = {
 		DA_EL_heritage = yes
 		DA_EL_level_at.4 = yes
@@ -1043,7 +1096,7 @@ custom_button = {
 custom_button = {
 	name = DA_EL_w_tithe_on
 	tooltip = DA_EL_w_tithe_on_tt
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_tithe } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } NOT = { has_country_flag = DA_EL_tithe } is_variable_equal = { which = DA_EL_wpage value = 2 } }
 	trigger = {
 		DA_EL_heritage = yes
 		DA_EL_level_at.3 = yes
@@ -1055,7 +1108,7 @@ custom_button = {
 custom_button = {
 	name = DA_EL_w_tithe_off
 	tooltip = DA_EL_w_tithe_off_tt
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } has_country_flag = DA_EL_tithe }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } has_country_flag = DA_EL_tithe is_variable_equal = { which = DA_EL_wpage value = 2 } }
 	trigger = {
 		DA_EL_heritage = yes
 	}
@@ -1065,23 +1118,23 @@ custom_button = {
 }
 custom_text_box = {
 	name = DA_EL_ws_logs
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } NOT = { check_variable = { which = DA_EL_wpage value = 2 } } }
 }
 custom_text_box = {
 	name = DA_EL_ws_recollect
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } NOT = { check_variable = { which = DA_EL_wpage value = 2 } } }
 }
 custom_text_box = {
 	name = DA_EL_ws_vigil
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } NOT = { check_variable = { which = DA_EL_wpage value = 2 } } }
 }
 custom_text_box = {
 	name = DA_EL_ws_commune
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } NOT = { check_variable = { which = DA_EL_wpage value = 2 } } }
 }
 custom_text_box = {
 	name = DA_EL_ws_tithe
-	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } }
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_wpage value = 2 } }
 }
 custom_button = {
 	name = DA_EL_pr_abjuration
@@ -1870,7 +1923,7 @@ custom_text_box = {
 }
 custom_text_box = {
 	name = DA_EL_ruins_text
-	potential = { always = yes }
+	potential = { NOT = { has_country_flag = DA_RX_shown_on } }
 }
 custom_button = {
 	name = DA_EL_survey
@@ -1881,5 +1934,1072 @@ custom_button = {
 	}
 	effect = {
 		hidden_effect = { DA_RX_open_survey = yes }
+	}
+}
+custom_icon = {
+	name = DA_EL_lodge
+	potential = { DA_EL_is_ruinborn = yes }
+}
+custom_icon = {
+	name = DA_EL_pole
+	tooltip = DA_EL_pole_tt
+	potential = { DA_EL_is_ruinborn = yes }
+	frame = { number = 6 trigger = { check_variable = { which = DA_EL_pole_marks value = 5 } } }
+	frame = { number = 5 trigger = { check_variable = { which = DA_EL_pole_marks value = 4 } } }
+	frame = { number = 4 trigger = { check_variable = { which = DA_EL_pole_marks value = 3 } } }
+	frame = { number = 3 trigger = { check_variable = { which = DA_EL_pole_marks value = 2 } } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_pole_marks value = 1 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_orrery
+	potential = { OR = { AND = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } } AND = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } } } }
+	frame = { number = 2 trigger = { DA_EL_is_ruinborn = yes } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_oline_conjuration
+	potential = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } }
+	frame = { number = 2 trigger = { has_country_flag = DA_EL_art_on.conjuration } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_oline_divination
+	potential = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } }
+	frame = { number = 2 trigger = { has_country_flag = DA_EL_art_on.divination } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_oline_evocation
+	potential = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } }
+	frame = { number = 2 trigger = { has_country_flag = DA_EL_art_on.evocation } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_oline_transmutation
+	potential = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } }
+	frame = { number = 2 trigger = { has_country_flag = DA_EL_art_on.transmutation } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_oline_necromancy
+	potential = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } }
+	frame = { number = 2 trigger = { has_country_flag = DA_EL_art_on.necromancy } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_oline_illusion
+	potential = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } }
+	frame = { number = 2 trigger = { has_country_flag = DA_EL_art_on.illusion } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_oline_enchantment
+	potential = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } }
+	frame = { number = 2 trigger = { has_country_flag = DA_EL_art_on.enchantment } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_oline_abjuration
+	potential = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } }
+	frame = { number = 2 trigger = { has_country_flag = DA_EL_art_on.abjuration } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_osel_abjuration
+	potential = { OR = { AND = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } } AND = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } } } is_variable_equal = { which = DA_EL_sel value = 1 } }
+}
+custom_icon = {
+	name = DA_EL_osel_conjuration
+	potential = { OR = { AND = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } } AND = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } } } is_variable_equal = { which = DA_EL_sel value = 2 } }
+}
+custom_icon = {
+	name = DA_EL_osel_divination
+	potential = { OR = { AND = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } } AND = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } } } is_variable_equal = { which = DA_EL_sel value = 3 } }
+}
+custom_icon = {
+	name = DA_EL_osel_enchantment
+	potential = { OR = { AND = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } } AND = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } } } is_variable_equal = { which = DA_EL_sel value = 4 } }
+}
+custom_icon = {
+	name = DA_EL_osel_fragment
+	potential = { OR = { AND = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } } AND = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } } } is_variable_equal = { which = DA_EL_sel value = 5 } }
+}
+custom_icon = {
+	name = DA_EL_osel_evocation
+	potential = { OR = { AND = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } } AND = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } } } is_variable_equal = { which = DA_EL_sel value = 6 } }
+}
+custom_icon = {
+	name = DA_EL_osel_illusion
+	potential = { OR = { AND = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } } AND = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } } } is_variable_equal = { which = DA_EL_sel value = 7 } }
+}
+custom_icon = {
+	name = DA_EL_osel_necromancy
+	potential = { OR = { AND = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } } AND = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } } } is_variable_equal = { which = DA_EL_sel value = 8 } }
+}
+custom_icon = {
+	name = DA_EL_osel_transmutation
+	potential = { OR = { AND = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } } AND = { has_country_flag = DA_EL_pg_arts NOT = { has_country_flag = DA_EL_pg_guide } } } is_variable_equal = { which = DA_EL_sel value = 9 } }
+}
+custom_icon = {
+	name = DA_EL_nextbox
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
+}
+custom_text_box = {
+	name = DA_EL_wk_head
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } }
+}
+custom_button = {
+	name = DA_EL_wk_prev
+	tooltip = DA_EL_wk_prev_tt
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } check_variable = { which = DA_EL_wpage value = 2 } }
+	effect = {
+		hidden_effect = { change_variable = { which = DA_EL_wpage value = -1 } }
+	}
+}
+custom_button = {
+	name = DA_EL_wk_next
+	tooltip = DA_EL_wk_next_tt
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } NOT = { check_variable = { which = DA_EL_wpage value = 4 } } }
+	effect = {
+		hidden_effect = {
+			if = { limit = { NOT = { check_variable = { which = DA_EL_wpage value = 1 } } } set_variable = { which = DA_EL_wpage value = 1 } }
+			change_variable = { which = DA_EL_wpage value = 1 }
+		}
+	}
+}
+custom_button = {
+	name = DA_EL_wk_wardstone
+	tooltip = DA_EL_sw_tt.wardstone
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_wpage value = 2 } }
+	trigger = {
+		DA_EL_heritage = yes
+		custom_trigger_tooltip = { tooltip = DA_EL_tile_done_tt.wardstone has_country_flag = DA_PR_done.EL_Abj2 }
+		custom_trigger_tooltip = { tooltip = DA_EL_ws_room_tt OR = { NOT = { check_variable = { which = DA_EL_wardstones value = 3 } } AND = { has_country_flag = DA_PR_done.EL_Abj3 NOT = { check_variable = { which = DA_EL_wardstones value = 6 } } } } }
+		treasury = 200
+		DA_EL_has_lore = { amount = 5 }
+		DA_EL_has_building = { amount = 10 }
+	}
+	effect = {
+		DA_EL_raise_wardstone = yes
+		hidden_effect = { DA_EL_refresh = yes }
+	}
+}
+custom_text_box = {
+	name = DA_EL_wks_wardstone
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_wpage value = 2 } }
+}
+custom_button = {
+	name = DA_EL_wk_spire
+	tooltip = DA_EL_sw_tt.spire
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_wpage value = 2 } }
+	trigger = {
+		DA_EL_heritage = yes
+		custom_trigger_tooltip = { tooltip = DA_EL_tile_done_tt.spire has_country_flag = DA_PR_done.EL_Tra3 }
+		custom_trigger_tooltip = { tooltip = DA_EL_sp_room_tt NOT = { check_variable = { which = DA_EL_spires value = 3 } } }
+		treasury = 300
+		DA_EL_has_building = { amount = 10 }
+	}
+	effect = {
+		DA_EL_raise_spire = yes
+		hidden_effect = { DA_EL_refresh = yes }
+	}
+}
+custom_text_box = {
+	name = DA_EL_wks_spire
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_wpage value = 2 } }
+}
+custom_button = {
+	name = DA_EL_wk_prophecy
+	tooltip = DA_EL_sw_tt.prophecy
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_wpage value = 2 } }
+	trigger = {
+		DA_EL_heritage = yes
+		custom_trigger_tooltip = { tooltip = DA_EL_tile_done_tt.prophecy has_country_flag = DA_PR_done.EL_Div4 }
+		DA_EL_rested.prophecy = yes
+	}
+	effect = {
+		DA_EL_prophecy = yes
+		hidden_effect = { DA_EL_refresh = yes }
+	}
+}
+custom_text_box = {
+	name = DA_EL_wks_prophecy
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_wpage value = 2 } }
+}
+custom_button = {
+	name = DA_EL_wk_captain
+	tooltip = DA_EL_sw_tt.captain
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_wpage value = 3 } }
+	trigger = {
+		DA_EL_heritage = yes
+		custom_trigger_tooltip = { tooltip = DA_EL_tile_done_tt.captain has_country_flag = DA_PR_done.EL_Evo1 }
+		DA_EL_rested.captain = yes
+		treasury = 250
+		mil_power = 50
+		DA_EL_has_lore = { amount = 5 }
+		DA_EL_has_metal = { amount = 10 }
+	}
+	effect = {
+		DA_EL_captain = yes
+		hidden_effect = { DA_EL_refresh = yes }
+	}
+}
+custom_text_box = {
+	name = DA_EL_wks_captain
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_wpage value = 3 } }
+}
+custom_button = {
+	name = DA_EL_wk_veil
+	tooltip = DA_EL_sw_tt.veil
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_wpage value = 3 } }
+	trigger = {
+		DA_EL_heritage = yes
+		custom_trigger_tooltip = { tooltip = DA_EL_tile_done_tt.veil has_country_flag = DA_PR_done.EL_Ill4 }
+		is_at_war = yes
+		custom_trigger_tooltip = { tooltip = DA_EL_veil_once_tt NOT = { has_country_flag = DA_EL_veil_war } }
+		DA_EL_has_mana = { amount = 100 }
+	}
+	effect = {
+		DA_EL_veil = yes
+		hidden_effect = { DA_EL_refresh = yes }
+	}
+}
+custom_text_box = {
+	name = DA_EL_wks_veil
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_wpage value = 3 } }
+}
+custom_button = {
+	name = DA_EL_wk_sleeper
+	tooltip = DA_EL_sw_tt.sleeper
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_wpage value = 3 } }
+	trigger = {
+		DA_EL_heritage = yes
+		custom_trigger_tooltip = { tooltip = DA_EL_tile_done_tt.sleeper has_country_flag = DA_PR_done.EL_Nec4 }
+		DA_EL_level_at.6 = yes
+		DA_EL_sleeper_found = yes
+		treasury = 500
+		DA_EL_has_lore = { amount = 10 }
+		DA_EL_has_metal = { amount = 10 }
+	}
+	effect = {
+		DA_EL_wake = yes
+		hidden_effect = { DA_EL_refresh = yes }
+	}
+}
+custom_text_box = {
+	name = DA_EL_wks_sleeper
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_wpage value = 3 } }
+}
+custom_button = {
+	name = DA_EL_wk_waygate
+	tooltip = DA_EL_wk_tt.waygate
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_wpage value = 3 } }
+	trigger = {
+		custom_trigger_tooltip = { tooltip = DA_EL_wk_elsewhere_tt.waygate always = no }
+	}
+}
+custom_text_box = {
+	name = DA_EL_wks_waygate
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_wpage value = 3 } }
+}
+custom_button = {
+	name = DA_EL_wk_concord
+	tooltip = DA_EL_wk_tt.concord
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_wpage value = 4 } }
+	trigger = {
+		custom_trigger_tooltip = { tooltip = DA_EL_wk_elsewhere_tt.concord always = no }
+	}
+}
+custom_text_box = {
+	name = DA_EL_wks_concord
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_wpage value = 4 } }
+}
+custom_button = {
+	name = DA_EL_wk_guide
+	tooltip = DA_EL_wk_tt.guide
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_wpage value = 4 } }
+	trigger = {
+		custom_trigger_tooltip = { tooltip = DA_EL_wk_elsewhere_tt.guide always = no }
+	}
+}
+custom_text_box = {
+	name = DA_EL_wks_guide
+	potential = { NOT = { has_country_flag = DA_EL_pg_arts } NOT = { has_country_flag = DA_EL_pg_marvels } NOT = { has_country_flag = DA_EL_pg_guide } NOT = { has_country_flag = DA_EL_pg_ruins } is_variable_equal = { which = DA_EL_wpage value = 4 } }
+}
+custom_icon = {
+	name = DA_EL_readystrip
+	potential = { has_country_flag = DA_EL_rdy_any NOT = { has_country_flag = DA_EL_pg_guide } }
+}
+custom_text_box = {
+	name = DA_EL_ready
+	potential = { has_country_flag = DA_EL_rdy_any NOT = { has_country_flag = DA_EL_pg_guide } }
+}
+custom_icon = {
+	name = DA_EL_mana_bar
+	tooltip = DA_EL_store_lore_tt
+	potential = { always = yes }
+	frame = { number = 11 trigger = { check_variable = { which = DA_EL_mana_bar value = 10 } } }
+	frame = { number = 10 trigger = { check_variable = { which = DA_EL_mana_bar value = 9 } } }
+	frame = { number = 9 trigger = { check_variable = { which = DA_EL_mana_bar value = 8 } } }
+	frame = { number = 8 trigger = { check_variable = { which = DA_EL_mana_bar value = 7 } } }
+	frame = { number = 7 trigger = { check_variable = { which = DA_EL_mana_bar value = 6 } } }
+	frame = { number = 6 trigger = { check_variable = { which = DA_EL_mana_bar value = 5 } } }
+	frame = { number = 5 trigger = { check_variable = { which = DA_EL_mana_bar value = 4 } } }
+	frame = { number = 4 trigger = { check_variable = { which = DA_EL_mana_bar value = 3 } } }
+	frame = { number = 3 trigger = { check_variable = { which = DA_EL_mana_bar value = 2 } } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_mana_bar value = 1 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_EL_exp_name
+	tooltip = DA_EL_ruins_tt
+	potential = { has_country_flag = DA_RX_shown_on }
+}
+custom_icon = {
+	name = DA_EL_exp_bar
+	potential = { has_country_flag = DA_RX_shown_on check_variable = { which = DA_RX_show_dur value = 1 } }
+	frame = { number = 11 trigger = { check_variable = { which = DA_RX_show_bar value = 10 } } }
+	frame = { number = 10 trigger = { check_variable = { which = DA_RX_show_bar value = 9 } } }
+	frame = { number = 9 trigger = { check_variable = { which = DA_RX_show_bar value = 8 } } }
+	frame = { number = 8 trigger = { check_variable = { which = DA_RX_show_bar value = 7 } } }
+	frame = { number = 7 trigger = { check_variable = { which = DA_RX_show_bar value = 6 } } }
+	frame = { number = 6 trigger = { check_variable = { which = DA_RX_show_bar value = 5 } } }
+	frame = { number = 5 trigger = { check_variable = { which = DA_RX_show_bar value = 4 } } }
+	frame = { number = 4 trigger = { check_variable = { which = DA_RX_show_bar value = 3 } } }
+	frame = { number = 3 trigger = { check_variable = { which = DA_RX_show_bar value = 2 } } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_RX_show_bar value = 1 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_EL_exp_days
+	potential = { has_country_flag = DA_RX_shown_on check_variable = { which = DA_RX_show_dur value = 1 } }
+}
+custom_icon = {
+	name = DA_EL_mv_bar
+	potential = { has_country_flag = DA_EL_pg_marvels NOT = { has_country_flag = DA_EL_pg_guide } OR = { AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { has_province_flag = DA_EL_mv_raising } check_variable = { which = DA_EL_mvl_gardens value = 1 } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { has_province_flag = DA_EL_mv_raising } check_variable = { which = DA_EL_mvl_docks value = 1 } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { has_province_flag = DA_EL_mv_raising } check_variable = { which = DA_EL_mvl_tower value = 1 } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { has_province_flag = DA_EL_mv_raising } check_variable = { which = DA_EL_mvl_wells value = 1 } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { has_province_flag = DA_EL_mv_raising } check_variable = { which = DA_EL_mvl_stacks value = 1 } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { has_province_flag = DA_EL_mv_raising } check_variable = { which = DA_EL_mvl_lab value = 1 } } } }
+	frame = { number = 11 trigger = { OR = { AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 1 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 1 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 1 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 1 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 1 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 1 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 1 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 1 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 1 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 1 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 1 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 1 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 1 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 1 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 1 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 1 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 1 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 1 } } } } } }
+	frame = { number = 10 trigger = { OR = { AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 2 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 3 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 4 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 2 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 3 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 4 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 2 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 3 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 4 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 2 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 3 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 4 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 2 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 3 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 4 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 2 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 3 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 4 } } } } } }
+	frame = { number = 9 trigger = { OR = { AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 3 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 5 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 8 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 3 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 5 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 8 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 3 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 5 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 8 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 3 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 5 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 8 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 3 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 5 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 8 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 3 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 5 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 8 } } } } } }
+	frame = { number = 8 trigger = { OR = { AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 4 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 8 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 11 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 4 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 8 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 11 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 4 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 8 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 11 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 4 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 8 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 11 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 4 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 8 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 11 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 4 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 8 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 11 } } } } } }
+	frame = { number = 7 trigger = { OR = { AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 5 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 10 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 15 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 5 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 10 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 15 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 5 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 10 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 15 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 5 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 10 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 15 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 5 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 10 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 15 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 5 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 10 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 15 } } } } } }
+	frame = { number = 6 trigger = { OR = { AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 7 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 13 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 19 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 7 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 13 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 19 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 7 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 13 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 19 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 7 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 13 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 19 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 7 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 13 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 19 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 7 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 13 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 19 } } } } } }
+	frame = { number = 5 trigger = { OR = { AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 8 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 15 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 22 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 8 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 15 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 22 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 8 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 15 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 22 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 8 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 15 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 22 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 8 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 15 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 22 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 8 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 15 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 22 } } } } } }
+	frame = { number = 4 trigger = { OR = { AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 9 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 17 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 26 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 9 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 17 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 26 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 9 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 17 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 26 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 9 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 17 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 26 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 9 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 17 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 26 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 9 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 17 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 26 } } } } } }
+	frame = { number = 3 trigger = { OR = { AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 10 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 20 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 29 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 10 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 20 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 29 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 10 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 20 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 29 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 10 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 20 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 29 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 10 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 20 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 29 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 10 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 20 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 29 } } } } } }
+	frame = { number = 2 trigger = { OR = { AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 11 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 22 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 1 } 945 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_gardens value = 33 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 11 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 22 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 2 } 1068 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_docks value = 33 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 11 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 22 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 3 } 2497 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_tower value = 33 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 11 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 22 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 4 } 2112 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_wells value = 33 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 11 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 22 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 5 } 2745 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_stacks value = 33 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 0 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 11 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 1 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 22 } } } AND = { is_variable_equal = { which = DA_EL_sel value = 6 } 2201 = { is_variable_equal = { which = DA_EL_mv value = 2 } } NOT = { check_variable = { which = DA_EL_mvl_lab value = 33 } } } } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_EL_rl_head
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } }
+}
+custom_button = {
+	name = DA_EL_rf_ours
+	tooltip = DA_EL_rf_tt.ours
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } }
+	frame = { number = 2 trigger = { NOT = { check_variable = { which = DA_EL_rfilter value = 1 } } } }
+	frame = { number = 1 trigger = { always = yes } }
+	effect = {
+		hidden_effect = {
+			set_variable = { which = DA_EL_rfilter value = 0 }
+			set_variable = { which = DA_EL_rpage value = 1 }
+			DA_EL_ruins_refresh = yes
+		}
+	}
+}
+custom_button = {
+	name = DA_EL_rf_reach
+	tooltip = DA_EL_rf_tt.reach
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_EL_rfilter value = 1 } } }
+	frame = { number = 1 trigger = { always = yes } }
+	effect = {
+		hidden_effect = {
+			set_variable = { which = DA_EL_rfilter value = 1 }
+			set_variable = { which = DA_EL_rpage value = 1 }
+			DA_EL_ruins_refresh = yes
+		}
+	}
+}
+custom_button = {
+	name = DA_EL_rf_all
+	tooltip = DA_EL_rf_tt.all
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_EL_rfilter value = 2 } } }
+	frame = { number = 1 trigger = { always = yes } }
+	effect = {
+		hidden_effect = {
+			set_variable = { which = DA_EL_rfilter value = 2 }
+			set_variable = { which = DA_EL_rpage value = 1 }
+			DA_EL_ruins_refresh = yes
+		}
+	}
+}
+custom_text_box = {
+	name = DA_EL_rl_text
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } }
+}
+custom_button = {
+	name = DA_EL_rrow_1
+	tooltip = DA_EL_rrow_tt.1
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_1_site value = 1 } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_EL_rsel which = DA_EL_rs_1_site } } }
+	frame = { number = 1 trigger = { always = yes } }
+	effect = {
+		hidden_effect = {
+			set_variable = { which = DA_EL_rsel which = DA_EL_rs_1_site }
+			DA_EL_ruins_refresh = yes
+		}
+	}
+}
+custom_icon = {
+	name = DA_EL_rkind_1
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_1_site value = 1 } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_EL_rs_1_kind value = 2 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_EL_rname_1
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_1_site value = 1 } }
+}
+custom_icon = {
+	name = DA_EL_rpip_1_1
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_1_site value = 1 } check_variable = { which = DA_EL_rs_1_max value = 1 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_1_ring value = 1 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_1_state value = 2 } is_variable_equal = { which = DA_EL_rs_1_ring value = 0 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_1_2
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_1_site value = 1 } check_variable = { which = DA_EL_rs_1_max value = 2 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_1_ring value = 2 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_1_state value = 2 } is_variable_equal = { which = DA_EL_rs_1_ring value = 1 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_1_3
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_1_site value = 1 } check_variable = { which = DA_EL_rs_1_max value = 3 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_1_ring value = 3 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_1_state value = 2 } is_variable_equal = { which = DA_EL_rs_1_ring value = 2 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_1_4
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_1_site value = 1 } check_variable = { which = DA_EL_rs_1_max value = 4 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_1_ring value = 4 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_1_state value = 2 } is_variable_equal = { which = DA_EL_rs_1_ring value = 3 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_1_5
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_1_site value = 1 } check_variable = { which = DA_EL_rs_1_max value = 5 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_1_ring value = 5 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_1_state value = 2 } is_variable_equal = { which = DA_EL_rs_1_ring value = 4 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_1_6
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_1_site value = 1 } check_variable = { which = DA_EL_rs_1_max value = 6 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_1_ring value = 6 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_1_state value = 2 } is_variable_equal = { which = DA_EL_rs_1_ring value = 5 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_EL_rst_1
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_1_site value = 1 } }
+}
+custom_button = {
+	name = DA_EL_rrow_2
+	tooltip = DA_EL_rrow_tt.2
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_2_site value = 1 } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_EL_rsel which = DA_EL_rs_2_site } } }
+	frame = { number = 1 trigger = { always = yes } }
+	effect = {
+		hidden_effect = {
+			set_variable = { which = DA_EL_rsel which = DA_EL_rs_2_site }
+			DA_EL_ruins_refresh = yes
+		}
+	}
+}
+custom_icon = {
+	name = DA_EL_rkind_2
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_2_site value = 1 } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_EL_rs_2_kind value = 2 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_EL_rname_2
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_2_site value = 1 } }
+}
+custom_icon = {
+	name = DA_EL_rpip_2_1
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_2_site value = 1 } check_variable = { which = DA_EL_rs_2_max value = 1 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_2_ring value = 1 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_2_state value = 2 } is_variable_equal = { which = DA_EL_rs_2_ring value = 0 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_2_2
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_2_site value = 1 } check_variable = { which = DA_EL_rs_2_max value = 2 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_2_ring value = 2 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_2_state value = 2 } is_variable_equal = { which = DA_EL_rs_2_ring value = 1 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_2_3
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_2_site value = 1 } check_variable = { which = DA_EL_rs_2_max value = 3 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_2_ring value = 3 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_2_state value = 2 } is_variable_equal = { which = DA_EL_rs_2_ring value = 2 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_2_4
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_2_site value = 1 } check_variable = { which = DA_EL_rs_2_max value = 4 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_2_ring value = 4 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_2_state value = 2 } is_variable_equal = { which = DA_EL_rs_2_ring value = 3 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_2_5
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_2_site value = 1 } check_variable = { which = DA_EL_rs_2_max value = 5 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_2_ring value = 5 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_2_state value = 2 } is_variable_equal = { which = DA_EL_rs_2_ring value = 4 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_2_6
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_2_site value = 1 } check_variable = { which = DA_EL_rs_2_max value = 6 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_2_ring value = 6 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_2_state value = 2 } is_variable_equal = { which = DA_EL_rs_2_ring value = 5 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_EL_rst_2
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_2_site value = 1 } }
+}
+custom_button = {
+	name = DA_EL_rrow_3
+	tooltip = DA_EL_rrow_tt.3
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_3_site value = 1 } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_EL_rsel which = DA_EL_rs_3_site } } }
+	frame = { number = 1 trigger = { always = yes } }
+	effect = {
+		hidden_effect = {
+			set_variable = { which = DA_EL_rsel which = DA_EL_rs_3_site }
+			DA_EL_ruins_refresh = yes
+		}
+	}
+}
+custom_icon = {
+	name = DA_EL_rkind_3
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_3_site value = 1 } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_EL_rs_3_kind value = 2 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_EL_rname_3
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_3_site value = 1 } }
+}
+custom_icon = {
+	name = DA_EL_rpip_3_1
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_3_site value = 1 } check_variable = { which = DA_EL_rs_3_max value = 1 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_3_ring value = 1 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_3_state value = 2 } is_variable_equal = { which = DA_EL_rs_3_ring value = 0 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_3_2
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_3_site value = 1 } check_variable = { which = DA_EL_rs_3_max value = 2 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_3_ring value = 2 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_3_state value = 2 } is_variable_equal = { which = DA_EL_rs_3_ring value = 1 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_3_3
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_3_site value = 1 } check_variable = { which = DA_EL_rs_3_max value = 3 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_3_ring value = 3 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_3_state value = 2 } is_variable_equal = { which = DA_EL_rs_3_ring value = 2 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_3_4
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_3_site value = 1 } check_variable = { which = DA_EL_rs_3_max value = 4 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_3_ring value = 4 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_3_state value = 2 } is_variable_equal = { which = DA_EL_rs_3_ring value = 3 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_3_5
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_3_site value = 1 } check_variable = { which = DA_EL_rs_3_max value = 5 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_3_ring value = 5 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_3_state value = 2 } is_variable_equal = { which = DA_EL_rs_3_ring value = 4 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_3_6
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_3_site value = 1 } check_variable = { which = DA_EL_rs_3_max value = 6 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_3_ring value = 6 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_3_state value = 2 } is_variable_equal = { which = DA_EL_rs_3_ring value = 5 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_EL_rst_3
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_3_site value = 1 } }
+}
+custom_button = {
+	name = DA_EL_rrow_4
+	tooltip = DA_EL_rrow_tt.4
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_4_site value = 1 } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_EL_rsel which = DA_EL_rs_4_site } } }
+	frame = { number = 1 trigger = { always = yes } }
+	effect = {
+		hidden_effect = {
+			set_variable = { which = DA_EL_rsel which = DA_EL_rs_4_site }
+			DA_EL_ruins_refresh = yes
+		}
+	}
+}
+custom_icon = {
+	name = DA_EL_rkind_4
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_4_site value = 1 } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_EL_rs_4_kind value = 2 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_EL_rname_4
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_4_site value = 1 } }
+}
+custom_icon = {
+	name = DA_EL_rpip_4_1
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_4_site value = 1 } check_variable = { which = DA_EL_rs_4_max value = 1 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_4_ring value = 1 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_4_state value = 2 } is_variable_equal = { which = DA_EL_rs_4_ring value = 0 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_4_2
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_4_site value = 1 } check_variable = { which = DA_EL_rs_4_max value = 2 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_4_ring value = 2 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_4_state value = 2 } is_variable_equal = { which = DA_EL_rs_4_ring value = 1 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_4_3
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_4_site value = 1 } check_variable = { which = DA_EL_rs_4_max value = 3 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_4_ring value = 3 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_4_state value = 2 } is_variable_equal = { which = DA_EL_rs_4_ring value = 2 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_4_4
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_4_site value = 1 } check_variable = { which = DA_EL_rs_4_max value = 4 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_4_ring value = 4 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_4_state value = 2 } is_variable_equal = { which = DA_EL_rs_4_ring value = 3 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_4_5
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_4_site value = 1 } check_variable = { which = DA_EL_rs_4_max value = 5 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_4_ring value = 5 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_4_state value = 2 } is_variable_equal = { which = DA_EL_rs_4_ring value = 4 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_4_6
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_4_site value = 1 } check_variable = { which = DA_EL_rs_4_max value = 6 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_4_ring value = 6 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_4_state value = 2 } is_variable_equal = { which = DA_EL_rs_4_ring value = 5 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_EL_rst_4
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_4_site value = 1 } }
+}
+custom_button = {
+	name = DA_EL_rrow_5
+	tooltip = DA_EL_rrow_tt.5
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_5_site value = 1 } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_EL_rsel which = DA_EL_rs_5_site } } }
+	frame = { number = 1 trigger = { always = yes } }
+	effect = {
+		hidden_effect = {
+			set_variable = { which = DA_EL_rsel which = DA_EL_rs_5_site }
+			DA_EL_ruins_refresh = yes
+		}
+	}
+}
+custom_icon = {
+	name = DA_EL_rkind_5
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_5_site value = 1 } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_EL_rs_5_kind value = 2 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_EL_rname_5
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_5_site value = 1 } }
+}
+custom_icon = {
+	name = DA_EL_rpip_5_1
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_5_site value = 1 } check_variable = { which = DA_EL_rs_5_max value = 1 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_5_ring value = 1 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_5_state value = 2 } is_variable_equal = { which = DA_EL_rs_5_ring value = 0 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_5_2
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_5_site value = 1 } check_variable = { which = DA_EL_rs_5_max value = 2 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_5_ring value = 2 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_5_state value = 2 } is_variable_equal = { which = DA_EL_rs_5_ring value = 1 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_5_3
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_5_site value = 1 } check_variable = { which = DA_EL_rs_5_max value = 3 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_5_ring value = 3 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_5_state value = 2 } is_variable_equal = { which = DA_EL_rs_5_ring value = 2 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_5_4
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_5_site value = 1 } check_variable = { which = DA_EL_rs_5_max value = 4 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_5_ring value = 4 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_5_state value = 2 } is_variable_equal = { which = DA_EL_rs_5_ring value = 3 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_5_5
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_5_site value = 1 } check_variable = { which = DA_EL_rs_5_max value = 5 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_5_ring value = 5 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_5_state value = 2 } is_variable_equal = { which = DA_EL_rs_5_ring value = 4 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_5_6
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_5_site value = 1 } check_variable = { which = DA_EL_rs_5_max value = 6 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_5_ring value = 6 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_5_state value = 2 } is_variable_equal = { which = DA_EL_rs_5_ring value = 5 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_EL_rst_5
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_5_site value = 1 } }
+}
+custom_button = {
+	name = DA_EL_rrow_6
+	tooltip = DA_EL_rrow_tt.6
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_6_site value = 1 } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_EL_rsel which = DA_EL_rs_6_site } } }
+	frame = { number = 1 trigger = { always = yes } }
+	effect = {
+		hidden_effect = {
+			set_variable = { which = DA_EL_rsel which = DA_EL_rs_6_site }
+			DA_EL_ruins_refresh = yes
+		}
+	}
+}
+custom_icon = {
+	name = DA_EL_rkind_6
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_6_site value = 1 } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_EL_rs_6_kind value = 2 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_EL_rname_6
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_6_site value = 1 } }
+}
+custom_icon = {
+	name = DA_EL_rpip_6_1
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_6_site value = 1 } check_variable = { which = DA_EL_rs_6_max value = 1 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_6_ring value = 1 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_6_state value = 2 } is_variable_equal = { which = DA_EL_rs_6_ring value = 0 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_6_2
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_6_site value = 1 } check_variable = { which = DA_EL_rs_6_max value = 2 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_6_ring value = 2 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_6_state value = 2 } is_variable_equal = { which = DA_EL_rs_6_ring value = 1 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_6_3
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_6_site value = 1 } check_variable = { which = DA_EL_rs_6_max value = 3 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_6_ring value = 3 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_6_state value = 2 } is_variable_equal = { which = DA_EL_rs_6_ring value = 2 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_6_4
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_6_site value = 1 } check_variable = { which = DA_EL_rs_6_max value = 4 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_6_ring value = 4 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_6_state value = 2 } is_variable_equal = { which = DA_EL_rs_6_ring value = 3 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_6_5
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_6_site value = 1 } check_variable = { which = DA_EL_rs_6_max value = 5 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_6_ring value = 5 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_6_state value = 2 } is_variable_equal = { which = DA_EL_rs_6_ring value = 4 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_6_6
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_6_site value = 1 } check_variable = { which = DA_EL_rs_6_max value = 6 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_6_ring value = 6 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_6_state value = 2 } is_variable_equal = { which = DA_EL_rs_6_ring value = 5 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_EL_rst_6
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_6_site value = 1 } }
+}
+custom_button = {
+	name = DA_EL_rrow_7
+	tooltip = DA_EL_rrow_tt.7
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_7_site value = 1 } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_EL_rsel which = DA_EL_rs_7_site } } }
+	frame = { number = 1 trigger = { always = yes } }
+	effect = {
+		hidden_effect = {
+			set_variable = { which = DA_EL_rsel which = DA_EL_rs_7_site }
+			DA_EL_ruins_refresh = yes
+		}
+	}
+}
+custom_icon = {
+	name = DA_EL_rkind_7
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_7_site value = 1 } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_EL_rs_7_kind value = 2 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_EL_rname_7
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_7_site value = 1 } }
+}
+custom_icon = {
+	name = DA_EL_rpip_7_1
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_7_site value = 1 } check_variable = { which = DA_EL_rs_7_max value = 1 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_7_ring value = 1 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_7_state value = 2 } is_variable_equal = { which = DA_EL_rs_7_ring value = 0 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_7_2
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_7_site value = 1 } check_variable = { which = DA_EL_rs_7_max value = 2 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_7_ring value = 2 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_7_state value = 2 } is_variable_equal = { which = DA_EL_rs_7_ring value = 1 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_7_3
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_7_site value = 1 } check_variable = { which = DA_EL_rs_7_max value = 3 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_7_ring value = 3 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_7_state value = 2 } is_variable_equal = { which = DA_EL_rs_7_ring value = 2 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_7_4
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_7_site value = 1 } check_variable = { which = DA_EL_rs_7_max value = 4 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_7_ring value = 4 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_7_state value = 2 } is_variable_equal = { which = DA_EL_rs_7_ring value = 3 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_7_5
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_7_site value = 1 } check_variable = { which = DA_EL_rs_7_max value = 5 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_7_ring value = 5 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_7_state value = 2 } is_variable_equal = { which = DA_EL_rs_7_ring value = 4 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_7_6
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_7_site value = 1 } check_variable = { which = DA_EL_rs_7_max value = 6 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_7_ring value = 6 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_7_state value = 2 } is_variable_equal = { which = DA_EL_rs_7_ring value = 5 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_EL_rst_7
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_7_site value = 1 } }
+}
+custom_button = {
+	name = DA_EL_rrow_8
+	tooltip = DA_EL_rrow_tt.8
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_8_site value = 1 } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_EL_rsel which = DA_EL_rs_8_site } } }
+	frame = { number = 1 trigger = { always = yes } }
+	effect = {
+		hidden_effect = {
+			set_variable = { which = DA_EL_rsel which = DA_EL_rs_8_site }
+			DA_EL_ruins_refresh = yes
+		}
+	}
+}
+custom_icon = {
+	name = DA_EL_rkind_8
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_8_site value = 1 } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_EL_rs_8_kind value = 2 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_EL_rname_8
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_8_site value = 1 } }
+}
+custom_icon = {
+	name = DA_EL_rpip_8_1
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_8_site value = 1 } check_variable = { which = DA_EL_rs_8_max value = 1 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_8_ring value = 1 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_8_state value = 2 } is_variable_equal = { which = DA_EL_rs_8_ring value = 0 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_8_2
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_8_site value = 1 } check_variable = { which = DA_EL_rs_8_max value = 2 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_8_ring value = 2 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_8_state value = 2 } is_variable_equal = { which = DA_EL_rs_8_ring value = 1 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_8_3
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_8_site value = 1 } check_variable = { which = DA_EL_rs_8_max value = 3 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_8_ring value = 3 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_8_state value = 2 } is_variable_equal = { which = DA_EL_rs_8_ring value = 2 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_8_4
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_8_site value = 1 } check_variable = { which = DA_EL_rs_8_max value = 4 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_8_ring value = 4 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_8_state value = 2 } is_variable_equal = { which = DA_EL_rs_8_ring value = 3 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_8_5
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_8_site value = 1 } check_variable = { which = DA_EL_rs_8_max value = 5 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_8_ring value = 5 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_8_state value = 2 } is_variable_equal = { which = DA_EL_rs_8_ring value = 4 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_EL_rpip_8_6
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_8_site value = 1 } check_variable = { which = DA_EL_rs_8_max value = 6 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rs_8_ring value = 6 } } }
+	frame = { number = 3 trigger = { is_variable_equal = { which = DA_EL_rs_8_state value = 2 } is_variable_equal = { which = DA_EL_rs_8_ring value = 5 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_EL_rst_8
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rs_8_site value = 1 } }
+}
+custom_button = {
+	name = DA_EL_rprev
+	tooltip = DA_EL_wk_prev_tt
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rpage value = 2 } }
+	effect = {
+		hidden_effect = { change_variable = { which = DA_EL_rpage value = -1 } DA_EL_ruins_refresh = yes }
+	}
+}
+custom_text_box = {
+	name = DA_EL_rpg
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rpages value = 2 } }
+}
+custom_button = {
+	name = DA_EL_rnext
+	tooltip = DA_EL_wk_next_tt
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rpages which = DA_EL_rpage_next } }
+	effect = {
+		hidden_effect = { change_variable = { which = DA_EL_rpage value = 1 } DA_EL_ruins_refresh = yes }
+	}
+}
+custom_text_box = {
+	name = DA_EL_rr_title
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } }
+}
+custom_text_box = {
+	name = DA_EL_rr_text
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } }
+}
+custom_text_box = {
+	name = DA_EL_rr_exp
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rsel value = 1 } }
+}
+custom_icon = {
+	name = DA_EL_rr_bar
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rsel value = 1 } is_variable_equal = { which = DA_EL_rs_sel_state value = 2 } check_variable = { which = DA_EL_rs_sel_dur value = 1 } }
+	frame = { number = 11 trigger = { check_variable = { which = DA_EL_rsel_bar value = 10 } } }
+	frame = { number = 10 trigger = { check_variable = { which = DA_EL_rsel_bar value = 9 } } }
+	frame = { number = 9 trigger = { check_variable = { which = DA_EL_rsel_bar value = 8 } } }
+	frame = { number = 8 trigger = { check_variable = { which = DA_EL_rsel_bar value = 7 } } }
+	frame = { number = 7 trigger = { check_variable = { which = DA_EL_rsel_bar value = 6 } } }
+	frame = { number = 6 trigger = { check_variable = { which = DA_EL_rsel_bar value = 5 } } }
+	frame = { number = 5 trigger = { check_variable = { which = DA_EL_rsel_bar value = 4 } } }
+	frame = { number = 4 trigger = { check_variable = { which = DA_EL_rsel_bar value = 3 } } }
+	frame = { number = 3 trigger = { check_variable = { which = DA_EL_rsel_bar value = 2 } } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_EL_rsel_bar value = 1 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_button = {
+	name = DA_EL_rr_goto
+	tooltip = DA_EL_rr_goto_tt
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rsel value = 1 } }
+	effect = {
+		hidden_effect = {
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 1 } } 945 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 2 } } 932 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 3 } } 1044 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 4 } } 1948 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 5 } } 1068 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 6 } } 1201 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 7 } } 2745 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 8 } } 2023 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 9 } } 2520 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 10 } } 2112 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 11 } } 2497 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 12 } } 2454 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 13 } } 2201 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 14 } } 5200 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 15 } } 5392 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 16 } } 1791 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 17 } } 2020 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 18 } } 2388 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 19 } } 2736 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 20 } } 1967 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 21 } } 2477 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 22 } } 5387 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 23 } } 6821 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 24 } } 2036 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 25 } } 2005 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 26 } } 1974 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 27 } } 2503 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 28 } } 2495 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 29 } } 5419 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 30 } } 2586 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 31 } } 6753 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 32 } } 2633 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 33 } } 6838 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 34 } } 2500 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 35 } } 3675 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 36 } } 2467 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 37 } } 6841 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 38 } } 2534 = { save_event_target_as = DA_EL_goto_site } }
+			if = { limit = { is_variable_equal = { which = DA_EL_rsel value = 39 } } 2026 = { save_event_target_as = DA_EL_goto_site } }
+			country_event = { id = DA_EL_event.130 }
+		}
+	}
+}
+custom_button = {
+	name = DA_EL_rr_send
+	tooltip = DA_EL_rr_send_tt
+	potential = { has_country_flag = DA_EL_pg_ruins NOT = { has_country_flag = DA_EL_pg_guide } check_variable = { which = DA_EL_rsel value = 1 } OR = { is_variable_equal = { which = DA_EL_rs_sel_state value = 1 } is_variable_equal = { which = DA_EL_rs_sel_state value = 7 } } }
+	trigger = {
+		DA_EL_heritage = yes
+		custom_trigger_tooltip = {
+			tooltip = DA_EL_rr_send_ok_tt
+			is_variable_equal = { which = DA_EL_rs_sel_state value = 1 }
+		}
+	}
+	effect = {
+		hidden_effect = { country_event = { id = DA_EL_event.133 } }
 	}
 }

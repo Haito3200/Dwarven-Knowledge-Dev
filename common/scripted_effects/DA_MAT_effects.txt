@@ -1,0 +1,55 @@
+# The three materials of the top bar: what a year adds (night of 27 November 2026, docs 141 and 142).
+# Written by "Claude files/tools/night_2026-11-27/step_topbar.py". Read every month for players.
+
+DA_MAT_read = {
+	hidden_effect = {
+		export_to_variable = { which = DA_MAT_mod_am value = modifier:DA_fake_arcane_metal_adder }
+		set_variable = { which = DA_MAT_gb_am value = 0 }
+		if = {
+			limit = { has_country_flag = DA_GB_boom has_country_flag = DA_GB_on.smog }
+			set_variable = { which = DA_MAT_gb_am value = 1 }
+			if = {
+				limit = { OR = { has_country_flag = DA_GB_hot.smog has_country_flag = DA_GB_red.smog } }
+				set_variable = { which = DA_MAT_gb_am value = 2 }
+			}
+		}
+		export_to_variable = { which = DA_MAT_mod_ae value = modifier:DA_fake_alchemy_reagents_adder }
+		set_variable = { which = DA_MAT_gb_ae value = 0 }
+		if = {
+			limit = { has_country_flag = DA_GB_boom has_country_flag = DA_GB_on.stills }
+			set_variable = { which = DA_MAT_gb_ae value = 1 }
+			if = {
+				limit = { OR = { has_country_flag = DA_GB_hot.stills has_country_flag = DA_GB_red.stills } }
+				set_variable = { which = DA_MAT_gb_ae value = 2 }
+			}
+		}
+		export_to_variable = { which = DA_MAT_mod_eb value = modifier:DA_fake_enchanted_building_material_adder }
+		set_variable = { which = DA_MAT_gb_eb value = 0 }
+		if = {
+			limit = { has_country_flag = DA_GB_boom has_country_flag = DA_GB_on.conveyor }
+			set_variable = { which = DA_MAT_gb_eb value = 1 }
+			if = {
+				limit = { OR = { has_country_flag = DA_GB_hot.conveyor has_country_flag = DA_GB_red.conveyor } }
+				set_variable = { which = DA_MAT_gb_eb value = 2 }
+			}
+		}
+		set_variable = { which = DA_MAT_kb_am value = 0 }
+		if = { limit = { has_country_flag = DA_KB_inv_on.smelters } set_variable = { which = DA_MAT_kb_am value = 2 } }
+		set_variable = { which = DA_MAT_gn value = 0 }
+		if = {
+			limit = { has_country_flag = DA_RH_had.gnomish has_country_flag = DA_PR_done.GN_Sprockets DA_RH_active_gnomish = yes }
+			set_variable = { which = DA_MAT_gn value = 1 }
+		}
+		set_variable = { which = DA_MAT_year_am which = DA_MAT_mod_am }
+		change_variable = { which = DA_MAT_year_am which = DA_MAT_gb_am }
+		change_variable = { which = DA_MAT_year_am which = DA_MAT_gn }
+		set_variable = { which = DA_MAT_year_ae which = DA_MAT_mod_ae }
+		change_variable = { which = DA_MAT_year_ae which = DA_MAT_gb_ae }
+		change_variable = { which = DA_MAT_year_ae which = DA_MAT_gn }
+		change_variable = { which = DA_MAT_year_ae which = DA_ALC_surplus_ae }   # DA_ALC (doc 150): the surplus deposits, as last counted
+		set_variable = { which = DA_MAT_year_eb which = DA_MAT_mod_eb }
+		change_variable = { which = DA_MAT_year_eb which = DA_MAT_gb_eb }
+		change_variable = { which = DA_MAT_year_eb which = DA_MAT_gn }
+		change_variable = { which = DA_MAT_year_am which = DA_MAT_kb_am }
+	}
+}

@@ -298,6 +298,7 @@ DA_GB_push_research = {
 				5 = {
 					modifier = { factor = 0.8 has_country_flag = DA_PR_done.GB_Shields }
 					modifier = { factor = 0.7 DA_GB_gnome_hired = yes }
+					modifier = { factor = 0.8 check_variable = { which = DA_GB_lab value = 7 } }
 					modifier = { factor = 0.85 has_country_flag = DA_GB_on.blastwalls NOT = { has_country_flag = DA_GB_hot.blastwalls } NOT = { has_country_flag = DA_GB_red.blastwalls } }
 					modifier = { factor = 0.775 has_country_flag = DA_GB_on.blastwalls has_country_flag = DA_GB_hot.blastwalls }
 					modifier = { factor = 0.7 has_country_flag = DA_GB_on.blastwalls has_country_flag = DA_GB_red.blastwalls }
@@ -314,6 +315,7 @@ DA_GB_push_research = {
 				15 = {
 					modifier = { factor = 0.8 has_country_flag = DA_PR_done.GB_Shields }
 					modifier = { factor = 0.7 DA_GB_gnome_hired = yes }
+					modifier = { factor = 0.8 check_variable = { which = DA_GB_lab value = 7 } }
 					modifier = { factor = 0.85 has_country_flag = DA_GB_on.blastwalls NOT = { has_country_flag = DA_GB_hot.blastwalls } NOT = { has_country_flag = DA_GB_red.blastwalls } }
 					modifier = { factor = 0.775 has_country_flag = DA_GB_on.blastwalls has_country_flag = DA_GB_hot.blastwalls }
 					modifier = { factor = 0.7 has_country_flag = DA_GB_on.blastwalls has_country_flag = DA_GB_red.blastwalls }
@@ -330,6 +332,7 @@ DA_GB_push_research = {
 				60 = {
 					modifier = { factor = 0.8 has_country_flag = DA_PR_done.GB_Shields }
 					modifier = { factor = 0.7 DA_GB_gnome_hired = yes }
+					modifier = { factor = 0.8 check_variable = { which = DA_GB_lab value = 7 } }
 					modifier = { factor = 0.85 has_country_flag = DA_GB_on.blastwalls NOT = { has_country_flag = DA_GB_hot.blastwalls } NOT = { has_country_flag = DA_GB_red.blastwalls } }
 					modifier = { factor = 0.775 has_country_flag = DA_GB_on.blastwalls has_country_flag = DA_GB_hot.blastwalls }
 					modifier = { factor = 0.7 has_country_flag = DA_GB_on.blastwalls has_country_flag = DA_GB_red.blastwalls }
@@ -605,6 +608,33 @@ DA_GB_build_lab_5 = {
 	hidden_effect = { change_variable = { which = DA_enchanted_building_material_total value = -30 } }
 	custom_tooltip = DA_GB_lab_gets_5_tt
 	hidden_effect = { set_variable = { which = DA_GB_lab value = 5 } DA_GB_refresh = yes }
+}
+DA_GB_build_lab_6 = {
+	add_treasury = -3000
+	custom_tooltip = DA_GB_pay_building_40_tt
+	hidden_effect = { change_variable = { which = DA_enchanted_building_material_total value = -40 } }
+	custom_tooltip = DA_GB_pay_metal_10_tt
+	hidden_effect = { change_variable = { which = DA_arcane_metal_total value = -10 } }
+	custom_tooltip = DA_GB_lab_gets_6_tt
+	hidden_effect = { set_variable = { which = DA_GB_lab value = 6 } DA_GB_refresh = yes }
+}
+DA_GB_build_lab_7 = {
+	add_treasury = -4500
+	custom_tooltip = DA_GB_pay_building_50_tt
+	hidden_effect = { change_variable = { which = DA_enchanted_building_material_total value = -50 } }
+	custom_tooltip = DA_GB_pay_metal_20_tt
+	hidden_effect = { change_variable = { which = DA_arcane_metal_total value = -20 } }
+	custom_tooltip = DA_GB_lab_gets_7_tt
+	hidden_effect = { set_variable = { which = DA_GB_lab value = 7 } DA_GB_refresh = yes }
+}
+DA_GB_build_lab_8 = {
+	add_treasury = -6500
+	custom_tooltip = DA_GB_pay_building_60_tt
+	hidden_effect = { change_variable = { which = DA_enchanted_building_material_total value = -60 } }
+	custom_tooltip = DA_GB_pay_essence_40_tt
+	hidden_effect = { change_variable = { which = DA_alchemy_reagents_total value = -40 } }
+	custom_tooltip = DA_GB_lab_gets_8_tt
+	hidden_effect = { set_variable = { which = DA_GB_lab value = 8 } DA_GB_refresh = yes }
 }
 DA_GB_test_fire = {
 	add_treasury = -100
@@ -2266,7 +2296,42 @@ DA_GB_monthly = {
 		DA_GB_wgauge.SL = yes
 		DA_GB_wgauge.MV = yes
 		DA_GB_wgauge.HV = yes
+		if = {
+			limit = { ai = no }
+			DA_GB_board_tick = yes
+			DA_GB_auto_works = yes
+		}
 		DA_GB_refresh = yes
+	}
+}
+# The Auto switches of the Lab's works (players, doc 142): Test-Fire whenever it can, a gnome the month the last leaves.
+DA_GB_auto_works = {
+	if = {
+		limit = { has_country_flag = DA_GB_auto.testfire DA_GB_can_test_fire = yes }
+		DA_GB_test_fire = yes
+	}
+	if = {
+		limit = { has_country_flag = DA_GB_auto.gnome DA_GB_can_rent_gnome = yes }
+		DA_GB_rent_gnome = yes
+	}
+}
+# An Auto switch of the Lab page: $g$ is testfire or gnome.
+DA_GB_auto_toggle = {
+	custom_tooltip = DA_GB_auto_toggle_tt
+	hidden_effect = {
+		if = {
+			limit = { has_country_flag = DA_GB_auto.$g$ }
+			set_country_flag = DA_GB_auto_was
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_auto_was }
+			clr_country_flag = DA_GB_auto.$g$
+		}
+		if = {
+			limit = { NOT = { has_country_flag = DA_GB_auto_was } }
+			set_country_flag = DA_GB_auto.$g$
+		}
+		clr_country_flag = DA_GB_auto_was
 	}
 }
 DA_GB_gauge.stills = {
@@ -7261,7 +7326,14 @@ DA_GB_rig1.MF = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.MF
 		set_country_flag = DA_GB_rig_t1.MF
-		country_event = { id = DA_GB_event.101 days = 365 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.101 days = 182 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.101 days = 365 }
+		}
 	}
 }
 DA_GB_rig2.MF = {
@@ -7277,7 +7349,14 @@ DA_GB_rig2.MF = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.MF
 		set_country_flag = DA_GB_rig_t2.MF
-		country_event = { id = DA_GB_event.101 days = 730 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.101 days = 365 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.101 days = 730 }
+		}
 	}
 }
 DA_GB_rig_done.MF = {
@@ -7522,7 +7601,14 @@ DA_GB_rig1.TV = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.TV
 		set_country_flag = DA_GB_rig_t1.TV
-		country_event = { id = DA_GB_event.102 days = 365 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.102 days = 182 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.102 days = 365 }
+		}
 	}
 }
 DA_GB_rig2.TV = {
@@ -7538,7 +7624,14 @@ DA_GB_rig2.TV = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.TV
 		set_country_flag = DA_GB_rig_t2.TV
-		country_event = { id = DA_GB_event.102 days = 730 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.102 days = 365 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.102 days = 730 }
+		}
 	}
 }
 DA_GB_rig_done.TV = {
@@ -7779,7 +7872,14 @@ DA_GB_rig1.AC = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.AC
 		set_country_flag = DA_GB_rig_t1.AC
-		country_event = { id = DA_GB_event.103 days = 365 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.103 days = 182 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.103 days = 365 }
+		}
 	}
 }
 DA_GB_rig2.AC = {
@@ -7793,7 +7893,14 @@ DA_GB_rig2.AC = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.AC
 		set_country_flag = DA_GB_rig_t2.AC
-		country_event = { id = DA_GB_event.103 days = 730 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.103 days = 365 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.103 days = 730 }
+		}
 	}
 }
 DA_GB_rig_done.AC = {
@@ -8036,7 +8143,14 @@ DA_GB_rig1.DW = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.DW
 		set_country_flag = DA_GB_rig_t1.DW
-		country_event = { id = DA_GB_event.104 days = 365 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.104 days = 182 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.104 days = 365 }
+		}
 	}
 }
 DA_GB_rig2.DW = {
@@ -8052,7 +8166,14 @@ DA_GB_rig2.DW = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.DW
 		set_country_flag = DA_GB_rig_t2.DW
-		country_event = { id = DA_GB_event.104 days = 730 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.104 days = 365 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.104 days = 730 }
+		}
 	}
 }
 DA_GB_rig_done.DW = {
@@ -8295,7 +8416,14 @@ DA_GB_rig1.SH = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.SH
 		set_country_flag = DA_GB_rig_t1.SH
-		country_event = { id = DA_GB_event.105 days = 365 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.105 days = 182 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.105 days = 365 }
+		}
 	}
 }
 DA_GB_rig2.SH = {
@@ -8311,7 +8439,14 @@ DA_GB_rig2.SH = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.SH
 		set_country_flag = DA_GB_rig_t2.SH
-		country_event = { id = DA_GB_event.105 days = 730 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.105 days = 365 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.105 days = 730 }
+		}
 	}
 }
 DA_GB_rig_done.SH = {
@@ -8554,7 +8689,14 @@ DA_GB_rig1.DL = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.DL
 		set_country_flag = DA_GB_rig_t1.DL
-		country_event = { id = DA_GB_event.106 days = 365 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.106 days = 182 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.106 days = 365 }
+		}
 	}
 }
 DA_GB_rig2.DL = {
@@ -8570,7 +8712,14 @@ DA_GB_rig2.DL = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.DL
 		set_country_flag = DA_GB_rig_t2.DL
-		country_event = { id = DA_GB_event.106 days = 730 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.106 days = 365 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.106 days = 730 }
+		}
 	}
 }
 DA_GB_rig_done.DL = {
@@ -8813,7 +8962,14 @@ DA_GB_rig1.RW = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.RW
 		set_country_flag = DA_GB_rig_t1.RW
-		country_event = { id = DA_GB_event.107 days = 365 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.107 days = 182 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.107 days = 365 }
+		}
 	}
 }
 DA_GB_rig2.RW = {
@@ -8829,7 +8985,14 @@ DA_GB_rig2.RW = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.RW
 		set_country_flag = DA_GB_rig_t2.RW
-		country_event = { id = DA_GB_event.107 days = 730 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.107 days = 365 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.107 days = 730 }
+		}
 	}
 }
 DA_GB_rig_done.RW = {
@@ -9074,7 +9237,14 @@ DA_GB_rig1.EW = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.EW
 		set_country_flag = DA_GB_rig_t1.EW
-		country_event = { id = DA_GB_event.108 days = 365 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.108 days = 182 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.108 days = 365 }
+		}
 	}
 }
 DA_GB_rig2.EW = {
@@ -9090,7 +9260,14 @@ DA_GB_rig2.EW = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.EW
 		set_country_flag = DA_GB_rig_t2.EW
-		country_event = { id = DA_GB_event.108 days = 730 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.108 days = 365 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.108 days = 730 }
+		}
 	}
 }
 DA_GB_rig_done.EW = {
@@ -9333,7 +9510,14 @@ DA_GB_rig1.ES = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.ES
 		set_country_flag = DA_GB_rig_t1.ES
-		country_event = { id = DA_GB_event.109 days = 365 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.109 days = 182 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.109 days = 365 }
+		}
 	}
 }
 DA_GB_rig2.ES = {
@@ -9349,7 +9533,14 @@ DA_GB_rig2.ES = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.ES
 		set_country_flag = DA_GB_rig_t2.ES
-		country_event = { id = DA_GB_event.109 days = 730 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.109 days = 365 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.109 days = 730 }
+		}
 	}
 }
 DA_GB_rig_done.ES = {
@@ -9596,7 +9787,14 @@ DA_GB_rig1.FF = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.FF
 		set_country_flag = DA_GB_rig_t1.FF
-		country_event = { id = DA_GB_event.110 days = 365 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.110 days = 182 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.110 days = 365 }
+		}
 	}
 }
 DA_GB_rig2.FF = {
@@ -9612,7 +9810,14 @@ DA_GB_rig2.FF = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.FF
 		set_country_flag = DA_GB_rig_t2.FF
-		country_event = { id = DA_GB_event.110 days = 730 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.110 days = 365 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.110 days = 730 }
+		}
 	}
 }
 DA_GB_rig_done.FF = {
@@ -9855,7 +10060,14 @@ DA_GB_rig1.OT = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.OT
 		set_country_flag = DA_GB_rig_t1.OT
-		country_event = { id = DA_GB_event.111 days = 365 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.111 days = 182 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.111 days = 365 }
+		}
 	}
 }
 DA_GB_rig2.OT = {
@@ -9871,7 +10083,14 @@ DA_GB_rig2.OT = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.OT
 		set_country_flag = DA_GB_rig_t2.OT
-		country_event = { id = DA_GB_event.111 days = 730 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.111 days = 365 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.111 days = 730 }
+		}
 	}
 }
 DA_GB_rig_done.OT = {
@@ -10116,7 +10335,14 @@ DA_GB_rig1.BG = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.BG
 		set_country_flag = DA_GB_rig_t1.BG
-		country_event = { id = DA_GB_event.112 days = 365 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.112 days = 182 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.112 days = 365 }
+		}
 	}
 }
 DA_GB_rig2.BG = {
@@ -10132,7 +10358,14 @@ DA_GB_rig2.BG = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.BG
 		set_country_flag = DA_GB_rig_t2.BG
-		country_event = { id = DA_GB_event.112 days = 730 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.112 days = 365 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.112 days = 730 }
+		}
 	}
 }
 DA_GB_rig_done.BG = {
@@ -10375,7 +10608,14 @@ DA_GB_rig1.ST = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.ST
 		set_country_flag = DA_GB_rig_t1.ST
-		country_event = { id = DA_GB_event.113 days = 365 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.113 days = 182 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.113 days = 365 }
+		}
 	}
 }
 DA_GB_rig2.ST = {
@@ -10391,7 +10631,14 @@ DA_GB_rig2.ST = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.ST
 		set_country_flag = DA_GB_rig_t2.ST
-		country_event = { id = DA_GB_event.113 days = 730 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.113 days = 365 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.113 days = 730 }
+		}
 	}
 }
 DA_GB_rig_done.ST = {
@@ -10634,7 +10881,14 @@ DA_GB_rig1.SL = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.SL
 		set_country_flag = DA_GB_rig_t1.SL
-		country_event = { id = DA_GB_event.114 days = 365 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.114 days = 182 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.114 days = 365 }
+		}
 	}
 }
 DA_GB_rig2.SL = {
@@ -10650,7 +10904,14 @@ DA_GB_rig2.SL = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.SL
 		set_country_flag = DA_GB_rig_t2.SL
-		country_event = { id = DA_GB_event.114 days = 730 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.114 days = 365 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.114 days = 730 }
+		}
 	}
 }
 DA_GB_rig_done.SL = {
@@ -10895,7 +11156,14 @@ DA_GB_rig1.MV = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.MV
 		set_country_flag = DA_GB_rig_t1.MV
-		country_event = { id = DA_GB_event.115 days = 365 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.115 days = 182 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.115 days = 365 }
+		}
 	}
 }
 DA_GB_rig2.MV = {
@@ -10911,7 +11179,14 @@ DA_GB_rig2.MV = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.MV
 		set_country_flag = DA_GB_rig_t2.MV
-		country_event = { id = DA_GB_event.115 days = 730 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.115 days = 365 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.115 days = 730 }
+		}
 	}
 }
 DA_GB_rig_done.MV = {
@@ -11156,7 +11431,14 @@ DA_GB_rig1.HV = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.HV
 		set_country_flag = DA_GB_rig_t1.HV
-		country_event = { id = DA_GB_event.116 days = 365 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.116 days = 182 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.116 days = 365 }
+		}
 	}
 }
 DA_GB_rig2.HV = {
@@ -11172,7 +11454,14 @@ DA_GB_rig2.HV = {
 		set_country_flag = DA_GB_rig_busy
 		set_country_flag = DA_GB_rigging.HV
 		set_country_flag = DA_GB_rig_t2.HV
-		country_event = { id = DA_GB_event.116 days = 730 }
+		if = {
+			limit = { check_variable = { which = DA_GB_lab value = 8 } }
+			country_event = { id = DA_GB_event.116 days = 365 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = DA_GB_lab value = 8 } } }
+			country_event = { id = DA_GB_event.116 days = 730 }
+		}
 	}
 }
 DA_GB_rig_done.HV = {
@@ -12378,93 +12667,172 @@ DA_GB_count = {
 # Book the running inventions on the right pool, as the Pioneers book theirs (DA_SS_reconcile_capacity); the Lab's
 # capacity goes to the same pool.
 DA_GB_reconcile_capacity = {
+	set_variable = { which = DA_GB_rc_prev_art which = DA_GB_booked_art }
+	set_variable = { which = DA_GB_rc_prev_prod which = DA_GB_booked_prod }
 	subtract_variable = { which = ArtificeUpkeep which = DA_GB_booked_art }
 	subtract_variable = { which = DA_Production_Points_Upkeep which = DA_GB_booked_prod }
 	set_variable = { which = DA_GB_booked_art value = 0 }
 	set_variable = { which = DA_GB_booked_prod value = 0 }
-	remove_country_modifier = DA_GB_lab_art_5
-	remove_country_modifier = DA_GB_lab_art_10
-	remove_country_modifier = DA_GB_lab_art_15
-	remove_country_modifier = DA_GB_lab_art_20
-	remove_country_modifier = DA_GB_lab_art_25
-	remove_country_modifier = DA_GB_lab_prod_5
-	remove_country_modifier = DA_GB_lab_prod_10
-	remove_country_modifier = DA_GB_lab_prod_15
-	remove_country_modifier = DA_GB_lab_prod_20
-	remove_country_modifier = DA_GB_lab_prod_25
+	clr_country_flag = DA_GB_rc_moved
+	if = {
+		limit = { NOT = { DA_GB_lab_mods_in_step = yes } }
+		remove_country_modifier = DA_GB_lab_art_5
+		remove_country_modifier = DA_GB_lab_art_10
+		remove_country_modifier = DA_GB_lab_art_15
+		remove_country_modifier = DA_GB_lab_art_20
+		remove_country_modifier = DA_GB_lab_art_25
+		remove_country_modifier = DA_GB_lab_art_30
+		remove_country_modifier = DA_GB_lab_art_35
+		remove_country_modifier = DA_GB_lab_art_40
+		remove_country_modifier = DA_GB_lab_prod_5
+		remove_country_modifier = DA_GB_lab_prod_10
+		remove_country_modifier = DA_GB_lab_prod_15
+		remove_country_modifier = DA_GB_lab_prod_20
+		remove_country_modifier = DA_GB_lab_prod_25
+		remove_country_modifier = DA_GB_lab_prod_30
+		remove_country_modifier = DA_GB_lab_prod_35
+		remove_country_modifier = DA_GB_lab_prod_40
+		set_variable = { which = DA_GB_rc_lab value = 0 }
+		set_variable = { which = DA_GB_rc_pool value = 0 }
+		set_country_flag = DA_GB_rc_moved
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 1 } DA_GB_artifice_pool = yes }
+			add_country_modifier = { name = DA_GB_lab_art_5 duration = -1 hidden = yes }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 1 } NOT = { DA_GB_artifice_pool = yes } }
+			add_country_modifier = { name = DA_GB_lab_prod_5 duration = -1 hidden = yes }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 2 } DA_GB_artifice_pool = yes }
+			add_country_modifier = { name = DA_GB_lab_art_10 duration = -1 hidden = yes }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 2 } NOT = { DA_GB_artifice_pool = yes } }
+			add_country_modifier = { name = DA_GB_lab_prod_10 duration = -1 hidden = yes }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 3 } DA_GB_artifice_pool = yes }
+			add_country_modifier = { name = DA_GB_lab_art_15 duration = -1 hidden = yes }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 3 } NOT = { DA_GB_artifice_pool = yes } }
+			add_country_modifier = { name = DA_GB_lab_prod_15 duration = -1 hidden = yes }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 4 } DA_GB_artifice_pool = yes }
+			add_country_modifier = { name = DA_GB_lab_art_20 duration = -1 hidden = yes }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 4 } NOT = { DA_GB_artifice_pool = yes } }
+			add_country_modifier = { name = DA_GB_lab_prod_20 duration = -1 hidden = yes }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 5 } DA_GB_artifice_pool = yes }
+			add_country_modifier = { name = DA_GB_lab_art_25 duration = -1 hidden = yes }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 5 } NOT = { DA_GB_artifice_pool = yes } }
+			add_country_modifier = { name = DA_GB_lab_prod_25 duration = -1 hidden = yes }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 6 } DA_GB_artifice_pool = yes }
+			add_country_modifier = { name = DA_GB_lab_art_30 duration = -1 hidden = yes }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 6 } NOT = { DA_GB_artifice_pool = yes } }
+			add_country_modifier = { name = DA_GB_lab_prod_30 duration = -1 hidden = yes }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 7 } DA_GB_artifice_pool = yes }
+			add_country_modifier = { name = DA_GB_lab_art_35 duration = -1 hidden = yes }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 7 } NOT = { DA_GB_artifice_pool = yes } }
+			add_country_modifier = { name = DA_GB_lab_prod_35 duration = -1 hidden = yes }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 8 } DA_GB_artifice_pool = yes }
+			add_country_modifier = { name = DA_GB_lab_art_40 duration = -1 hidden = yes }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 8 } NOT = { DA_GB_artifice_pool = yes } }
+			add_country_modifier = { name = DA_GB_lab_prod_40 duration = -1 hidden = yes }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom }
+			set_variable = { which = DA_GB_rc_lab which = DA_GB_lab }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom DA_GB_artifice_pool = yes }
+			set_variable = { which = DA_GB_rc_pool value = 1 }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom NOT = { DA_GB_artifice_pool = yes } }
+			set_variable = { which = DA_GB_rc_pool value = 2 }
+		}
+	}
 	if = {
 		limit = { DA_GB_artifice_pool = yes }
 		set_variable = { which = DA_GB_booked_art which = DA_GB_booked }
 		change_variable = { which = ArtificeUpkeep which = DA_GB_booked_art }
-		if = {
-			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 1 } }
-			add_country_modifier = { name = DA_GB_lab_art_5 duration = -1 hidden = yes }
-		}
-		if = {
-			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 2 } }
-			add_country_modifier = { name = DA_GB_lab_art_10 duration = -1 hidden = yes }
-		}
-		if = {
-			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 3 } }
-			add_country_modifier = { name = DA_GB_lab_art_15 duration = -1 hidden = yes }
-		}
-		if = {
-			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 4 } }
-			add_country_modifier = { name = DA_GB_lab_art_20 duration = -1 hidden = yes }
-		}
-		if = {
-			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 5 } }
-			add_country_modifier = { name = DA_GB_lab_art_25 duration = -1 hidden = yes }
-		}
-		update_artifice_points = yes
 	}
 	if = {
 		limit = { NOT = { DA_GB_artifice_pool = yes } }
 		set_variable = { which = DA_GB_booked_prod which = DA_GB_booked }
 		change_variable = { which = DA_Production_Points_Upkeep which = DA_GB_booked_prod }
-		if = {
-			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 1 } }
-			add_country_modifier = { name = DA_GB_lab_prod_5 duration = -1 hidden = yes }
-		}
-		if = {
-			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 2 } }
-			add_country_modifier = { name = DA_GB_lab_prod_10 duration = -1 hidden = yes }
-		}
-		if = {
-			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 3 } }
-			add_country_modifier = { name = DA_GB_lab_prod_15 duration = -1 hidden = yes }
-		}
-		if = {
-			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 4 } }
-			add_country_modifier = { name = DA_GB_lab_prod_20 duration = -1 hidden = yes }
-		}
-		if = {
-			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 5 } }
-			add_country_modifier = { name = DA_GB_lab_prod_25 duration = -1 hidden = yes }
-		}
+	}
+	if = {
+		limit = { OR = { has_country_flag = DA_GB_rc_moved NOT = { AND = { check_variable = { which = DA_GB_booked_art which = DA_GB_rc_prev_art } check_variable = { which = DA_GB_rc_prev_art which = DA_GB_booked_art } } } } }
+		update_artifice_points = yes
+	}
+	if = {
+		limit = { OR = { has_country_flag = DA_GB_rc_moved NOT = { AND = { check_variable = { which = DA_GB_booked_prod which = DA_GB_rc_prev_prod } check_variable = { which = DA_GB_rc_prev_prod which = DA_GB_booked_prod } } } } }
 		DA_Update_production_points = yes
 	}
 }
-# The Lab's research speed: a living bonus of the goblin heritage (off while it is dormant).
+# The Lab's research speed: a living bonus of the goblin heritage (off while it is dormant). Swapped only when the
+# Lab's level or the heritage changed (P1, doc 155: DA_GB_ls_lab is the level applied).
 DA_GB_lab_speed = {
-	remove_country_modifier = DA_GB_lab_speed_5
-	remove_country_modifier = DA_GB_lab_speed_10
-	remove_country_modifier = DA_GB_lab_speed_15
 	if = {
-		limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 2 } }
-		add_country_modifier = { name = DA_GB_lab_speed_5 duration = -1 }
-	}
-	if = {
-		limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 3 } }
-		add_country_modifier = { name = DA_GB_lab_speed_5 duration = -1 }
-	}
-	if = {
-		limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 4 } }
-		add_country_modifier = { name = DA_GB_lab_speed_10 duration = -1 }
-	}
-	if = {
-		limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 5 } }
-		add_country_modifier = { name = DA_GB_lab_speed_15 duration = -1 }
+		limit = { NOT = { DA_GB_lab_speed_in_step = yes } }
+		remove_country_modifier = DA_GB_lab_speed_5
+		remove_country_modifier = DA_GB_lab_speed_10
+		remove_country_modifier = DA_GB_lab_speed_15
+		remove_country_modifier = DA_GB_lab_speed_20
+		set_variable = { which = DA_GB_ls_lab value = 0 }
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 2 } }
+			add_country_modifier = { name = DA_GB_lab_speed_5 duration = -1 }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 3 } }
+			add_country_modifier = { name = DA_GB_lab_speed_5 duration = -1 }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 4 } }
+			add_country_modifier = { name = DA_GB_lab_speed_10 duration = -1 }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 5 } }
+			add_country_modifier = { name = DA_GB_lab_speed_15 duration = -1 }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 6 } }
+			add_country_modifier = { name = DA_GB_lab_speed_15 duration = -1 }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 7 } }
+			add_country_modifier = { name = DA_GB_lab_speed_15 duration = -1 }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom is_variable_equal = { which = DA_GB_lab value = 8 } }
+			add_country_modifier = { name = DA_GB_lab_speed_20 duration = -1 }
+		}
+		if = {
+			limit = { has_country_flag = DA_GB_boom }
+			set_variable = { which = DA_GB_ls_lab which = DA_GB_lab }
+		}
 	}
 }
 # The accident chance of the danger line, as the monthly roll computes it.
@@ -12503,6 +12871,10 @@ DA_GB_acc_shown = {
 		multiply_variable = { which = DA_GB_acc value = 0.7 }
 	}
 	if = {
+		limit = { check_variable = { which = DA_GB_lab value = 7 } }
+		multiply_variable = { which = DA_GB_acc value = 0.8 }
+	}
+	if = {
 		limit = { DA_GB_angry = yes }
 		multiply_variable = { which = DA_GB_acc value = 1.25 }
 	}
@@ -12520,7 +12892,10 @@ DA_GB_refresh = {
 	DA_GB_count = yes
 	DA_GB_reconcile_capacity = yes
 	DA_GB_lab_speed = yes
-	DA_GB_acc_shown = yes
+	if = {
+		limit = { ai = no }
+		DA_GB_acc_shown = yes
+	}
 	if = {
 		limit = { has_country_flag = DA_GB_boom check_variable = { which = DA_GB_lab value = 1 } }
 		set_country_flag = DA_GB_bosses
@@ -12553,6 +12928,7 @@ DA_GB_startup = {
 	DA_GB_explosives = yes
 	if = {
 		limit = { OR = { DA_RH_active_goblin = yes has_country_flag = DA_GB_boom } }
+		set_variable = { which = DA_GB_rc_lab value = -1 }
 		DA_GB_sync = yes
 	}
 }
@@ -12891,5 +13267,699 @@ DA_GB_ai_tile = {
 	if = {
 		limit = { DA_available_research = yes DA_PR_done.GB_Runes = yes DA_completed.Steam_Power_Project = yes NOT = { has_country_flag = DA_PR_done.GB_Enemy } }
 		DA_start_research = { flag = PR_GB_Enemy time = 48 steam = yes }
+	}
+}
+
+# ---- The rigged wonders' boards (goblin_boards.py, doc 142) ----
+# A press pushes the wonder's gauge by $n$ (at most 100: at 100 the wonder blows at the next monthly pass).
+DA_GB_wpush = {
+	change_variable = { which = DA_GB_wp_$g$ value = $n$ }
+	if = {
+		limit = { check_variable = { which = DA_GB_wp_$g$ value = 100 } }
+		set_variable = { which = DA_GB_wp_$g$ value = 100 }
+	}
+	DA_GB_wzone = { g = $g$ }
+}
+DA_GB_press.MF.l = {
+	add_treasury = -150
+	custom_tooltip = DA_GB_bd_gain_building_6_tt
+	custom_tooltip = DA_GB_bd_push_20_tt
+	custom_tooltip = DA_GB_bd_rest_24_tt
+	hidden_effect = {
+		change_variable = { which = DA_enchanted_building_material_total value = 6 }
+		set_variable = { which = DA_GB_bc_MF_l value = 24 }
+		DA_GB_wpush = { g = MF n = 20 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.MF.b = {
+	add_treasury = -300
+	add_country_modifier = { name = DA_GB_bd_MF_b duration = 730 }
+	custom_tooltip = DA_GB_bd_push_35_tt
+	custom_tooltip = DA_GB_bd_run_24_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_MF_b value = 24 }
+		DA_GB_wpush = { g = MF n = 35 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.TV.l = {
+	add_treasury = -200
+	custom_tooltip = DA_GB_bd_gain_metal_8_tt
+	custom_tooltip = DA_GB_bd_push_25_tt
+	custom_tooltip = DA_GB_bd_rest_36_tt
+	hidden_effect = {
+		change_variable = { which = DA_arcane_metal_total value = 8 }
+		set_variable = { which = DA_GB_bc_TV_l value = 36 }
+		DA_GB_wpush = { g = TV n = 25 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.TV.b = {
+	add_treasury = -250
+	custom_tooltip = DA_GB_pay_essence_5_tt
+	hidden_effect = { change_variable = { which = DA_alchemy_reagents_total value = -5 } }
+	custom_tooltip = DA_GB_bd_tt.TV.b
+	custom_tooltip = DA_GB_bd_push_35_tt
+	custom_tooltip = DA_GB_bd_rest_60_tt
+	hidden_effect = {
+		if = {
+			limit = { DA_GB_research_running = yes }
+			change_innovativeness = 3
+			DA_GB_advance = { share = 0.1 }
+		}
+		if = {
+			limit = { NOT = { DA_GB_research_running = yes } }
+			change_innovativeness = 5
+		}
+		set_variable = { which = DA_GB_bc_TV_b value = 60 }
+		DA_GB_wpush = { g = TV n = 35 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.AC.l = {
+	add_treasury = -100
+	add_country_modifier = { name = DA_GB_bd_AC_l duration = 1825 }
+	custom_tooltip = DA_GB_bd_push_20_tt
+	custom_tooltip = DA_GB_bd_run_60_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_AC_l value = 60 }
+		DA_GB_wpush = { g = AC n = 20 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.AC.b = {
+	add_treasury = -300
+	add_stability = 1
+	custom_tooltip = DA_GB_bd_push_40_tt
+	custom_tooltip = DA_GB_bd_rest_120_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_AC_b value = 120 }
+		DA_GB_wpush = { g = AC n = 40 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.DW.l = {
+	add_mil_power = -50
+	add_country_modifier = { name = DA_GB_bd_DW_l duration = 1825 }
+	custom_tooltip = DA_GB_bd_push_20_tt
+	custom_tooltip = DA_GB_bd_run_60_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_DW_l value = 60 }
+		DA_GB_wpush = { g = DW n = 20 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.DW.b = {
+	add_treasury = -100
+	add_mil_power = -100
+	add_army_tradition = 10
+	custom_tooltip = DA_GB_bd_push_35_tt
+	custom_tooltip = DA_GB_bd_rest_60_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_DW_b value = 60 }
+		DA_GB_wpush = { g = DW n = 35 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.SH.l = {
+	add_treasury = -100
+	change_innovativeness = 2
+	custom_tooltip = DA_GB_bd_push_20_tt
+	custom_tooltip = DA_GB_bd_rest_24_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_SH_l value = 24 }
+		DA_GB_wpush = { g = SH n = 20 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.SH.b = {
+	add_treasury = -250
+	custom_tooltip = DA_GB_pay_essence_5_tt
+	hidden_effect = { change_variable = { which = DA_alchemy_reagents_total value = -5 } }
+	custom_tooltip = DA_GB_bd_tt.SH.b
+	custom_tooltip = DA_GB_bd_push_40_tt
+	custom_tooltip = DA_GB_bd_rest_60_tt
+	hidden_effect = {
+		if = {
+			limit = { DA_GB_research_running = yes }
+			DA_GB_advance = { share = 0.15 }
+		}
+		if = {
+			limit = { NOT = { DA_GB_research_running = yes } }
+			change_innovativeness = 4
+		}
+		4020 = { add_devastation = 5 }
+		set_variable = { which = DA_GB_bc_SH_b value = 60 }
+		DA_GB_wpush = { g = SH n = 40 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.DL.l = {
+	add_treasury = -150
+	custom_tooltip = DA_GB_bd_gain_essence_6_tt
+	custom_tooltip = DA_GB_bd_push_20_tt
+	custom_tooltip = DA_GB_bd_rest_24_tt
+	hidden_effect = {
+		change_variable = { which = DA_alchemy_reagents_total value = 6 }
+		set_variable = { which = DA_GB_bc_DL_l value = 24 }
+		DA_GB_wpush = { g = DL n = 20 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.DL.b = {
+	add_treasury = -400
+	custom_tooltip = DA_GB_pay_essence_10_tt
+	hidden_effect = { change_variable = { which = DA_alchemy_reagents_total value = -10 } }
+	custom_tooltip = DA_GB_bd_tt.DL.b
+	custom_tooltip = DA_GB_bd_push_45_tt
+	custom_tooltip = DA_GB_bd_rest_120_tt
+	hidden_effect = {
+		country_event = { id = DA_GB_event.64 }
+		set_variable = { which = DA_GB_bc_DL_b value = 120 }
+		DA_GB_wpush = { g = DL n = 45 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.RW.l = {
+	add_treasury = -200
+	custom_tooltip = DA_GB_pay_building_5_tt
+	hidden_effect = { change_variable = { which = DA_enchanted_building_material_total value = -5 } }
+	custom_tooltip = DA_GB_bd_tt.RW.l
+	custom_tooltip = DA_GB_bd_push_30_tt
+	custom_tooltip = DA_GB_bd_run_24_tt
+	hidden_effect = {
+		every_owned_province = {
+			limit = { DA_GB_rail_province = yes }
+			remove_province_modifier = DA_GB_rail_shut
+			add_province_modifier = { name = DA_GB_rail_over duration = 730 }
+		}
+		set_variable = { which = DA_GB_bc_RW_b value = 0 }
+		set_variable = { which = DA_GB_bc_RW_l value = 24 }
+		DA_GB_wpush = { g = RW n = 30 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.RW.b = {
+	add_treasury = -100
+	custom_tooltip = DA_GB_bd_tt.RW.b
+	custom_tooltip = DA_GB_bd_push_15_tt
+	custom_tooltip = DA_GB_bd_run_12_tt
+	hidden_effect = {
+		every_owned_province = {
+			limit = { DA_GB_rail_province = yes }
+			remove_province_modifier = DA_GB_rail_over
+			add_province_modifier = { name = DA_GB_rail_shut duration = 365 }
+		}
+		set_variable = { which = DA_GB_bc_RW_l value = 0 }
+		set_variable = { which = DA_GB_bc_RW_b value = 12 }
+		DA_GB_wpush = { g = RW n = 15 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.EW.l = {
+	add_treasury = -200
+	custom_tooltip = DA_GB_pay_metal_5_tt
+	hidden_effect = { change_variable = { which = DA_arcane_metal_total value = -5 } }
+	add_country_modifier = { name = DA_GB_bd_EW_l duration = 1825 }
+	custom_tooltip = DA_GB_bd_push_20_tt
+	custom_tooltip = DA_GB_bd_run_60_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_EW_l value = 60 }
+		DA_GB_wpush = { g = EW n = 20 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.EW.b = {
+	add_treasury = -300
+	custom_tooltip = DA_GB_pay_metal_10_tt
+	hidden_effect = { change_variable = { which = DA_arcane_metal_total value = -10 } }
+	add_country_modifier = { name = DA_GB_bd_EW_b duration = 730 }
+	custom_tooltip = DA_GB_bd_push_40_tt
+	custom_tooltip = DA_GB_bd_run_24_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_EW_b value = 24 }
+		DA_GB_wpush = { g = EW n = 40 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.ES.l = {
+	add_treasury = -200
+	custom_tooltip = DA_GB_pay_metal_5_tt
+	hidden_effect = { change_variable = { which = DA_arcane_metal_total value = -5 } }
+	custom_tooltip = DA_GB_bd_tt.ES.l
+	custom_tooltip = DA_GB_bd_push_30_tt
+	custom_tooltip = DA_GB_bd_rest_12_tt
+	hidden_effect = {
+		country_event = { id = DA_GB_event.60 }
+		set_variable = { which = DA_GB_bc_ES_l value = 12 }
+		DA_GB_wpush = { g = ES n = 30 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.ES.b = {
+	add_treasury = -500
+	custom_tooltip = DA_GB_pay_metal_10_tt
+	hidden_effect = { change_variable = { which = DA_arcane_metal_total value = -10 } }
+	custom_tooltip = DA_GB_bd_tt.ES.b
+	custom_tooltip = DA_GB_bd_push_50_tt
+	custom_tooltip = DA_GB_bd_rest_36_tt
+	hidden_effect = {
+		country_event = { id = DA_GB_event.62 }
+		set_variable = { which = DA_GB_bc_ES_b value = 36 }
+		DA_GB_wpush = { g = ES n = 50 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.FF.l = {
+	add_treasury = -150
+	custom_tooltip = DA_GB_pay_metal_5_tt
+	hidden_effect = { change_variable = { which = DA_arcane_metal_total value = -5 } }
+	add_country_modifier = { name = DA_GB_bd_FF_l duration = 1825 }
+	custom_tooltip = DA_GB_bd_push_20_tt
+	custom_tooltip = DA_GB_bd_run_60_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_FF_l value = 60 }
+		DA_GB_wpush = { g = FF n = 20 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.FF.b = {
+	add_treasury = -200
+	add_country_modifier = { name = DA_GB_bd_FF_b duration = 730 }
+	custom_tooltip = DA_GB_bd_push_35_tt
+	custom_tooltip = DA_GB_bd_run_24_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_FF_b value = 24 }
+		DA_GB_wpush = { g = FF n = 35 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.OT.l = {
+	add_treasury = -200
+	add_country_modifier = { name = DA_GB_bd_OT_l duration = 1825 }
+	custom_tooltip = DA_GB_bd_push_20_tt
+	custom_tooltip = DA_GB_bd_run_60_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_OT_l value = 60 }
+		DA_GB_wpush = { g = OT n = 20 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.OT.b = {
+	add_treasury = -300
+	custom_tooltip = DA_GB_pay_metal_10_tt
+	hidden_effect = { change_variable = { which = DA_arcane_metal_total value = -10 } }
+	add_navy_tradition = 15
+	custom_tooltip = DA_GB_bd_push_40_tt
+	custom_tooltip = DA_GB_bd_rest_60_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_OT_b value = 60 }
+		DA_GB_wpush = { g = OT n = 40 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.BG.l = {
+	add_treasury = -150
+	add_country_modifier = { name = DA_GB_bd_BG_l duration = 1825 }
+	custom_tooltip = DA_GB_bd_push_20_tt
+	custom_tooltip = DA_GB_bd_run_60_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_BG_l value = 60 }
+		DA_GB_wpush = { g = BG n = 20 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.BG.b = {
+	add_treasury = -300
+	custom_tooltip = DA_GB_pay_building_10_tt
+	hidden_effect = { change_variable = { which = DA_enchanted_building_material_total value = -10 } }
+	add_country_modifier = { name = DA_GB_bd_BG_b duration = 730 }
+	custom_tooltip = DA_GB_bd_push_40_tt
+	custom_tooltip = DA_GB_bd_run_24_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_BG_b value = 24 }
+		DA_GB_wpush = { g = BG n = 40 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.ST.l = {
+	add_treasury = -100
+	add_country_modifier = { name = DA_GB_bd_ST_l duration = 1825 }
+	custom_tooltip = DA_GB_bd_push_20_tt
+	custom_tooltip = DA_GB_bd_run_60_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_ST_l value = 60 }
+		DA_GB_wpush = { g = ST n = 20 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.ST.b = {
+	add_treasury = -200
+	custom_tooltip = DA_GB_pay_essence_5_tt
+	hidden_effect = { change_variable = { which = DA_alchemy_reagents_total value = -5 } }
+	add_country_modifier = { name = DA_GB_bd_ST_b duration = 730 }
+	custom_tooltip = DA_GB_bd_push_35_tt
+	custom_tooltip = DA_GB_bd_run_24_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_ST_b value = 24 }
+		DA_GB_wpush = { g = ST n = 35 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.SL.l = {
+	add_treasury = -100
+	change_innovativeness = 1
+	add_prestige = 10
+	custom_tooltip = DA_GB_bd_push_25_tt
+	custom_tooltip = DA_GB_bd_rest_24_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_SL_l value = 24 }
+		DA_GB_wpush = { g = SL n = 25 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.SL.b = {
+	add_treasury = -300
+	custom_tooltip = DA_GB_pay_essence_5_tt
+	hidden_effect = { change_variable = { which = DA_alchemy_reagents_total value = -5 } }
+	custom_tooltip = DA_GB_bd_tt.SL.b
+	custom_tooltip = DA_GB_bd_push_50_tt
+	custom_tooltip = DA_GB_bd_rest_60_tt
+	hidden_effect = {
+		country_event = { id = DA_GB_event.66 }
+		set_variable = { which = DA_GB_bc_SL_b value = 60 }
+		DA_GB_wpush = { g = SL n = 50 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.MV.l = {
+	add_treasury = 150
+	add_corruption = 0.5
+	custom_tooltip = DA_GB_bd_push_20_tt
+	custom_tooltip = DA_GB_bd_rest_36_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_MV_l value = 36 }
+		DA_GB_wpush = { g = MV n = 20 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.MV.b = {
+	add_adm_power = -50
+	add_treasury = 1000
+	add_inflation = 3
+	custom_tooltip = DA_GB_bd_push_40_tt
+	custom_tooltip = DA_GB_bd_rest_120_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_MV_b value = 120 }
+		DA_GB_wpush = { g = MV n = 40 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.HV.l = {
+	add_mil_power = -50
+	add_manpower = 3
+	custom_tooltip = DA_GB_bd_push_25_tt
+	custom_tooltip = DA_GB_bd_rest_60_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_HV_l value = 60 }
+		DA_GB_wpush = { g = HV n = 25 }
+		DA_GB_refresh = yes
+	}
+}
+DA_GB_press.HV.b = {
+	add_treasury = -200
+	add_mil_power = -100
+	add_country_modifier = { name = DA_GB_bd_HV_b duration = 730 }
+	custom_tooltip = DA_GB_bd_push_40_tt
+	custom_tooltip = DA_GB_bd_run_24_tt
+	hidden_effect = {
+		set_variable = { which = DA_GB_bc_HV_b value = 24 }
+		DA_GB_wpush = { g = HV n = 40 }
+		DA_GB_refresh = yes
+	}
+}
+# The two controls of the selected wonder (DA_GB_wsel).
+DA_GB_wsel_press_l = {
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 1 } }
+		DA_GB_press.MF.l = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 2 } }
+		DA_GB_press.TV.l = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 3 } }
+		DA_GB_press.AC.l = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 4 } }
+		DA_GB_press.DW.l = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 5 } }
+		DA_GB_press.SH.l = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 6 } }
+		DA_GB_press.DL.l = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 7 } }
+		DA_GB_press.RW.l = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 8 } }
+		DA_GB_press.EW.l = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 9 } }
+		DA_GB_press.ES.l = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 10 } }
+		DA_GB_press.FF.l = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 11 } }
+		DA_GB_press.OT.l = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 12 } }
+		DA_GB_press.BG.l = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 13 } }
+		DA_GB_press.ST.l = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 14 } }
+		DA_GB_press.SL.l = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 15 } }
+		DA_GB_press.MV.l = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 16 } }
+		DA_GB_press.HV.l = yes
+	}
+}
+DA_GB_wsel_press_b = {
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 1 } }
+		DA_GB_press.MF.b = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 2 } }
+		DA_GB_press.TV.b = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 3 } }
+		DA_GB_press.AC.b = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 4 } }
+		DA_GB_press.DW.b = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 5 } }
+		DA_GB_press.SH.b = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 6 } }
+		DA_GB_press.DL.b = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 7 } }
+		DA_GB_press.RW.b = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 8 } }
+		DA_GB_press.EW.b = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 9 } }
+		DA_GB_press.ES.b = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 10 } }
+		DA_GB_press.FF.b = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 11 } }
+		DA_GB_press.OT.b = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 12 } }
+		DA_GB_press.BG.b = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 13 } }
+		DA_GB_press.ST.b = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 14 } }
+		DA_GB_press.SL.b = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 15 } }
+		DA_GB_press.MV.b = yes
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_GB_wsel value = 16 } }
+		DA_GB_press.HV.b = yes
+	}
+}
+# The monthly pass (players): every resting or running control one month nearer to Ready.
+DA_GB_board_tick = {
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_MF_l value = 1 } }
+		change_variable = { which = DA_GB_bc_MF_l value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_MF_b value = 1 } }
+		change_variable = { which = DA_GB_bc_MF_b value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_TV_l value = 1 } }
+		change_variable = { which = DA_GB_bc_TV_l value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_TV_b value = 1 } }
+		change_variable = { which = DA_GB_bc_TV_b value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_AC_l value = 1 } }
+		change_variable = { which = DA_GB_bc_AC_l value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_AC_b value = 1 } }
+		change_variable = { which = DA_GB_bc_AC_b value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_DW_l value = 1 } }
+		change_variable = { which = DA_GB_bc_DW_l value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_DW_b value = 1 } }
+		change_variable = { which = DA_GB_bc_DW_b value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_SH_l value = 1 } }
+		change_variable = { which = DA_GB_bc_SH_l value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_SH_b value = 1 } }
+		change_variable = { which = DA_GB_bc_SH_b value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_DL_l value = 1 } }
+		change_variable = { which = DA_GB_bc_DL_l value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_DL_b value = 1 } }
+		change_variable = { which = DA_GB_bc_DL_b value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_RW_l value = 1 } }
+		change_variable = { which = DA_GB_bc_RW_l value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_RW_b value = 1 } }
+		change_variable = { which = DA_GB_bc_RW_b value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_EW_l value = 1 } }
+		change_variable = { which = DA_GB_bc_EW_l value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_EW_b value = 1 } }
+		change_variable = { which = DA_GB_bc_EW_b value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_ES_l value = 1 } }
+		change_variable = { which = DA_GB_bc_ES_l value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_ES_b value = 1 } }
+		change_variable = { which = DA_GB_bc_ES_b value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_FF_l value = 1 } }
+		change_variable = { which = DA_GB_bc_FF_l value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_FF_b value = 1 } }
+		change_variable = { which = DA_GB_bc_FF_b value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_OT_l value = 1 } }
+		change_variable = { which = DA_GB_bc_OT_l value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_OT_b value = 1 } }
+		change_variable = { which = DA_GB_bc_OT_b value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_BG_l value = 1 } }
+		change_variable = { which = DA_GB_bc_BG_l value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_BG_b value = 1 } }
+		change_variable = { which = DA_GB_bc_BG_b value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_ST_l value = 1 } }
+		change_variable = { which = DA_GB_bc_ST_l value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_ST_b value = 1 } }
+		change_variable = { which = DA_GB_bc_ST_b value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_SL_l value = 1 } }
+		change_variable = { which = DA_GB_bc_SL_l value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_SL_b value = 1 } }
+		change_variable = { which = DA_GB_bc_SL_b value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_MV_l value = 1 } }
+		change_variable = { which = DA_GB_bc_MV_l value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_MV_b value = 1 } }
+		change_variable = { which = DA_GB_bc_MV_b value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_HV_l value = 1 } }
+		change_variable = { which = DA_GB_bc_HV_l value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = DA_GB_bc_HV_b value = 1 } }
+		change_variable = { which = DA_GB_bc_HV_b value = -1 }
 	}
 }

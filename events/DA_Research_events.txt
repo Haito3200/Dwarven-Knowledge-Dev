@@ -1146,10 +1146,25 @@ country_event = {
 	}
 	option = {		# Copy them for the keepers of old knowledge.
 		name = DA_Research_events.21.c
+		trigger = {
+			culture_is_dwarven = yes
+		}
 		if = {
 			limit = { DA_research_event_is_current = { id = 21 } }
 			DA_Research_add = { amount = 2 }
 			DA_gain_adk_effect = { add = 4 }
+		}
+		else = { custom_tooltip = DA_research_event_expired_tt }
+	}
+	option = {		# Copy them for our own scholars.
+		name = DA_Research_events.21.e
+		trigger = {
+			NOT = { culture_is_dwarven = yes }
+		}
+		if = {
+			limit = { DA_research_event_is_current = { id = 21 } }
+			DA_Research_add = { amount = 2 }
+			change_innovativeness = 1
 		}
 		else = { custom_tooltip = DA_research_event_expired_tt }
 	}
@@ -1381,6 +1396,9 @@ country_event = {
 	}
 	option = {		# Copy the workbooks into the archives.
 		name = DA_Research_events.32.b
+		trigger = {
+			culture_is_dwarven = yes
+		}
 		if = {
 			limit = { DA_research_event_is_current = { id = 32 } }
 			DA_Research_add = { amount = 4 }
@@ -1388,8 +1406,20 @@ country_event = {
 		}
 		else = { custom_tooltip = DA_research_event_expired_tt }
 	}
-	option = {		# Carve his name above the workshop door, with both Ks.
+	option = {		# Copy the workbooks into the archives.
 		name = DA_Research_events.32.c
+		trigger = {
+			NOT = { culture_is_dwarven = yes }
+		}
+		if = {
+			limit = { DA_research_event_is_current = { id = 32 } }
+			DA_Research_add = { amount = 4 }
+			change_innovativeness = 1
+		}
+		else = { custom_tooltip = DA_research_event_expired_tt }
+	}
+	option = {		# Carve his name above the workshop door, with both Ks.
+		name = DA_Research_events.32.e
 		if = {
 			limit = { DA_research_event_is_current = { id = 32 } }
 			add_prestige = 10

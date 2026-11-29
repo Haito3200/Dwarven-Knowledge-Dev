@@ -2,9 +2,12 @@
 
 # The Precursor heritage (doc 68, section 4): elven or Ruinborn, the country's race or a former race kept.
 DA_EL_heritage = {
-	OR = {
-		DA_RH_active_elven = yes
-		DA_RH_active_ruinborn = yes
+	custom_trigger_tooltip = {
+		tooltip = DA_EL_heritage_tt
+		OR = {
+			DA_RH_active_elven = yes
+			DA_RH_active_ruinborn = yes
+		}
 	}
 }
 # The elven or Ruinborn texts of the window: the Ruinborn's own when that is the country's race.
@@ -588,10 +591,57 @@ DA_EL_can_recollect = {
 		AND = { has_country_flag = DA_research_flag.PR_EL_Fra3 NOT = { has_country_flag = DA_EL_rec.EL_Fra3 } }
 	}
 }
-# A country of the heritage that can take the diplomatic actions (doc 68, section 7.4)
+# A country of the heritage, which Concord of the Remnant reaches (doc 68, section 7.4)
 DA_EL_kin = {
 	OR = {
 		DA_RH_primary_elven = yes
 		DA_RH_primary_ruinborn = yes
+	}
+}
+
+# ---- The works abroad (doc 146): buttons of the province view, in a province of the country we act on. ROOT is
+# the province, FROM our country, its owner that country. Diplomatic actions until 28 November 2026. ----
+# Concord of the Remnant (Enchantment IV): an elven or Ruinborn country
+DA_EL_concord_shown = {
+	NOT = { is_empty = yes }
+	NOT = { owned_by = FROM }
+	FROM = { has_country_flag = DA_PR_done.EL_Enc4 }
+	owner = { DA_EL_kin = yes }
+}
+DA_EL_can_concord = {
+	custom_trigger_tooltip = {
+		tooltip = DA_EL_gold_tt.300
+		FROM = { treasury = 300 }
+	}
+	custom_trigger_tooltip = {
+		tooltip = DA_EL_has_lore_tt.10
+		FROM = { DA_EL_has_lore = { amount = 10 } }
+	}
+	custom_trigger_tooltip = {
+		tooltip = DA_EL_rested_tt.concord
+		FROM = { DA_EL_rested.concord = yes }
+	}
+}
+# Guide the Elves (a Ruinborn country, its Ruin-Lodge at level 2 or more): an elven country
+DA_EL_guide_shown = {
+	NOT = { is_empty = yes }
+	NOT = { owned_by = FROM }
+	FROM = {
+		DA_EL_is_ruinborn = yes
+		DA_EL_level_at.2 = yes
+	}
+	owner = { DA_RH_primary_elven = yes }
+}
+DA_EL_can_guide = {
+	custom_trigger_tooltip = {
+		tooltip = DA_EL_rested_tt.guide
+		FROM = { DA_EL_rested.guide = yes }
+	}
+}
+# One of the two is offered here: an ally's province shows its province buttons (DA_abroad_triggers.txt)
+DA_EL_abroad_shown = {
+	OR = {
+		DA_EL_concord_shown = yes
+		DA_EL_guide_shown = yes
 	}
 }

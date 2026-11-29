@@ -45,6 +45,7 @@ DA_ALC_window_numbers = {
 			if = { limit = { DA_ALC_surveyable_legendary = yes } owner = { change_variable = { which = DA_ALC_unk_legendary value = 1 } } }
 			if = { limit = { has_province_modifier = DA_Alchemy_Material_exploration_workaround } owner = { change_variable = { which = DA_ALC_unk_busy value = 1 } } }
 		}
+		DA_ALC_surplus_count = yes   # DA_ALC (doc 150): the surplus deposits of the Sources page and the tooltips
 	} clr_country_flag = DA_hidden_effect_running }
 }
 
@@ -456,9 +457,628 @@ DA_ALC_monthly = {
 		}
 	}
 }
-# Country scope (players, every year). Equivalent Exchange: the year's exchanges again.
+# Country scope (players, every year). Equivalent Exchange: the year's exchanges again; the surplus deposits pay their Essence (DA_ALC, doc 150).
 DA_ALC_yearly = {
-	hidden_effect = { set_variable = { which = DA_ALC_ex_used value = 0 } }
+	hidden_effect = {
+		set_variable = { which = DA_ALC_ex_used value = 0 }
+		DA_ALC_surplus_count = yes
+		change_variable = { which = DA_alchemy_reagents_total which = DA_ALC_surplus_ae }
+	}
+}
+
+# Country scope (players: the new year, and the Alchemy window). A of doc 149: every deposit of a material beyond the
+# first gives Alchemical Essence (common 0.5, rare 1, legendary 2 a year by rarity; 3 of a material count at most).
+DA_ALC_surplus_count = {
+	hidden_effect = {
+		DA_SCH_count_materials = yes
+		set_variable = { which = DA_ALC_surplus_ae value = 0 }
+		set_variable = { which = DA_ALC_surplus_n value = 0 }
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Ironroot value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Ironroot }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			multiply_variable = { which = DA_ALC_tmp value = 0.5 }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Silverleaf value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Silverleaf }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			multiply_variable = { which = DA_ALC_tmp value = 0.5 }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Sageleaf value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Sageleaf }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			multiply_variable = { which = DA_ALC_tmp value = 0.5 }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Embergrass value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Embergrass }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			multiply_variable = { which = DA_ALC_tmp value = 0.5 }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Glowberry value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Glowberry }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			multiply_variable = { which = DA_ALC_tmp value = 0.5 }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Duskfern value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Duskfern }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			multiply_variable = { which = DA_ALC_tmp value = 0.5 }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Stormvine value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Stormvine }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			multiply_variable = { which = DA_ALC_tmp value = 0.5 }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Honeyroot value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Honeyroot }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			multiply_variable = { which = DA_ALC_tmp value = 0.5 }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Shadowmoss value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Shadowmoss }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			multiply_variable = { which = DA_ALC_tmp value = 0.5 }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Golden_Thistle value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Golden_Thistle }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			multiply_variable = { which = DA_ALC_tmp value = 0.5 }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Bloodflower value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Bloodflower }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			multiply_variable = { which = DA_ALC_tmp value = 0.5 }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Crypt_Shroom value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Crypt_Shroom }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Mandrake_Root value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Mandrake_Root }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Basilisk_Fang value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Basilisk_Fang }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Azure_Lotus value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Azure_Lotus }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Nightshade_Amethyst value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Nightshade_Amethyst }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Crimson_Thistle value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Crimson_Thistle }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Drasil_Bark value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Drasil_Bark }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Fey_Amber value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Fey_Amber }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Manticore_Quill value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Manticore_Quill }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Healing_Slimes value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Healing_Slimes }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Hook_Horrors value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Hook_Horrors }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Living_Crystals value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Living_Crystals }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Ironweave_Skitterers_silk value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Ironweave_Skitterers_silk }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Logrhundr value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Logrhundr }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Purple_Worm_blood value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Purple_Worm_blood }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Griffon_Feathers value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Griffon_Feathers }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Tchoken_scales value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Tchoken_scales }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Almiras value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Almiras }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Basmu value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Basmu }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Chamrus value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Chamrus }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Umu_Dabrutu value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Umu_Dabrutu }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Asigallu value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Asigallu }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Girtablullu value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Girtablullu }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Kusarikku value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Kusarikku }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Sibargal value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Sibargal }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_The_Last_Wish value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_The_Last_Wish }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Hattiatia value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Hattiatia }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Almruk_Spikes value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Almruk_Spikes }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Kircha_Ot_laf value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Kircha_Ot_laf }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Rock_Crab_legs value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Rock_Crab_legs }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Roc_feathers value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Roc_feathers }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Dire_Hyena_tooth value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Dire_Hyena_tooth }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Barzoazh_blood value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Barzoazh_blood }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Bo_hide value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Bo_hide }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Shadhavar_horns value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Shadhavar_horns }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Tlalusk_Tusks value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Tlalusk_Tusks }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_elemental_fire value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_elemental_fire }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_elemental_water value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_elemental_water }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_elemental_air value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_elemental_air }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_elemental_earth value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_elemental_earth }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Guiamala value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Guiamala }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Eloko value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Eloko }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Kadda value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Kadda }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Devouring_Gourd value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Devouring_Gourd }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Asanbosam value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Asanbosam }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Hydras value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Hydras }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Ninki_Nanka value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Ninki_Nanka }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Aziza value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Aziza }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Abada value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Abada }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Were_Leopard value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Were_Leopard }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Rom value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Rom }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Adze value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Adze }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Heart_of_the_World value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Heart_of_the_World }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			multiply_variable = { which = DA_ALC_tmp value = 2 }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Black_Sun_Shard value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Black_Sun_Shard }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			multiply_variable = { which = DA_ALC_tmp value = 2 }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Leviathan_Scales value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Leviathan_Scales }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			multiply_variable = { which = DA_ALC_tmp value = 2 }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Phoenix_Feather value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Phoenix_Feather }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			multiply_variable = { which = DA_ALC_tmp value = 2 }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Starheart_Core value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Starheart_Core }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			multiply_variable = { which = DA_ALC_tmp value = 2 }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Whispering_Crown value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Whispering_Crown }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			multiply_variable = { which = DA_ALC_tmp value = 2 }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Dragon_remains value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Dragon_remains }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			multiply_variable = { which = DA_ALC_tmp value = 2 }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Giant_remains value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Giant_remains }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			multiply_variable = { which = DA_ALC_tmp value = 2 }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+		if = {
+			limit = { check_variable = { which = DA_SCH_matc_Lich_remains value = 2 } }
+			set_variable = { which = DA_ALC_tmp which = DA_SCH_matc_Lich_remains }
+			change_variable = { which = DA_ALC_tmp value = -1 }
+			if = { limit = { check_variable = { which = DA_ALC_tmp value = 3 } } set_variable = { which = DA_ALC_tmp value = 3 } }
+			change_variable = { which = DA_ALC_surplus_n which = DA_ALC_tmp }
+			multiply_variable = { which = DA_ALC_tmp value = 2 }
+			change_variable = { which = DA_ALC_surplus_ae which = DA_ALC_tmp }
+		}
+	}
+}
+# Country scope (DA_Tech_Alchemy_event.1, each material's option; the event counts the materials first). B of doc 149:
+# a material held in two provinces or more brings 1 less toxicity into the potion.
+DA_ALC_purer = {
+	if = {
+		limit = { check_variable = { which = DA_SCH_matc_$mat$ value = 2 } }
+		custom_tooltip = DA_ALC_purer_tt
+		hidden_effect = { change_variable = { which = DA_Toxicity value = -1 } }
+	}
 }
 
 # Country scope (the Sources page). Equivalent Exchange: its event offers the trades.

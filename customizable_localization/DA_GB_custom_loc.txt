@@ -36,7 +36,7 @@ defined_text = {
 	}
 	text = {
 		localisation_key = DA_GB_cap_won
-		trigger = { is_variable_equal = { which = DA_GB_page value = 2 } }
+		trigger = { OR = { is_variable_equal = { which = DA_GB_page value = 2 } is_variable_equal = { which = DA_GB_page value = 4 } } }
 	}
 	text = { localisation_key = DA_GB_cap_corps }
 }
@@ -54,6 +54,18 @@ defined_text = {
 defined_text = {
 	name = DA_GB_GetLabHead
 	random = no
+	text = {
+		localisation_key = DA_GB_lab_head_8
+		trigger = { is_variable_equal = { which = DA_GB_lab value = 8 } }
+	}
+	text = {
+		localisation_key = DA_GB_lab_head_7
+		trigger = { is_variable_equal = { which = DA_GB_lab value = 7 } }
+	}
+	text = {
+		localisation_key = DA_GB_lab_head_6
+		trigger = { is_variable_equal = { which = DA_GB_lab value = 6 } }
+	}
 	text = {
 		localisation_key = DA_GB_lab_head_5
 		trigger = { is_variable_equal = { which = DA_GB_lab value = 5 } }
@@ -127,8 +139,12 @@ defined_text = {
 		trigger = { NOT = { check_variable = { which = DA_GB_lab value = 3 } } }
 	}
 	text = {
+		localisation_key = DA_GB_tf_wait_fast
+		trigger = { check_variable = { which = DA_GB_lab value = 6 } has_country_flag = DA_GB_test_fired NOT = { had_country_flag = { flag = DA_GB_test_fired days = 1095 } } }
+	}
+	text = {
 		localisation_key = DA_GB_tf_wait
-		trigger = { has_country_flag = DA_GB_test_fired NOT = { had_country_flag = { flag = DA_GB_test_fired days = 1825 } } }
+		trigger = { NOT = { check_variable = { which = DA_GB_lab value = 6 } } has_country_flag = DA_GB_test_fired NOT = { had_country_flag = { flag = DA_GB_test_fired days = 1825 } } }
 	}
 	text = { localisation_key = DA_GB_tf_ready }
 }
@@ -1074,6 +1090,24 @@ defined_text = {
 }
 
 defined_text = {
+	name = DA_GB_GetHallCorps
+	random = no
+	text = {
+		localisation_key = DA_GB_hc_tunnelrats
+		trigger = { has_country_flag = DA_GB_hall_corps_tunnelrats }
+	}
+	text = {
+		localisation_key = DA_GB_hc_blasters
+		trigger = { has_country_flag = DA_GB_hall_corps_blasters }
+	}
+	text = {
+		localisation_key = DA_GB_hc_gizmo
+		trigger = { has_country_flag = DA_GB_hall_corps_gizmo }
+	}
+	text = { localisation_key = DA_GB_hc_scavengers }
+}
+
+defined_text = {
 	name = DA_GB_GetPushInfo
 	random = no
 	text = {
@@ -1111,5 +1145,922 @@ defined_text = {
 		localisation_key = DA_GB_pr_tt_0
 		trigger = { is_variable_equal = { which = DA_GB_push value = 0 } }
 	}
+}
+
+# ---- The boards of the rigged wonders (goblin_boards.py, doc 142) ----
+defined_text = {
+	name = DA_GB_GetBdTitle
+	random = no
+	text = {
+		localisation_key = DA_GB_bd_title_MF
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_title_TV
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 2 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_title_AC
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 3 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_title_DW
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 4 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_title_SH
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 5 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_title_DL
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 6 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_title_RW
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 7 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_title_EW
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 8 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_title_ES
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 9 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_title_FF
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 10 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_title_OT
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 11 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_title_BG
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 12 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_title_ST
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 13 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_title_SL
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 14 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_title_MV
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 15 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_title_HV
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 16 } }
+	}
+	text = { localisation_key = DA_GB_log_0 }
+}
+
+defined_text = {
+	name = DA_GB_GetBdSub
+	random = no
+	text = {
+		localisation_key = DA_GB_bd_sub_MF
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_sub_TV
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 2 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_sub_AC
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 3 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_sub_DW
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 4 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_sub_SH
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 5 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_sub_DL
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 6 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_sub_RW
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 7 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_sub_EW
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 8 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_sub_ES
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 9 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_sub_FF
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 10 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_sub_OT
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 11 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_sub_BG
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 12 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_sub_ST
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 13 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_sub_SL
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 14 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_sub_MV
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 15 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_sub_HV
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 16 } }
+	}
+	text = { localisation_key = DA_GB_log_0 }
+}
+
+defined_text = {
+	name = DA_GB_GetBdTier
+	random = no
+	text = {
+		localisation_key = DA_GB_bd_tier2
+		trigger = { DA_GB_wsel_rigged2 = yes }
+	}
+	text = { localisation_key = DA_GB_bd_tier1 }
+}
+
+defined_text = {
+	name = DA_GB_GetBdName_l
+	random = no
+	text = {
+		localisation_key = DA_GB_bd_name_MF_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_TV_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 2 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_AC_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 3 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_DW_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 4 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_SH_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 5 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_DL_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 6 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_RW_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 7 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_EW_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 8 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_ES_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 9 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_FF_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 10 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_OT_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 11 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_BG_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 12 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_ST_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 13 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_SL_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 14 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_MV_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 15 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_HV_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 16 } }
+	}
+	text = { localisation_key = DA_GB_log_0 }
+}
+
+defined_text = {
+	name = DA_GB_GetBdPrice_l
+	random = no
+	text = {
+		localisation_key = DA_GB_bd_price_MF_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_TV_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 2 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_AC_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 3 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_DW_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 4 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_SH_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 5 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_DL_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 6 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_RW_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 7 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_EW_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 8 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_ES_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 9 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_FF_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 10 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_OT_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 11 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_BG_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 12 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_ST_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 13 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_SL_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 14 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_MV_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 15 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_HV_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 16 } }
+	}
+	text = { localisation_key = DA_GB_log_0 }
+}
+
+defined_text = {
+	name = DA_GB_GetBdText_l
+	random = no
+	text = {
+		localisation_key = DA_GB_bd_text_MF_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_TV_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 2 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_AC_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 3 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_DW_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 4 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_SH_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 5 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_DL_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 6 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_RW_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 7 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_EW_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 8 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_ES_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 9 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_FF_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 10 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_OT_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 11 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_BG_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 12 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_ST_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 13 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_SL_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 14 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_MV_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 15 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_HV_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 16 } }
+	}
+	text = { localisation_key = DA_GB_log_0 }
+}
+
+defined_text = {
+	name = DA_GB_GetBdState_l
+	random = no
+	text = {
+		localisation_key = DA_GB_bd_st_MF_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 1 } check_variable = { which = DA_GB_bc_MF_l value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_TV_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 2 } check_variable = { which = DA_GB_bc_TV_l value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_AC_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 3 } check_variable = { which = DA_GB_bc_AC_l value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_DW_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 4 } check_variable = { which = DA_GB_bc_DW_l value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_SH_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 5 } check_variable = { which = DA_GB_bc_SH_l value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_DL_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 6 } check_variable = { which = DA_GB_bc_DL_l value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_RW_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 7 } check_variable = { which = DA_GB_bc_RW_l value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_rail
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 7 } NOT = { any_owned_province = { DA_GB_rail_province = yes } } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_EW_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 8 } check_variable = { which = DA_GB_bc_EW_l value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_ES_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 9 } check_variable = { which = DA_GB_bc_ES_l value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_war
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 9 } NOT = { DA_GB_bd_war_ok = yes } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_FF_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 10 } check_variable = { which = DA_GB_bc_FF_l value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_OT_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 11 } check_variable = { which = DA_GB_bc_OT_l value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_BG_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 12 } check_variable = { which = DA_GB_bc_BG_l value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_ST_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 13 } check_variable = { which = DA_GB_bc_ST_l value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_SL_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 14 } check_variable = { which = DA_GB_bc_SL_l value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_MV_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 15 } check_variable = { which = DA_GB_bc_MV_l value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_HV_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 16 } check_variable = { which = DA_GB_bc_HV_l value = 1 } }
+	}
+	text = { localisation_key = DA_GB_bd_st_ready }
+}
+
+defined_text = {
+	name = DA_GB_GetBdTT_l
+	random = no
+	text = {
+		localisation_key = DA_GB_bd_tth_MF_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_TV_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 2 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_AC_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 3 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_DW_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 4 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_SH_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 5 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_DL_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 6 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_RW_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 7 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_EW_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 8 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_ES_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 9 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_FF_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 10 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_OT_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 11 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_BG_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 12 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_ST_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 13 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_SL_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 14 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_MV_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 15 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_HV_l
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 16 } }
+	}
+	text = { localisation_key = DA_GB_log_0 }
+}
+
+defined_text = {
+	name = DA_GB_GetBdName_b
+	random = no
+	text = {
+		localisation_key = DA_GB_bd_name_MF_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_TV_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 2 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_AC_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 3 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_DW_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 4 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_SH_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 5 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_DL_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 6 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_RW_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 7 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_EW_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 8 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_ES_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 9 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_FF_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 10 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_OT_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 11 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_BG_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 12 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_ST_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 13 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_SL_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 14 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_MV_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 15 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_name_HV_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 16 } }
+	}
+	text = { localisation_key = DA_GB_log_0 }
+}
+
+defined_text = {
+	name = DA_GB_GetBdPrice_b
+	random = no
+	text = {
+		localisation_key = DA_GB_bd_price_MF_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_TV_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 2 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_AC_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 3 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_DW_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 4 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_SH_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 5 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_DL_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 6 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_RW_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 7 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_EW_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 8 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_ES_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 9 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_FF_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 10 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_OT_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 11 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_BG_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 12 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_ST_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 13 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_SL_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 14 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_MV_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 15 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_price_HV_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 16 } }
+	}
+	text = { localisation_key = DA_GB_log_0 }
+}
+
+defined_text = {
+	name = DA_GB_GetBdText_b
+	random = no
+	text = {
+		localisation_key = DA_GB_bd_text_MF_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_TV_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 2 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_AC_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 3 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_DW_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 4 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_SH_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 5 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_DL_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 6 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_RW_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 7 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_EW_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 8 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_ES_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 9 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_FF_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 10 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_OT_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 11 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_BG_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 12 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_ST_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 13 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_SL_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 14 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_MV_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 15 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_text_HV_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 16 } }
+	}
+	text = { localisation_key = DA_GB_log_0 }
+}
+
+defined_text = {
+	name = DA_GB_GetBdState_b
+	random = no
+	text = {
+		localisation_key = DA_GB_bd_st_locked
+		trigger = { NOT = { DA_GB_wsel_rigged2 = yes } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_MF_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 1 } check_variable = { which = DA_GB_bc_MF_b value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_TV_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 2 } check_variable = { which = DA_GB_bc_TV_b value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_AC_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 3 } check_variable = { which = DA_GB_bc_AC_b value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_DW_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 4 } check_variable = { which = DA_GB_bc_DW_b value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_SH_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 5 } check_variable = { which = DA_GB_bc_SH_b value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_DL_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 6 } check_variable = { which = DA_GB_bc_DL_b value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_RW_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 7 } check_variable = { which = DA_GB_bc_RW_b value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_rail
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 7 } NOT = { any_owned_province = { DA_GB_rail_province = yes } } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_EW_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 8 } check_variable = { which = DA_GB_bc_EW_b value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_ES_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 9 } check_variable = { which = DA_GB_bc_ES_b value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_war
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 9 } NOT = { DA_GB_bd_war_ok = yes } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_FF_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 10 } check_variable = { which = DA_GB_bc_FF_b value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_OT_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 11 } check_variable = { which = DA_GB_bc_OT_b value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_BG_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 12 } check_variable = { which = DA_GB_bc_BG_b value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_ST_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 13 } check_variable = { which = DA_GB_bc_ST_b value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_SL_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 14 } check_variable = { which = DA_GB_bc_SL_b value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_MV_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 15 } check_variable = { which = DA_GB_bc_MV_b value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_st_HV_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 16 } check_variable = { which = DA_GB_bc_HV_b value = 1 } }
+	}
+	text = { localisation_key = DA_GB_bd_st_ready }
+}
+
+defined_text = {
+	name = DA_GB_GetBdTT_b
+	random = no
+	text = {
+		localisation_key = DA_GB_bd_tth_MF_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_TV_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 2 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_AC_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 3 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_DW_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 4 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_SH_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 5 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_DL_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 6 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_RW_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 7 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_EW_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 8 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_ES_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 9 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_FF_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 10 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_OT_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 11 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_BG_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 12 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_ST_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 13 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_SL_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 14 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_MV_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 15 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_tth_HV_b
+		trigger = { is_variable_equal = { which = DA_GB_wsel value = 16 } }
+	}
+	text = { localisation_key = DA_GB_log_0 }
+}
+
+defined_text = {
+	name = DA_GB_GetBdResult
+	random = no
+	text = {
+		localisation_key = DA_GB_bd_res_1
+		trigger = { is_variable_equal = { which = DA_GB_bd_res value = 1 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_res_2
+		trigger = { is_variable_equal = { which = DA_GB_bd_res value = 2 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_res_3
+		trigger = { is_variable_equal = { which = DA_GB_bd_res value = 3 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_res_4
+		trigger = { is_variable_equal = { which = DA_GB_bd_res value = 4 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_res_5
+		trigger = { is_variable_equal = { which = DA_GB_bd_res value = 5 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_res_6
+		trigger = { is_variable_equal = { which = DA_GB_bd_res value = 6 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_res_7
+		trigger = { is_variable_equal = { which = DA_GB_bd_res value = 7 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_res_11
+		trigger = { is_variable_equal = { which = DA_GB_bd_res value = 11 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_res_12
+		trigger = { is_variable_equal = { which = DA_GB_bd_res value = 12 } }
+	}
+	text = {
+		localisation_key = DA_GB_bd_res_13
+		trigger = { is_variable_equal = { which = DA_GB_bd_res value = 13 } }
+	}
+	text = { localisation_key = DA_GB_log_0 }
 }
 

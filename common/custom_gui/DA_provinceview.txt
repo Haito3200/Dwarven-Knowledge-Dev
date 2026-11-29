@@ -1029,6 +1029,8 @@ custom_button = { #Button for the UI when building UI is closed
 
 ##############################################################################################################################################################################
 ### PROVINCE UI hostile targeting
+# DA_AB (doc 146): the works abroad (Concord of the Remnant, Guide the Elves, a Gommo branch, a Gommo licence) stand in the
+# second column of this panel, from build_abroad_buttons.py; in an ally's province the panel shows only for them.
 ##############################################################################################################################################################################
 # to add a button here you need to add a new one in the appropriate slot below the others
 # these behave like decisions
@@ -1037,13 +1039,13 @@ custom_button = { #Button for the UI when building UI is closed
 
 custom_window = {
 	name = DA_province_button_window_closed
-	potential = {
-		NOT = {
-			owned_by = from
-		}
-		owner = {
-			NOT = { alliance_with = from }
-			NOT = { vassal_of = from }
+	potential = {	# DA_AB (doc 146): enemies and neutrals; an ally only for a work abroad; never our subjects
+		NOT = { is_empty = yes }
+		NOT = { owned_by = FROM }
+		owner = { NOT = { is_subject_of = FROM } }	# Anbennar's own province buttons stand here for our subjects
+		OR = {
+			owner = { NOT = { alliance_with = FROM } }
+			DA_abroad_buttons_shown = yes	# DA_abroad_triggers.txt
 		}
 	}
 }
@@ -1061,6 +1063,7 @@ custom_button = { #Button for the UI when targeting enemy provinces
 	potential = {	# doc 116: only provinces of other countries; the trigger tests the owner's spy network
 		NOT = { is_empty = yes }
 		NOT = { owned_by = FROM }
+		owner = { NOT = { alliance_with = FROM } }	# DA_AB (doc 146): not an ally's province
 	}
 	trigger = {
 		from = {
@@ -1087,8 +1090,9 @@ custom_button = { #Button for the UI when targeting enemy provinces
 custom_button = { #Button for the UI when targeting enemy provinces
 	name = DA_province_menu_button_earth_shatterer
 	tooltip = DA_province_menu_button_earth_shatterer
-	potential = {
-		always = yes
+	potential = {	# DA_AB (doc 146): not an ally's province (the panel shows there for the works abroad)
+		NOT = { is_empty = yes }
+		owner = { NOT = { alliance_with = FROM } }
 	}
 	trigger = {
 		from = {

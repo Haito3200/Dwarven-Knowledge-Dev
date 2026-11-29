@@ -43,7 +43,7 @@ custom_button = {
 	name = DA_GB_bw_tab_won
 	tooltip = DA_GB_bw_tab_won_tt
 	potential = { always = yes }
-	frame = { number = 2 trigger = { is_variable_equal = { which = DA_GB_page value = 2 } NOT = { has_country_flag = DA_GB_guide } } }
+	frame = { number = 2 trigger = { OR = { is_variable_equal = { which = DA_GB_page value = 2 } is_variable_equal = { which = DA_GB_page value = 4 } } NOT = { has_country_flag = DA_GB_guide } } }
 	frame = { number = 1 trigger = { always = yes } }
 	trigger = {
 		always = yes
@@ -370,6 +370,69 @@ custom_button = {
 		DA_GB_build_lab_5 = yes
 	}
 }
+custom_icon = {
+	name = DA_GB_bw_chk_6
+	potential = { is_variable_equal = { which = DA_GB_page value = 0 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_GB_lab value = 6 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_GB_bw_lv_6
+	potential = { is_variable_equal = { which = DA_GB_page value = 0 } }
+}
+custom_button = {
+	name = DA_GB_bw_build_lab_6
+	tooltip = DA_GB_bw_build_lab_6_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 0 } is_variable_equal = { which = DA_GB_lab value = 5 } }
+	trigger = {
+		DA_GB_can_lab_6 = yes
+	}
+	effect = {
+		DA_GB_build_lab_6 = yes
+	}
+}
+custom_icon = {
+	name = DA_GB_bw_chk_7
+	potential = { is_variable_equal = { which = DA_GB_page value = 0 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_GB_lab value = 7 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_GB_bw_lv_7
+	potential = { is_variable_equal = { which = DA_GB_page value = 0 } }
+}
+custom_button = {
+	name = DA_GB_bw_build_lab_7
+	tooltip = DA_GB_bw_build_lab_7_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 0 } is_variable_equal = { which = DA_GB_lab value = 6 } }
+	trigger = {
+		DA_GB_can_lab_7 = yes
+	}
+	effect = {
+		DA_GB_build_lab_7 = yes
+	}
+}
+custom_icon = {
+	name = DA_GB_bw_chk_8
+	potential = { is_variable_equal = { which = DA_GB_page value = 0 } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_GB_lab value = 8 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_GB_bw_lv_8
+	potential = { is_variable_equal = { which = DA_GB_page value = 0 } }
+}
+custom_button = {
+	name = DA_GB_bw_build_lab_8
+	tooltip = DA_GB_bw_build_lab_8_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 0 } is_variable_equal = { which = DA_GB_lab value = 7 } }
+	trigger = {
+		DA_GB_can_lab_8 = yes
+	}
+	effect = {
+		DA_GB_build_lab_8 = yes
+	}
+}
 custom_text_box = {
 	name = DA_GB_bw_works_head
 	potential = { is_variable_equal = { which = DA_GB_page value = 0 } }
@@ -385,6 +448,19 @@ custom_button = {
 		DA_GB_test_fire = yes
 	}
 }
+custom_button = {
+	name = DA_GB_bw_auto_tf
+	tooltip = DA_GB_bw_auto_tf_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 0 } }
+	frame = { number = 2 trigger = { has_country_flag = DA_GB_auto.testfire } }
+	frame = { number = 1 trigger = { always = yes } }
+	trigger = {
+		always = yes
+	}
+	effect = {
+		DA_GB_auto_toggle = { g = testfire }
+	}
+}
 custom_text_box = {
 	name = DA_GB_bw_tf_info
 	potential = { is_variable_equal = { which = DA_GB_page value = 0 } }
@@ -398,6 +474,19 @@ custom_button = {
 	}
 	effect = {
 		DA_GB_rent_gnome = yes
+	}
+}
+custom_button = {
+	name = DA_GB_bw_auto_gn
+	tooltip = DA_GB_bw_auto_gn_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 0 } }
+	frame = { number = 2 trigger = { has_country_flag = DA_GB_auto.gnome } }
+	frame = { number = 1 trigger = { always = yes } }
+	trigger = {
+		always = yes
+	}
+	effect = {
+		DA_GB_auto_toggle = { g = gnome }
 	}
 }
 custom_text_box = {
@@ -1550,7 +1639,7 @@ custom_button = {
 		always = yes
 	}
 	effect = {
-		hidden_effect = { set_variable = { which = DA_GB_wsel value = 1 } }
+		hidden_effect = { if = { limit = { is_variable_equal = { which = DA_GB_wsel value = 1 } DA_GB_w_rigged.MF = yes } set_variable = { which = DA_GB_page value = 4 } } set_variable = { which = DA_GB_wsel value = 1 } }
 	}
 }
 custom_icon = {
@@ -1577,6 +1666,17 @@ custom_text_box = {
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
 }
 custom_button = {
+	name = DA_GB_bw_wlev_1
+	tooltip = DA_GB_bw_wlev_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 2 } DA_GB_w_rigged.MF = yes }
+	trigger = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = { set_variable = { which = DA_GB_wsel value = 1 } set_variable = { which = DA_GB_page value = 4 } }
+	}
+}
+custom_button = {
 	name = DA_GB_bw_w_2
 	tooltip = DA_GB_bw_w_2_tt
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
@@ -1589,7 +1689,7 @@ custom_button = {
 		always = yes
 	}
 	effect = {
-		hidden_effect = { set_variable = { which = DA_GB_wsel value = 2 } }
+		hidden_effect = { if = { limit = { is_variable_equal = { which = DA_GB_wsel value = 2 } DA_GB_w_rigged.TV = yes } set_variable = { which = DA_GB_page value = 4 } } set_variable = { which = DA_GB_wsel value = 2 } }
 	}
 }
 custom_icon = {
@@ -1616,6 +1716,17 @@ custom_text_box = {
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
 }
 custom_button = {
+	name = DA_GB_bw_wlev_2
+	tooltip = DA_GB_bw_wlev_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 2 } DA_GB_w_rigged.TV = yes }
+	trigger = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = { set_variable = { which = DA_GB_wsel value = 2 } set_variable = { which = DA_GB_page value = 4 } }
+	}
+}
+custom_button = {
 	name = DA_GB_bw_w_3
 	tooltip = DA_GB_bw_w_3_tt
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
@@ -1628,7 +1739,7 @@ custom_button = {
 		always = yes
 	}
 	effect = {
-		hidden_effect = { set_variable = { which = DA_GB_wsel value = 3 } }
+		hidden_effect = { if = { limit = { is_variable_equal = { which = DA_GB_wsel value = 3 } DA_GB_w_rigged.AC = yes } set_variable = { which = DA_GB_page value = 4 } } set_variable = { which = DA_GB_wsel value = 3 } }
 	}
 }
 custom_icon = {
@@ -1655,6 +1766,17 @@ custom_text_box = {
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
 }
 custom_button = {
+	name = DA_GB_bw_wlev_3
+	tooltip = DA_GB_bw_wlev_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 2 } DA_GB_w_rigged.AC = yes }
+	trigger = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = { set_variable = { which = DA_GB_wsel value = 3 } set_variable = { which = DA_GB_page value = 4 } }
+	}
+}
+custom_button = {
 	name = DA_GB_bw_w_4
 	tooltip = DA_GB_bw_w_4_tt
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
@@ -1667,7 +1789,7 @@ custom_button = {
 		always = yes
 	}
 	effect = {
-		hidden_effect = { set_variable = { which = DA_GB_wsel value = 4 } }
+		hidden_effect = { if = { limit = { is_variable_equal = { which = DA_GB_wsel value = 4 } DA_GB_w_rigged.DW = yes } set_variable = { which = DA_GB_page value = 4 } } set_variable = { which = DA_GB_wsel value = 4 } }
 	}
 }
 custom_icon = {
@@ -1694,6 +1816,17 @@ custom_text_box = {
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
 }
 custom_button = {
+	name = DA_GB_bw_wlev_4
+	tooltip = DA_GB_bw_wlev_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 2 } DA_GB_w_rigged.DW = yes }
+	trigger = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = { set_variable = { which = DA_GB_wsel value = 4 } set_variable = { which = DA_GB_page value = 4 } }
+	}
+}
+custom_button = {
 	name = DA_GB_bw_w_5
 	tooltip = DA_GB_bw_w_5_tt
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
@@ -1706,7 +1839,7 @@ custom_button = {
 		always = yes
 	}
 	effect = {
-		hidden_effect = { set_variable = { which = DA_GB_wsel value = 5 } }
+		hidden_effect = { if = { limit = { is_variable_equal = { which = DA_GB_wsel value = 5 } DA_GB_w_rigged.SH = yes } set_variable = { which = DA_GB_page value = 4 } } set_variable = { which = DA_GB_wsel value = 5 } }
 	}
 }
 custom_icon = {
@@ -1733,6 +1866,17 @@ custom_text_box = {
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
 }
 custom_button = {
+	name = DA_GB_bw_wlev_5
+	tooltip = DA_GB_bw_wlev_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 2 } DA_GB_w_rigged.SH = yes }
+	trigger = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = { set_variable = { which = DA_GB_wsel value = 5 } set_variable = { which = DA_GB_page value = 4 } }
+	}
+}
+custom_button = {
 	name = DA_GB_bw_w_6
 	tooltip = DA_GB_bw_w_6_tt
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
@@ -1745,7 +1889,7 @@ custom_button = {
 		always = yes
 	}
 	effect = {
-		hidden_effect = { set_variable = { which = DA_GB_wsel value = 6 } }
+		hidden_effect = { if = { limit = { is_variable_equal = { which = DA_GB_wsel value = 6 } DA_GB_w_rigged.DL = yes } set_variable = { which = DA_GB_page value = 4 } } set_variable = { which = DA_GB_wsel value = 6 } }
 	}
 }
 custom_icon = {
@@ -1772,6 +1916,17 @@ custom_text_box = {
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
 }
 custom_button = {
+	name = DA_GB_bw_wlev_6
+	tooltip = DA_GB_bw_wlev_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 2 } DA_GB_w_rigged.DL = yes }
+	trigger = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = { set_variable = { which = DA_GB_wsel value = 6 } set_variable = { which = DA_GB_page value = 4 } }
+	}
+}
+custom_button = {
 	name = DA_GB_bw_w_7
 	tooltip = DA_GB_bw_w_7_tt
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
@@ -1784,7 +1939,7 @@ custom_button = {
 		always = yes
 	}
 	effect = {
-		hidden_effect = { set_variable = { which = DA_GB_wsel value = 7 } }
+		hidden_effect = { if = { limit = { is_variable_equal = { which = DA_GB_wsel value = 7 } DA_GB_w_rigged.RW = yes } set_variable = { which = DA_GB_page value = 4 } } set_variable = { which = DA_GB_wsel value = 7 } }
 	}
 }
 custom_icon = {
@@ -1811,6 +1966,17 @@ custom_text_box = {
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
 }
 custom_button = {
+	name = DA_GB_bw_wlev_7
+	tooltip = DA_GB_bw_wlev_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 2 } DA_GB_w_rigged.RW = yes }
+	trigger = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = { set_variable = { which = DA_GB_wsel value = 7 } set_variable = { which = DA_GB_page value = 4 } }
+	}
+}
+custom_button = {
 	name = DA_GB_bw_w_8
 	tooltip = DA_GB_bw_w_8_tt
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
@@ -1823,7 +1989,7 @@ custom_button = {
 		always = yes
 	}
 	effect = {
-		hidden_effect = { set_variable = { which = DA_GB_wsel value = 8 } }
+		hidden_effect = { if = { limit = { is_variable_equal = { which = DA_GB_wsel value = 8 } DA_GB_w_rigged.EW = yes } set_variable = { which = DA_GB_page value = 4 } } set_variable = { which = DA_GB_wsel value = 8 } }
 	}
 }
 custom_icon = {
@@ -1850,6 +2016,17 @@ custom_text_box = {
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
 }
 custom_button = {
+	name = DA_GB_bw_wlev_8
+	tooltip = DA_GB_bw_wlev_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 2 } DA_GB_w_rigged.EW = yes }
+	trigger = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = { set_variable = { which = DA_GB_wsel value = 8 } set_variable = { which = DA_GB_page value = 4 } }
+	}
+}
+custom_button = {
 	name = DA_GB_bw_w_9
 	tooltip = DA_GB_bw_w_9_tt
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
@@ -1862,7 +2039,7 @@ custom_button = {
 		always = yes
 	}
 	effect = {
-		hidden_effect = { set_variable = { which = DA_GB_wsel value = 9 } }
+		hidden_effect = { if = { limit = { is_variable_equal = { which = DA_GB_wsel value = 9 } DA_GB_w_rigged.ES = yes } set_variable = { which = DA_GB_page value = 4 } } set_variable = { which = DA_GB_wsel value = 9 } }
 	}
 }
 custom_icon = {
@@ -1889,6 +2066,17 @@ custom_text_box = {
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
 }
 custom_button = {
+	name = DA_GB_bw_wlev_9
+	tooltip = DA_GB_bw_wlev_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 2 } DA_GB_w_rigged.ES = yes }
+	trigger = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = { set_variable = { which = DA_GB_wsel value = 9 } set_variable = { which = DA_GB_page value = 4 } }
+	}
+}
+custom_button = {
 	name = DA_GB_bw_w_10
 	tooltip = DA_GB_bw_w_10_tt
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
@@ -1901,7 +2089,7 @@ custom_button = {
 		always = yes
 	}
 	effect = {
-		hidden_effect = { set_variable = { which = DA_GB_wsel value = 10 } }
+		hidden_effect = { if = { limit = { is_variable_equal = { which = DA_GB_wsel value = 10 } DA_GB_w_rigged.FF = yes } set_variable = { which = DA_GB_page value = 4 } } set_variable = { which = DA_GB_wsel value = 10 } }
 	}
 }
 custom_icon = {
@@ -1928,6 +2116,17 @@ custom_text_box = {
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
 }
 custom_button = {
+	name = DA_GB_bw_wlev_10
+	tooltip = DA_GB_bw_wlev_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 2 } DA_GB_w_rigged.FF = yes }
+	trigger = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = { set_variable = { which = DA_GB_wsel value = 10 } set_variable = { which = DA_GB_page value = 4 } }
+	}
+}
+custom_button = {
 	name = DA_GB_bw_w_11
 	tooltip = DA_GB_bw_w_11_tt
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
@@ -1940,7 +2139,7 @@ custom_button = {
 		always = yes
 	}
 	effect = {
-		hidden_effect = { set_variable = { which = DA_GB_wsel value = 11 } }
+		hidden_effect = { if = { limit = { is_variable_equal = { which = DA_GB_wsel value = 11 } DA_GB_w_rigged.OT = yes } set_variable = { which = DA_GB_page value = 4 } } set_variable = { which = DA_GB_wsel value = 11 } }
 	}
 }
 custom_icon = {
@@ -1967,6 +2166,17 @@ custom_text_box = {
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
 }
 custom_button = {
+	name = DA_GB_bw_wlev_11
+	tooltip = DA_GB_bw_wlev_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 2 } DA_GB_w_rigged.OT = yes }
+	trigger = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = { set_variable = { which = DA_GB_wsel value = 11 } set_variable = { which = DA_GB_page value = 4 } }
+	}
+}
+custom_button = {
 	name = DA_GB_bw_w_12
 	tooltip = DA_GB_bw_w_12_tt
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
@@ -1979,7 +2189,7 @@ custom_button = {
 		always = yes
 	}
 	effect = {
-		hidden_effect = { set_variable = { which = DA_GB_wsel value = 12 } }
+		hidden_effect = { if = { limit = { is_variable_equal = { which = DA_GB_wsel value = 12 } DA_GB_w_rigged.BG = yes } set_variable = { which = DA_GB_page value = 4 } } set_variable = { which = DA_GB_wsel value = 12 } }
 	}
 }
 custom_icon = {
@@ -2006,6 +2216,17 @@ custom_text_box = {
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
 }
 custom_button = {
+	name = DA_GB_bw_wlev_12
+	tooltip = DA_GB_bw_wlev_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 2 } DA_GB_w_rigged.BG = yes }
+	trigger = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = { set_variable = { which = DA_GB_wsel value = 12 } set_variable = { which = DA_GB_page value = 4 } }
+	}
+}
+custom_button = {
 	name = DA_GB_bw_w_13
 	tooltip = DA_GB_bw_w_13_tt
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
@@ -2018,7 +2239,7 @@ custom_button = {
 		always = yes
 	}
 	effect = {
-		hidden_effect = { set_variable = { which = DA_GB_wsel value = 13 } }
+		hidden_effect = { if = { limit = { is_variable_equal = { which = DA_GB_wsel value = 13 } DA_GB_w_rigged.ST = yes } set_variable = { which = DA_GB_page value = 4 } } set_variable = { which = DA_GB_wsel value = 13 } }
 	}
 }
 custom_icon = {
@@ -2045,6 +2266,17 @@ custom_text_box = {
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
 }
 custom_button = {
+	name = DA_GB_bw_wlev_13
+	tooltip = DA_GB_bw_wlev_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 2 } DA_GB_w_rigged.ST = yes }
+	trigger = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = { set_variable = { which = DA_GB_wsel value = 13 } set_variable = { which = DA_GB_page value = 4 } }
+	}
+}
+custom_button = {
 	name = DA_GB_bw_w_14
 	tooltip = DA_GB_bw_w_14_tt
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
@@ -2057,7 +2289,7 @@ custom_button = {
 		always = yes
 	}
 	effect = {
-		hidden_effect = { set_variable = { which = DA_GB_wsel value = 14 } }
+		hidden_effect = { if = { limit = { is_variable_equal = { which = DA_GB_wsel value = 14 } DA_GB_w_rigged.SL = yes } set_variable = { which = DA_GB_page value = 4 } } set_variable = { which = DA_GB_wsel value = 14 } }
 	}
 }
 custom_icon = {
@@ -2084,6 +2316,17 @@ custom_text_box = {
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
 }
 custom_button = {
+	name = DA_GB_bw_wlev_14
+	tooltip = DA_GB_bw_wlev_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 2 } DA_GB_w_rigged.SL = yes }
+	trigger = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = { set_variable = { which = DA_GB_wsel value = 14 } set_variable = { which = DA_GB_page value = 4 } }
+	}
+}
+custom_button = {
 	name = DA_GB_bw_w_15
 	tooltip = DA_GB_bw_w_15_tt
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
@@ -2096,7 +2339,7 @@ custom_button = {
 		always = yes
 	}
 	effect = {
-		hidden_effect = { set_variable = { which = DA_GB_wsel value = 15 } }
+		hidden_effect = { if = { limit = { is_variable_equal = { which = DA_GB_wsel value = 15 } DA_GB_w_rigged.MV = yes } set_variable = { which = DA_GB_page value = 4 } } set_variable = { which = DA_GB_wsel value = 15 } }
 	}
 }
 custom_icon = {
@@ -2123,6 +2366,17 @@ custom_text_box = {
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
 }
 custom_button = {
+	name = DA_GB_bw_wlev_15
+	tooltip = DA_GB_bw_wlev_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 2 } DA_GB_w_rigged.MV = yes }
+	trigger = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = { set_variable = { which = DA_GB_wsel value = 15 } set_variable = { which = DA_GB_page value = 4 } }
+	}
+}
+custom_button = {
 	name = DA_GB_bw_w_16
 	tooltip = DA_GB_bw_w_16_tt
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
@@ -2135,7 +2389,7 @@ custom_button = {
 		always = yes
 	}
 	effect = {
-		hidden_effect = { set_variable = { which = DA_GB_wsel value = 16 } }
+		hidden_effect = { if = { limit = { is_variable_equal = { which = DA_GB_wsel value = 16 } DA_GB_w_rigged.HV = yes } set_variable = { which = DA_GB_page value = 4 } } set_variable = { which = DA_GB_wsel value = 16 } }
 	}
 }
 custom_icon = {
@@ -2161,13 +2415,24 @@ custom_text_box = {
 	name = DA_GB_bw_wn_16
 	potential = { is_variable_equal = { which = DA_GB_page value = 2 } }
 }
+custom_button = {
+	name = DA_GB_bw_wlev_16
+	tooltip = DA_GB_bw_wlev_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 2 } DA_GB_w_rigged.HV = yes }
+	trigger = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = { set_variable = { which = DA_GB_wsel value = 16 } set_variable = { which = DA_GB_page value = 4 } }
+	}
+}
 custom_text_box = {
 	name = DA_GB_bw_r_won
-	potential = { is_variable_equal = { which = DA_GB_page value = 2 } NOT = { has_country_flag = DA_GB_guide } }
+	potential = { OR = { is_variable_equal = { which = DA_GB_page value = 2 } is_variable_equal = { which = DA_GB_page value = 4 } } NOT = { has_country_flag = DA_GB_guide } }
 }
 custom_icon = {
 	name = DA_GB_bw_wdial
-	potential = { is_variable_equal = { which = DA_GB_page value = 2 } NOT = { has_country_flag = DA_GB_guide } DA_GB_wsel_rigged = yes }
+	potential = { OR = { is_variable_equal = { which = DA_GB_page value = 2 } is_variable_equal = { which = DA_GB_page value = 4 } } NOT = { has_country_flag = DA_GB_guide } DA_GB_wsel_rigged = yes }
 	frame = { number = 11 trigger = { OR = { AND = { is_variable_equal = { which = DA_GB_wsel value = 1 } check_variable = { which = DA_GB_wp_MF value = 100 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 2 } check_variable = { which = DA_GB_wp_TV value = 100 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 3 } check_variable = { which = DA_GB_wp_AC value = 100 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 4 } check_variable = { which = DA_GB_wp_DW value = 100 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 5 } check_variable = { which = DA_GB_wp_SH value = 100 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 6 } check_variable = { which = DA_GB_wp_DL value = 100 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 7 } check_variable = { which = DA_GB_wp_RW value = 100 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 8 } check_variable = { which = DA_GB_wp_EW value = 100 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 9 } check_variable = { which = DA_GB_wp_ES value = 100 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 10 } check_variable = { which = DA_GB_wp_FF value = 100 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 11 } check_variable = { which = DA_GB_wp_OT value = 100 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 12 } check_variable = { which = DA_GB_wp_BG value = 100 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 13 } check_variable = { which = DA_GB_wp_ST value = 100 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 14 } check_variable = { which = DA_GB_wp_SL value = 100 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 15 } check_variable = { which = DA_GB_wp_MV value = 100 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 16 } check_variable = { which = DA_GB_wp_HV value = 100 } } } } }
 	frame = { number = 10 trigger = { OR = { AND = { is_variable_equal = { which = DA_GB_wsel value = 1 } check_variable = { which = DA_GB_wp_MF value = 90 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 2 } check_variable = { which = DA_GB_wp_TV value = 90 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 3 } check_variable = { which = DA_GB_wp_AC value = 90 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 4 } check_variable = { which = DA_GB_wp_DW value = 90 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 5 } check_variable = { which = DA_GB_wp_SH value = 90 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 6 } check_variable = { which = DA_GB_wp_DL value = 90 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 7 } check_variable = { which = DA_GB_wp_RW value = 90 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 8 } check_variable = { which = DA_GB_wp_EW value = 90 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 9 } check_variable = { which = DA_GB_wp_ES value = 90 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 10 } check_variable = { which = DA_GB_wp_FF value = 90 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 11 } check_variable = { which = DA_GB_wp_OT value = 90 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 12 } check_variable = { which = DA_GB_wp_BG value = 90 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 13 } check_variable = { which = DA_GB_wp_ST value = 90 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 14 } check_variable = { which = DA_GB_wp_SL value = 90 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 15 } check_variable = { which = DA_GB_wp_MV value = 90 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 16 } check_variable = { which = DA_GB_wp_HV value = 90 } } } } }
 	frame = { number = 9 trigger = { OR = { AND = { is_variable_equal = { which = DA_GB_wsel value = 1 } check_variable = { which = DA_GB_wp_MF value = 80 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 2 } check_variable = { which = DA_GB_wp_TV value = 80 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 3 } check_variable = { which = DA_GB_wp_AC value = 80 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 4 } check_variable = { which = DA_GB_wp_DW value = 80 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 5 } check_variable = { which = DA_GB_wp_SH value = 80 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 6 } check_variable = { which = DA_GB_wp_DL value = 80 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 7 } check_variable = { which = DA_GB_wp_RW value = 80 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 8 } check_variable = { which = DA_GB_wp_EW value = 80 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 9 } check_variable = { which = DA_GB_wp_ES value = 80 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 10 } check_variable = { which = DA_GB_wp_FF value = 80 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 11 } check_variable = { which = DA_GB_wp_OT value = 80 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 12 } check_variable = { which = DA_GB_wp_BG value = 80 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 13 } check_variable = { which = DA_GB_wp_ST value = 80 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 14 } check_variable = { which = DA_GB_wp_SL value = 80 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 15 } check_variable = { which = DA_GB_wp_MV value = 80 } } AND = { is_variable_equal = { which = DA_GB_wsel value = 16 } check_variable = { which = DA_GB_wp_HV value = 80 } } } } }
@@ -2182,12 +2447,12 @@ custom_icon = {
 }
 custom_text_box = {
 	name = DA_GB_bw_r_wpressure
-	potential = { is_variable_equal = { which = DA_GB_page value = 2 } NOT = { has_country_flag = DA_GB_guide } DA_GB_wsel_rigged = yes }
+	potential = { OR = { is_variable_equal = { which = DA_GB_page value = 2 } is_variable_equal = { which = DA_GB_page value = 4 } } NOT = { has_country_flag = DA_GB_guide } DA_GB_wsel_rigged = yes }
 }
 custom_button = {
 	name = DA_GB_bw_b_rig1
 	tooltip = DA_GB_bw_b_rig1_tt
-	potential = { is_variable_equal = { which = DA_GB_page value = 2 } NOT = { has_country_flag = DA_GB_guide } DA_GB_wsel_ours = yes NOT = { DA_GB_wsel_rigging = yes } NOT = { DA_GB_wsel_tier1 = yes } }
+	potential = { OR = { is_variable_equal = { which = DA_GB_page value = 2 } is_variable_equal = { which = DA_GB_page value = 4 } } NOT = { has_country_flag = DA_GB_guide } DA_GB_wsel_ours = yes NOT = { DA_GB_wsel_rigging = yes } NOT = { DA_GB_wsel_tier1 = yes } }
 	trigger = {
 		DA_GB_wsel_can_rig1 = yes
 	}
@@ -2198,7 +2463,7 @@ custom_button = {
 custom_button = {
 	name = DA_GB_bw_b_rig2
 	tooltip = DA_GB_bw_b_rig2_tt
-	potential = { is_variable_equal = { which = DA_GB_page value = 2 } NOT = { has_country_flag = DA_GB_guide } DA_GB_wsel_ours = yes NOT = { DA_GB_wsel_rigging = yes } DA_GB_wsel_tier1 = yes NOT = { DA_GB_wsel_tier2 = yes } }
+	potential = { OR = { is_variable_equal = { which = DA_GB_page value = 2 } is_variable_equal = { which = DA_GB_page value = 4 } } NOT = { has_country_flag = DA_GB_guide } DA_GB_wsel_ours = yes NOT = { DA_GB_wsel_rigging = yes } DA_GB_wsel_tier1 = yes NOT = { DA_GB_wsel_tier2 = yes } }
 	trigger = {
 		DA_GB_wsel_can_rig2 = yes
 	}
@@ -2209,7 +2474,7 @@ custom_button = {
 custom_button = {
 	name = DA_GB_bw_b_wvent
 	tooltip = DA_GB_bw_b_vent_tt
-	potential = { is_variable_equal = { which = DA_GB_page value = 2 } NOT = { has_country_flag = DA_GB_guide } DA_GB_wsel_rigged = yes }
+	potential = { OR = { is_variable_equal = { which = DA_GB_page value = 2 } is_variable_equal = { which = DA_GB_page value = 4 } } NOT = { has_country_flag = DA_GB_guide } DA_GB_wsel_rigged = yes }
 	trigger = {
 		DA_GB_wsel_can_vent = yes
 	}
@@ -2219,12 +2484,12 @@ custom_button = {
 }
 custom_text_box = {
 	name = DA_GB_bw_wvalve_label
-	potential = { is_variable_equal = { which = DA_GB_page value = 2 } NOT = { has_country_flag = DA_GB_guide } DA_GB_wsel_rigged = yes }
+	potential = { OR = { is_variable_equal = { which = DA_GB_page value = 2 } is_variable_equal = { which = DA_GB_page value = 4 } } NOT = { has_country_flag = DA_GB_guide } DA_GB_wsel_rigged = yes }
 }
 custom_button = {
 	name = DA_GB_bw_b_wvc
 	tooltip = DA_GB_bw_b_vc_tt
-	potential = { is_variable_equal = { which = DA_GB_page value = 2 } NOT = { has_country_flag = DA_GB_guide } DA_GB_wsel_rigged = yes }
+	potential = { OR = { is_variable_equal = { which = DA_GB_page value = 2 } is_variable_equal = { which = DA_GB_page value = 4 } } NOT = { has_country_flag = DA_GB_guide } DA_GB_wsel_rigged = yes }
 	frame = { number = 2 trigger = { DA_GB_wsel_valve_wvc = yes } }
 	frame = { number = 1 trigger = { always = yes } }
 	trigger = {
@@ -2237,7 +2502,7 @@ custom_button = {
 custom_button = {
 	name = DA_GB_bw_b_wvh
 	tooltip = DA_GB_bw_b_vh_tt
-	potential = { is_variable_equal = { which = DA_GB_page value = 2 } NOT = { has_country_flag = DA_GB_guide } DA_GB_wsel_rigged = yes }
+	potential = { OR = { is_variable_equal = { which = DA_GB_page value = 2 } is_variable_equal = { which = DA_GB_page value = 4 } } NOT = { has_country_flag = DA_GB_guide } DA_GB_wsel_rigged = yes }
 	frame = { number = 2 trigger = { DA_GB_wsel_valve_wvh = yes } }
 	frame = { number = 1 trigger = { always = yes } }
 	trigger = {
@@ -2250,7 +2515,7 @@ custom_button = {
 custom_button = {
 	name = DA_GB_bw_b_wvoff
 	tooltip = DA_GB_bw_b_voff_tt
-	potential = { is_variable_equal = { which = DA_GB_page value = 2 } NOT = { has_country_flag = DA_GB_guide } DA_GB_wsel_rigged = yes }
+	potential = { OR = { is_variable_equal = { which = DA_GB_page value = 2 } is_variable_equal = { which = DA_GB_page value = 4 } } NOT = { has_country_flag = DA_GB_guide } DA_GB_wsel_rigged = yes }
 	frame = { number = 2 trigger = { NOT = { DA_GB_wsel_valve_wvc = yes } NOT = { DA_GB_wsel_valve_wvh = yes } } }
 	frame = { number = 1 trigger = { always = yes } }
 	trigger = {
@@ -2259,6 +2524,179 @@ custom_button = {
 	effect = {
 		DA_GB_wsel_set_valve_wvoff = yes
 	}
+}
+custom_text_box = {
+	name = DA_GB_bw_bd_title
+	potential = { is_variable_equal = { which = DA_GB_page value = 4 } DA_GB_wsel_rigged = yes }
+}
+custom_text_box = {
+	name = DA_GB_bw_bd_sub
+	potential = { is_variable_equal = { which = DA_GB_page value = 4 } DA_GB_wsel_rigged = yes }
+}
+custom_button = {
+	name = DA_GB_bw_bd_back
+	tooltip = DA_GB_bw_bd_back_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 4 } }
+	trigger = {
+		always = yes
+	}
+	effect = {
+		hidden_effect = { set_variable = { which = DA_GB_page value = 2 } }
+	}
+}
+custom_text_box = {
+	name = DA_GB_bw_bd_none
+	potential = { is_variable_equal = { which = DA_GB_page value = 4 } NOT = { DA_GB_wsel_rigged = yes } }
+}
+custom_button = {
+	name = DA_GB_bw_bd_l
+	tooltip = DA_GB_bw_bd_l_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 4 } DA_GB_wsel_rigged = yes }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_GB_wsel value = 1 } check_variable = { which = DA_GB_bc_MF_l value = 1 } } }
+	frame = { number = 1 trigger = { is_variable_equal = { which = DA_GB_wsel value = 1 } } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_GB_wsel value = 2 } check_variable = { which = DA_GB_bc_TV_l value = 1 } } }
+	frame = { number = 1 trigger = { is_variable_equal = { which = DA_GB_wsel value = 2 } } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_GB_wsel value = 3 } check_variable = { which = DA_GB_bc_AC_l value = 1 } } }
+	frame = { number = 1 trigger = { is_variable_equal = { which = DA_GB_wsel value = 3 } } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_GB_wsel value = 4 } check_variable = { which = DA_GB_bc_DW_l value = 1 } } }
+	frame = { number = 1 trigger = { is_variable_equal = { which = DA_GB_wsel value = 4 } } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_GB_wsel value = 5 } check_variable = { which = DA_GB_bc_SH_l value = 1 } } }
+	frame = { number = 1 trigger = { is_variable_equal = { which = DA_GB_wsel value = 5 } } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_GB_wsel value = 6 } check_variable = { which = DA_GB_bc_DL_l value = 1 } } }
+	frame = { number = 1 trigger = { is_variable_equal = { which = DA_GB_wsel value = 6 } } }
+	frame = { number = 5 trigger = { is_variable_equal = { which = DA_GB_wsel value = 7 } check_variable = { which = DA_GB_bc_RW_l value = 1 } } }
+	frame = { number = 4 trigger = { is_variable_equal = { which = DA_GB_wsel value = 7 } } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_GB_wsel value = 8 } check_variable = { which = DA_GB_bc_EW_l value = 1 } } }
+	frame = { number = 1 trigger = { is_variable_equal = { which = DA_GB_wsel value = 8 } } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_GB_wsel value = 9 } check_variable = { which = DA_GB_bc_ES_l value = 1 } } }
+	frame = { number = 1 trigger = { is_variable_equal = { which = DA_GB_wsel value = 9 } } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_GB_wsel value = 10 } check_variable = { which = DA_GB_bc_FF_l value = 1 } } }
+	frame = { number = 1 trigger = { is_variable_equal = { which = DA_GB_wsel value = 10 } } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_GB_wsel value = 11 } check_variable = { which = DA_GB_bc_OT_l value = 1 } } }
+	frame = { number = 1 trigger = { is_variable_equal = { which = DA_GB_wsel value = 11 } } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_GB_wsel value = 12 } check_variable = { which = DA_GB_bc_BG_l value = 1 } } }
+	frame = { number = 1 trigger = { is_variable_equal = { which = DA_GB_wsel value = 12 } } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_GB_wsel value = 13 } check_variable = { which = DA_GB_bc_ST_l value = 1 } } }
+	frame = { number = 1 trigger = { is_variable_equal = { which = DA_GB_wsel value = 13 } } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_GB_wsel value = 14 } check_variable = { which = DA_GB_bc_SL_l value = 1 } } }
+	frame = { number = 1 trigger = { is_variable_equal = { which = DA_GB_wsel value = 14 } } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_GB_wsel value = 15 } check_variable = { which = DA_GB_bc_MV_l value = 1 } } }
+	frame = { number = 1 trigger = { is_variable_equal = { which = DA_GB_wsel value = 15 } } }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_GB_wsel value = 16 } check_variable = { which = DA_GB_bc_HV_l value = 1 } } }
+	frame = { number = 1 trigger = { is_variable_equal = { which = DA_GB_wsel value = 16 } } }
+	frame = { number = 1 trigger = { always = yes } }
+	trigger = {
+		DA_GB_wsel_can_press_l = yes
+	}
+	effect = {
+		DA_GB_wsel_press_l = yes
+	}
+}
+custom_icon = {
+	name = DA_GB_bw_bd_tier_l
+	potential = { is_variable_equal = { which = DA_GB_page value = 4 } DA_GB_wsel_rigged = yes }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_GB_bw_bd_name_l
+	potential = { is_variable_equal = { which = DA_GB_page value = 4 } DA_GB_wsel_rigged = yes }
+}
+custom_text_box = {
+	name = DA_GB_bw_bd_price_l
+	potential = { is_variable_equal = { which = DA_GB_page value = 4 } DA_GB_wsel_rigged = yes }
+}
+custom_text_box = {
+	name = DA_GB_bw_bd_text_l
+	potential = { is_variable_equal = { which = DA_GB_page value = 4 } DA_GB_wsel_rigged = yes }
+}
+custom_text_box = {
+	name = DA_GB_bw_bd_state_l
+	potential = { is_variable_equal = { which = DA_GB_page value = 4 } DA_GB_wsel_rigged = yes }
+}
+custom_button = {
+	name = DA_GB_bw_bd_b
+	tooltip = DA_GB_bw_bd_b_tt
+	potential = { is_variable_equal = { which = DA_GB_page value = 4 } DA_GB_wsel_rigged = yes }
+	frame = { number = 6 trigger = { is_variable_equal = { which = DA_GB_wsel value = 1 } NOT = { DA_GB_w_rig2.MF = yes } } }
+	frame = { number = 5 trigger = { is_variable_equal = { which = DA_GB_wsel value = 1 } check_variable = { which = DA_GB_bc_MF_b value = 1 } } }
+	frame = { number = 4 trigger = { is_variable_equal = { which = DA_GB_wsel value = 1 } } }
+	frame = { number = 12 trigger = { is_variable_equal = { which = DA_GB_wsel value = 2 } NOT = { DA_GB_w_rig2.TV = yes } } }
+	frame = { number = 11 trigger = { is_variable_equal = { which = DA_GB_wsel value = 2 } check_variable = { which = DA_GB_bc_TV_b value = 1 } } }
+	frame = { number = 10 trigger = { is_variable_equal = { which = DA_GB_wsel value = 2 } } }
+	frame = { number = 9 trigger = { is_variable_equal = { which = DA_GB_wsel value = 3 } NOT = { DA_GB_w_rig2.AC = yes } } }
+	frame = { number = 8 trigger = { is_variable_equal = { which = DA_GB_wsel value = 3 } check_variable = { which = DA_GB_bc_AC_b value = 1 } } }
+	frame = { number = 7 trigger = { is_variable_equal = { which = DA_GB_wsel value = 3 } } }
+	frame = { number = 6 trigger = { is_variable_equal = { which = DA_GB_wsel value = 4 } NOT = { DA_GB_w_rig2.DW = yes } } }
+	frame = { number = 5 trigger = { is_variable_equal = { which = DA_GB_wsel value = 4 } check_variable = { which = DA_GB_bc_DW_b value = 1 } } }
+	frame = { number = 4 trigger = { is_variable_equal = { which = DA_GB_wsel value = 4 } } }
+	frame = { number = 9 trigger = { is_variable_equal = { which = DA_GB_wsel value = 5 } NOT = { DA_GB_w_rig2.SH = yes } } }
+	frame = { number = 8 trigger = { is_variable_equal = { which = DA_GB_wsel value = 5 } check_variable = { which = DA_GB_bc_SH_b value = 1 } } }
+	frame = { number = 7 trigger = { is_variable_equal = { which = DA_GB_wsel value = 5 } } }
+	frame = { number = 12 trigger = { is_variable_equal = { which = DA_GB_wsel value = 6 } NOT = { DA_GB_w_rig2.DL = yes } } }
+	frame = { number = 11 trigger = { is_variable_equal = { which = DA_GB_wsel value = 6 } check_variable = { which = DA_GB_bc_DL_b value = 1 } } }
+	frame = { number = 10 trigger = { is_variable_equal = { which = DA_GB_wsel value = 6 } } }
+	frame = { number = 6 trigger = { is_variable_equal = { which = DA_GB_wsel value = 7 } NOT = { DA_GB_w_rig2.RW = yes } } }
+	frame = { number = 5 trigger = { is_variable_equal = { which = DA_GB_wsel value = 7 } check_variable = { which = DA_GB_bc_RW_b value = 1 } } }
+	frame = { number = 4 trigger = { is_variable_equal = { which = DA_GB_wsel value = 7 } } }
+	frame = { number = 6 trigger = { is_variable_equal = { which = DA_GB_wsel value = 8 } NOT = { DA_GB_w_rig2.EW = yes } } }
+	frame = { number = 5 trigger = { is_variable_equal = { which = DA_GB_wsel value = 8 } check_variable = { which = DA_GB_bc_EW_b value = 1 } } }
+	frame = { number = 4 trigger = { is_variable_equal = { which = DA_GB_wsel value = 8 } } }
+	frame = { number = 6 trigger = { is_variable_equal = { which = DA_GB_wsel value = 9 } NOT = { DA_GB_w_rig2.ES = yes } } }
+	frame = { number = 5 trigger = { is_variable_equal = { which = DA_GB_wsel value = 9 } check_variable = { which = DA_GB_bc_ES_b value = 1 } } }
+	frame = { number = 4 trigger = { is_variable_equal = { which = DA_GB_wsel value = 9 } } }
+	frame = { number = 12 trigger = { is_variable_equal = { which = DA_GB_wsel value = 10 } NOT = { DA_GB_w_rig2.FF = yes } } }
+	frame = { number = 11 trigger = { is_variable_equal = { which = DA_GB_wsel value = 10 } check_variable = { which = DA_GB_bc_FF_b value = 1 } } }
+	frame = { number = 10 trigger = { is_variable_equal = { which = DA_GB_wsel value = 10 } } }
+	frame = { number = 9 trigger = { is_variable_equal = { which = DA_GB_wsel value = 11 } NOT = { DA_GB_w_rig2.OT = yes } } }
+	frame = { number = 8 trigger = { is_variable_equal = { which = DA_GB_wsel value = 11 } check_variable = { which = DA_GB_bc_OT_b value = 1 } } }
+	frame = { number = 7 trigger = { is_variable_equal = { which = DA_GB_wsel value = 11 } } }
+	frame = { number = 9 trigger = { is_variable_equal = { which = DA_GB_wsel value = 12 } NOT = { DA_GB_w_rig2.BG = yes } } }
+	frame = { number = 8 trigger = { is_variable_equal = { which = DA_GB_wsel value = 12 } check_variable = { which = DA_GB_bc_BG_b value = 1 } } }
+	frame = { number = 7 trigger = { is_variable_equal = { which = DA_GB_wsel value = 12 } } }
+	frame = { number = 12 trigger = { is_variable_equal = { which = DA_GB_wsel value = 13 } NOT = { DA_GB_w_rig2.ST = yes } } }
+	frame = { number = 11 trigger = { is_variable_equal = { which = DA_GB_wsel value = 13 } check_variable = { which = DA_GB_bc_ST_b value = 1 } } }
+	frame = { number = 10 trigger = { is_variable_equal = { which = DA_GB_wsel value = 13 } } }
+	frame = { number = 6 trigger = { is_variable_equal = { which = DA_GB_wsel value = 14 } NOT = { DA_GB_w_rig2.SL = yes } } }
+	frame = { number = 5 trigger = { is_variable_equal = { which = DA_GB_wsel value = 14 } check_variable = { which = DA_GB_bc_SL_b value = 1 } } }
+	frame = { number = 4 trigger = { is_variable_equal = { which = DA_GB_wsel value = 14 } } }
+	frame = { number = 12 trigger = { is_variable_equal = { which = DA_GB_wsel value = 15 } NOT = { DA_GB_w_rig2.MV = yes } } }
+	frame = { number = 11 trigger = { is_variable_equal = { which = DA_GB_wsel value = 15 } check_variable = { which = DA_GB_bc_MV_b value = 1 } } }
+	frame = { number = 10 trigger = { is_variable_equal = { which = DA_GB_wsel value = 15 } } }
+	frame = { number = 6 trigger = { is_variable_equal = { which = DA_GB_wsel value = 16 } NOT = { DA_GB_w_rig2.HV = yes } } }
+	frame = { number = 5 trigger = { is_variable_equal = { which = DA_GB_wsel value = 16 } check_variable = { which = DA_GB_bc_HV_b value = 1 } } }
+	frame = { number = 4 trigger = { is_variable_equal = { which = DA_GB_wsel value = 16 } } }
+	frame = { number = 1 trigger = { always = yes } }
+	trigger = {
+		DA_GB_wsel_can_press_b = yes
+	}
+	effect = {
+		DA_GB_wsel_press_b = yes
+	}
+}
+custom_icon = {
+	name = DA_GB_bw_bd_tier_b
+	potential = { is_variable_equal = { which = DA_GB_page value = 4 } DA_GB_wsel_rigged = yes }
+	frame = { number = 2 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_GB_bw_bd_name_b
+	potential = { is_variable_equal = { which = DA_GB_page value = 4 } DA_GB_wsel_rigged = yes }
+}
+custom_text_box = {
+	name = DA_GB_bw_bd_price_b
+	potential = { is_variable_equal = { which = DA_GB_page value = 4 } DA_GB_wsel_rigged = yes }
+}
+custom_text_box = {
+	name = DA_GB_bw_bd_text_b
+	potential = { is_variable_equal = { which = DA_GB_page value = 4 } DA_GB_wsel_rigged = yes }
+}
+custom_text_box = {
+	name = DA_GB_bw_bd_state_b
+	potential = { is_variable_equal = { which = DA_GB_page value = 4 } DA_GB_wsel_rigged = yes }
+}
+custom_text_box = {
+	name = DA_GB_bw_bd_foot
+	potential = { is_variable_equal = { which = DA_GB_page value = 4 } DA_GB_wsel_rigged = yes }
 }
 custom_text_box = {
 	name = DA_GB_bw_corps_head
@@ -2362,25 +2800,16 @@ custom_button = {
 	potential = { is_variable_equal = { which = DA_GB_page value = 3 } }
 	trigger = {
 		custom_trigger_tooltip = {
-			tooltip = DA_HX_hall_can_send_tt
+			tooltip = DA_GB_bw_can_send_tt
+			any_owned_province = { OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } DA_HX_hall_corps_ready = yes }
+		}
+		custom_trigger_tooltip = {
+			tooltip = DA_HX_menu_closed_tt
 			NOT = { has_country_flag = DA_ADK_menu_in_use }
-			any_core_province = {
-				owned_by = root
-				DA_has_explorable_dig_level = yes
-				DA_HX_hall_affordable = yes
-			}
-		}
-		custom_trigger_tooltip = {
-			tooltip = DA_ADK_menu_CD_tt
-			NOT = { has_country_modifier = DA_ADK_menu_cooldown }
-		}
-		custom_trigger_tooltip = {
-			tooltip = DA_ADK_menu_Exp_in_progress_tt
-			NOT = { any_owned_province = { has_province_flag = DA_expedition_in_progress } }
 		}
 	}
 	effect = {
-		hidden_effect = { country_event = { id = DA_adk_hold_exploration_menu.1 } }
+		hidden_effect = { country_event = { id = DA_GB_event.70 } }
 	}
 }
 custom_text_box = {

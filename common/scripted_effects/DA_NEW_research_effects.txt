@@ -175,6 +175,10 @@ DA_reset_research = {
 	clr_country_flag = DA_research_flag.Universal_Law_Time_2
 	clr_country_flag = DA_research_flag.Universal_Law_Space
 	clr_country_flag = DA_research_flag.Universal_Law_Space_2
+	clr_country_flag = DA_research_flag.Universal_Law_Life_open	# DA_PQ (doc 140)
+	clr_country_flag = DA_research_flag.Universal_Law_Death_open
+	clr_country_flag = DA_research_flag.Universal_Law_Time_open
+	clr_country_flag = DA_research_flag.Universal_Law_Space_open
 	clr_country_flag = DA_research_flag.Dimensional_Eng
 	clr_country_flag = DA_research_flag.Dimensional_Eng_2
 	clr_country_flag = DA_research_flag.Airships
@@ -257,6 +261,7 @@ DA_monthly_research_tick = {
 		multiply_variable = { which = DA_research_speed_gain_var value = 100 }
 		round_variable = { which = DA_research_speed_gain_var value = 0 }
 		divide_variable = { which = DA_research_speed_gain_var value = 100 }
+		DA_ADA_apply = yes	# DA_ADA Average Development and Autonomy (apply_average_dev_autonomy_2026-11-28.py, doc 145)
 		DA_GB_push_research = yes	# DA_GB the push of a goblin country (build_goblin_boomworks.py)
 		change_variable = {
 			which = DA_research_progress
@@ -683,6 +688,26 @@ DA_research_gives_reward = {
 		limit = { has_country_flag = DA_research_flag.Universal_Law_Space_2 }
 		
 		DA_give_random_Universal_Law_Space = yes
+	}
+	if = {	# DA_PQ (doc 140): a law studied in Conceptual Research is unlocked
+		limit = { has_country_flag = DA_research_flag.Universal_Law_Life_open }
+		hidden_effect = { set_country_flag = DA_Project.Allowed.Universal_Law_Life }
+		country_event = { id = DA_General_Research_events.21 }
+	}
+	if = {	# DA_PQ (doc 140): a law studied in Conceptual Research is unlocked
+		limit = { has_country_flag = DA_research_flag.Universal_Law_Death_open }
+		hidden_effect = { set_country_flag = DA_Project.Allowed.Universal_Law_Death }
+		country_event = { id = DA_General_Research_events.22 }
+	}
+	if = {	# DA_PQ (doc 140): a law studied in Conceptual Research is unlocked
+		limit = { has_country_flag = DA_research_flag.Universal_Law_Time_open }
+		hidden_effect = { set_country_flag = DA_Project.Allowed.Universal_Law_Time }
+		country_event = { id = DA_General_Research_events.23 }
+	}
+	if = {	# DA_PQ (doc 140): a law studied in Conceptual Research is unlocked
+		limit = { has_country_flag = DA_research_flag.Universal_Law_Space_open }
+		hidden_effect = { set_country_flag = DA_Project.Allowed.Universal_Law_Space }
+		country_event = { id = DA_General_Research_events.24 }
 	}
 	##################
 

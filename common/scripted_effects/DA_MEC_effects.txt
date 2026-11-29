@@ -1530,30 +1530,35 @@ DA_MEC_retire = {
 	}
 }
 
-# Country scope (players, every month): the lines bought, in every owned province. A new building gets its upgrade
-# at once (its on_built), a lost one loses it here; the buildings of Anbennar's file and the lines with a trigger
-# (a mine, a port) are only taken here. The retired lines first (doc 85).
+# Country scope (players, every month): the lines bought, in every owned province, every third month (P5b, doc 155).
+# A new building gets its upgrade at once (its on_built), a lost one loses it here; the buildings of Anbennar's file
+# and the lines with a trigger (a mine, a port) are only taken here. The retired lines (doc 85) are cleaned on load
+# (on_startup, P5a).
 DA_MEC_monthly = {
-	DA_MEC_retire = yes
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.appraiser_3.flag } every_owned_province = { DA_MEC_sync_appraiser = yes } }
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.artisan_3.flag } every_owned_province = { DA_MEC_sync_artisan = yes } }
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.assembler_3.flag } every_owned_province = { DA_MEC_sync_assembler = yes } }
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.counting_1.flag } every_owned_province = { DA_MEC_sync_counting = yes } }
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.tithes_1.flag } every_owned_province = { DA_MEC_sync_tithes = yes } }
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.excise_1.flag } every_owned_province = { DA_MEC_sync_excise = yes } }
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.wardens_1.flag } every_owned_province = { DA_MEC_sync_wardens = yes } }
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.keepers_1.flag } every_owned_province = { DA_MEC_sync_keepers = yes } }
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.cables_1.flag } every_owned_province = { DA_MEC_sync_valve = yes } }
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.cables_4.flag } every_owned_province = { DA_MEC_sync_cables = yes } }
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.mines_1.flag } every_owned_province = { DA_MEC_sync_mines = yes } }
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.fortif_1.flag } every_owned_province = { DA_MEC_sync_fortif = yes } }
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.arsenals_1.flag } every_owned_province = { DA_MEC_sync_arsenals = yes } }
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.coastal_1.flag } every_owned_province = { DA_MEC_sync_coastal = yes } }
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.wharves_1.flag } every_owned_province = { DA_MEC_sync_wharves = yes } }
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.lights_1.flag } every_owned_province = { DA_MEC_sync_lights = yes } }
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.foundry_1.flag } every_owned_province = { DA_MEC_sync_foundry = yes } }
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.mentors_1.flag } every_owned_province = { DA_MEC_sync_mentors = yes } }
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.machines_1.flag } every_owned_province = { DA_MEC_sync_machines = yes } }
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.labs_1.flag } every_owned_province = { DA_MEC_sync_labs = yes } }
-	if = { limit = { has_country_flag = DA_mechanics_upgrade.healing_1.flag } every_owned_province = { DA_MEC_sync_healing = yes } }
+	change_variable = { which = DA_MEC_tick value = 1 }
+	if = {
+		limit = { check_variable = { which = DA_MEC_tick value = 3 } }
+		set_variable = { which = DA_MEC_tick value = 0 }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.appraiser_3.flag } every_owned_province = { DA_MEC_sync_appraiser = yes } }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.artisan_3.flag } every_owned_province = { DA_MEC_sync_artisan = yes } }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.assembler_3.flag } every_owned_province = { DA_MEC_sync_assembler = yes } }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.counting_1.flag } every_owned_province = { DA_MEC_sync_counting = yes } }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.tithes_1.flag } every_owned_province = { DA_MEC_sync_tithes = yes } }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.excise_1.flag } every_owned_province = { DA_MEC_sync_excise = yes } }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.wardens_1.flag } every_owned_province = { DA_MEC_sync_wardens = yes } }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.keepers_1.flag } every_owned_province = { DA_MEC_sync_keepers = yes } }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.cables_1.flag } every_owned_province = { DA_MEC_sync_valve = yes } }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.cables_4.flag } every_owned_province = { DA_MEC_sync_cables = yes } }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.mines_1.flag } every_owned_province = { DA_MEC_sync_mines = yes } }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.fortif_1.flag } every_owned_province = { DA_MEC_sync_fortif = yes } }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.arsenals_1.flag } every_owned_province = { DA_MEC_sync_arsenals = yes } }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.coastal_1.flag } every_owned_province = { DA_MEC_sync_coastal = yes } }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.wharves_1.flag } every_owned_province = { DA_MEC_sync_wharves = yes } }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.lights_1.flag } every_owned_province = { DA_MEC_sync_lights = yes } }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.foundry_1.flag } every_owned_province = { DA_MEC_sync_foundry = yes } }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.mentors_1.flag } every_owned_province = { DA_MEC_sync_mentors = yes } }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.machines_1.flag } every_owned_province = { DA_MEC_sync_machines = yes } }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.labs_1.flag } every_owned_province = { DA_MEC_sync_labs = yes } }
+		if = { limit = { has_country_flag = DA_mechanics_upgrade.healing_1.flag } every_owned_province = { DA_MEC_sync_healing = yes } }
+	}
 }

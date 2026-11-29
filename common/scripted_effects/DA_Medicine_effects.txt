@@ -51,3 +51,14 @@ DA_Medicine_remove_health_policy = {
 DA_Medicine_give_random_illness_in_province = {   # DA_ILL (doc 81): through the illness model, its dice in a hidden event
 	hidden_effect = { province_event = { id = DA_ILL.3 } }
 }
+
+# DA_FX (doc 148): a new food or health policy changes the realm's illness resistance and quarantine efficiency. The
+# illness numbers are read again at once (the realm's, every province's, the window's), and once more the next day
+# (DA_Tech_Medicine_event.6), when the game has counted the new modifier. Country scope; the two policy events.
+DA_Medicine_policy_refresh = {
+	hidden_effect = {
+		DA_ILL_monthly = yes
+		DA_SCH_refresh = yes
+		country_event = { id = DA_Tech_Medicine_event.6 days = 1 }
+	}
+}

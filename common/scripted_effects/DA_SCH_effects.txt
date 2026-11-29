@@ -415,9 +415,13 @@ DA_SCH_slot_percent = {
 }
 
 # Everything the window shows that is not a flag: computed when it opens, when a tab changes and once a month
-# while it is open.
-DA_SCH_refresh = {
-	hidden_effect = { set_country_flag = DA_hidden_effect_running if = { limit = { has_country_flag = DA_hidden_effect_running }
+# while it is open. DA_SCH_refresh only fires the hidden event DA_SCH.1 (events/DA_SCH_events.txt), whose
+# immediate runs DA_SCH_refresh_now at once: EU4 copies a scripted effect into every place that calls it when
+# the game loads, and this one is called from about 200 places (docs 111 and 159).
+DA_SCH_refresh = { hidden_effect = { country_event = { id = DA_SCH.1 } } }
+
+DA_SCH_refresh_now = {
+	hidden_effect = {
 		DA_SR_refresh_multipliers = yes   # the school report (DA_School_Reports_effects.txt)
 		# Metallurgy
 		set_variable = { which = DA_SCH_xp_1 which = DA_Metallurgy_exp }
@@ -1109,12 +1113,14 @@ DA_SCH_refresh = {
 		DA_SCH_mec_numbers = yes   # S4 (doc 83): innovativeness, and the selection of the category shown
 		set_variable = { which = DA_SCH_fl_pen which = DA_TOTAL_COST }
 		divide_variable = { which = DA_SCH_fl_pen value = 2 }
+		set_variable = { which = DA_SCH_nfl_pen which = DA_Cost_SHIP }   # DA_FX (doc 148): the Ironclad, naval
+		divide_variable = { which = DA_SCH_nfl_pen value = 2 }
 		update_magic_menu_effect = yes
 		change_variable = { which = DA_Toxicity value = 0 }   # shown on the bench; adding 0 makes it exist
 		change_variable = { which = DA_TOTAL_COST value = 0 }
 		DA_SCH_slot_percent = yes
 		DA_SCH_potion_percent = yes
-	} clr_country_flag = DA_hidden_effect_running }
+	}
 }
 
 DA_SCH_count_materials = {
@@ -1618,68 +1624,75 @@ DA_SCH_pkv_bp_SH_Crammed_Gun_Hulk = { hidden_effect = { set_variable = { which =
 DA_SCH_pkv_bp_SH_Deep_Devil_Hunter = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 219 } } }
 DA_SCH_pkv_bp_SH_Fleet_Spellship = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 220 } } }
 DA_SCH_pkv_bp_SH_Ghost_Lantern = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 221 } } }
-DA_SCH_pkv_bp_SH_Mirage_Ironclad = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 222 } } }
-DA_SCH_pkv_bp_SH_Sanctified_Hull = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 223 } } }
-DA_SCH_pkv_bp_SH_Seraphic_Bastion = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 224 } } }
-DA_SCH_pkv_bp_SH_Steel_Belted_Monitor = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 225 } } }
-DA_SCH_pkv_bp_SH_Storm_Caller = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 226 } } }
-DA_SCH_pkv_bp_SH_Tide_Spirit_Hull = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 227 } } }
-DA_SCH_pkv_bp_SH_Unsinkable_Hulk = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 228 } } }
-DA_SCH_pkv_bp_SH_Wailing_Battery = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 229 } } }
-DA_SCH_pkv_bp_Shotgun = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 230 } } }
-DA_SCH_pkv_bp_Siege_Mortar = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 231 } } }
-DA_SCH_pkv_bp_Simplified_homunculus = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 232 } } }
-DA_SCH_pkv_bp_Spear_and_shield = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 233 } } }
-DA_SCH_pkv_bp_Spirit_High_Air_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 234 } } }
-DA_SCH_pkv_bp_Spirit_High_Earth_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 235 } } }
-DA_SCH_pkv_bp_Spirit_High_Fire_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 236 } } }
-DA_SCH_pkv_bp_Spirit_High_Shadow_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 237 } } }
-DA_SCH_pkv_bp_Spirit_High_Water_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 238 } } }
-DA_SCH_pkv_bp_Spirit_Low_Air_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 239 } } }
-DA_SCH_pkv_bp_Spirit_Low_Earth_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 240 } } }
-DA_SCH_pkv_bp_Spirit_Low_Fire_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 241 } } }
-DA_SCH_pkv_bp_Spirit_Low_Shadow_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 242 } } }
-DA_SCH_pkv_bp_Spirit_Low_Water_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 243 } } }
-DA_SCH_pkv_bp_Spirit_Middle_Air_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 244 } } }
-DA_SCH_pkv_bp_Spirit_Middle_Earth_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 245 } } }
-DA_SCH_pkv_bp_Spirit_Middle_Fire_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 246 } } }
-DA_SCH_pkv_bp_Spirit_Middle_Shadow_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 247 } } }
-DA_SCH_pkv_bp_Spirit_Middle_Water_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 248 } } }
-DA_SCH_pkv_bp_Staff_of_mage_armor = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 249 } } }
-DA_SCH_pkv_bp_Staff_of_mending = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 250 } } }
-DA_SCH_pkv_bp_Staff_of_shield = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 251 } } }
-DA_SCH_pkv_bp_Standard_Ironclad = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 252 } } }
-DA_SCH_pkv_bp_Steam_Deepforge_Cannon = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 253 } } }
-DA_SCH_pkv_bp_Steam_Howitzer = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 254 } } }
-DA_SCH_pkv_bp_Steam_Multi_Ammunition_Musket_2 = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 255 } } }
-DA_SCH_pkv_bp_Steam_Multi_Ammunition_Pistol_2 = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 256 } } }
-DA_SCH_pkv_bp_Steam_Multi_Ammunition_Sniper_Rifle_2 = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 257 } } }
-DA_SCH_pkv_bp_Steam_Powered_Drill_Spears = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 258 } } }
-DA_SCH_pkv_bp_Steam_Powered_Exosuit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 259 } } }
-DA_SCH_pkv_bp_Strongbellow_Engines = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 260 } } }
-DA_SCH_pkv_bp_Sword = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 261 } } }
-DA_SCH_pkv_bp_Tesla_Culverin = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 262 } } }
-DA_SCH_pkv_bp_Tesla_portable_railgun = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 263 } } }
-DA_SCH_pkv_bp_Tesla_Railgun = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 264 } } }
-DA_SCH_pkv_bp_Tesla_Shocking_Warhammer = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 265 } } }
-DA_SCH_pkv_bp_Tesla_Suit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 266 } } }
-DA_SCH_pkv_bp_Throwing_Spears = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 267 } } }
-DA_SCH_pkv_bp_Tower_shield = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 268 } } }
-DA_SCH_pkv_bp_Turret_Ship = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 269 } } }
-DA_SCH_pkv_bp_Vault_Arc_Lance = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 270 } } }
-DA_SCH_pkv_bp_Vault_Blade_of_Severance = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 271 } } }
-DA_SCH_pkv_bp_Vault_Clockwork_Menace = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 272 } } }
-DA_SCH_pkv_bp_Vault_Obsidian_Dreadnought = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 273 } } }
-DA_SCH_pkv_bp_Vault_Warden_Colossus = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 274 } } }
-DA_SCH_pkv_bp_Vehicle_Driller = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 275 } } }
-DA_SCH_pkv_bp_Vehicle_Electric_Arcanomech_Annihilator = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 276 } } }
-DA_SCH_pkv_bp_Vehicle_Forgefire_Fury = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 277 } } }
-DA_SCH_pkv_bp_Vehicle_Runesteel_Ravager = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 278 } } }
-DA_SCH_pkv_bp_Vehicle_Steam_Arcanomech_Holder = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 279 } } }
-DA_SCH_pkv_bp_Vehicle_Steam_Arcanomech_Vanguard = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 280 } } }
-DA_SCH_pkv_bp_Wand_of_magic_missile = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 281 } } }
-DA_SCH_pkv_bp_Wand_of_scorching_ray = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 282 } } }
-DA_SCH_pkv_bp_Warhammer = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 283 } } }
+DA_SCH_pkv_bp_SH_Kraken_Bone_Hull = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 222 } } }
+DA_SCH_pkv_bp_SH_Living_Leviathan = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 223 } } }
+DA_SCH_pkv_bp_SH_Mirage_Ironclad = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 224 } } }
+DA_SCH_pkv_bp_SH_Resonance_Ram = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 225 } } }
+DA_SCH_pkv_bp_SH_Sanctified_Hull = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 226 } } }
+DA_SCH_pkv_bp_SH_Seraphic_Bastion = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 227 } } }
+DA_SCH_pkv_bp_SH_Spar_Torpedo_Ram = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 228 } } }
+DA_SCH_pkv_bp_SH_Steel_Belted_Monitor = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 229 } } }
+DA_SCH_pkv_bp_SH_Storm_Caller = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 230 } } }
+DA_SCH_pkv_bp_SH_Tide_Spirit_Hull = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 231 } } }
+DA_SCH_pkv_bp_SH_Torpedo_Gallery = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 232 } } }
+DA_SCH_pkv_bp_SH_Turbine_Dreadnought = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 233 } } }
+DA_SCH_pkv_bp_SH_Twin_Screw = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 234 } } }
+DA_SCH_pkv_bp_SH_Unsinkable_Hulk = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 235 } } }
+DA_SCH_pkv_bp_SH_Wailing_Battery = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 236 } } }
+DA_SCH_pkv_bp_Shotgun = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 237 } } }
+DA_SCH_pkv_bp_Siege_Mortar = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 238 } } }
+DA_SCH_pkv_bp_Simplified_homunculus = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 239 } } }
+DA_SCH_pkv_bp_Spear_and_shield = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 240 } } }
+DA_SCH_pkv_bp_Spirit_High_Air_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 241 } } }
+DA_SCH_pkv_bp_Spirit_High_Earth_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 242 } } }
+DA_SCH_pkv_bp_Spirit_High_Fire_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 243 } } }
+DA_SCH_pkv_bp_Spirit_High_Shadow_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 244 } } }
+DA_SCH_pkv_bp_Spirit_High_Water_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 245 } } }
+DA_SCH_pkv_bp_Spirit_Low_Air_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 246 } } }
+DA_SCH_pkv_bp_Spirit_Low_Earth_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 247 } } }
+DA_SCH_pkv_bp_Spirit_Low_Fire_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 248 } } }
+DA_SCH_pkv_bp_Spirit_Low_Shadow_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 249 } } }
+DA_SCH_pkv_bp_Spirit_Low_Water_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 250 } } }
+DA_SCH_pkv_bp_Spirit_Middle_Air_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 251 } } }
+DA_SCH_pkv_bp_Spirit_Middle_Earth_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 252 } } }
+DA_SCH_pkv_bp_Spirit_Middle_Fire_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 253 } } }
+DA_SCH_pkv_bp_Spirit_Middle_Shadow_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 254 } } }
+DA_SCH_pkv_bp_Spirit_Middle_Water_Spirit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 255 } } }
+DA_SCH_pkv_bp_Staff_of_mage_armor = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 256 } } }
+DA_SCH_pkv_bp_Staff_of_mending = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 257 } } }
+DA_SCH_pkv_bp_Staff_of_shield = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 258 } } }
+DA_SCH_pkv_bp_Standard_Ironclad = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 259 } } }
+DA_SCH_pkv_bp_Steam_Deepforge_Cannon = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 260 } } }
+DA_SCH_pkv_bp_Steam_Howitzer = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 261 } } }
+DA_SCH_pkv_bp_Steam_Multi_Ammunition_Musket_2 = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 262 } } }
+DA_SCH_pkv_bp_Steam_Multi_Ammunition_Pistol_2 = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 263 } } }
+DA_SCH_pkv_bp_Steam_Multi_Ammunition_Sniper_Rifle_2 = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 264 } } }
+DA_SCH_pkv_bp_Steam_Powered_Drill_Spears = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 265 } } }
+DA_SCH_pkv_bp_Steam_Powered_Exosuit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 266 } } }
+DA_SCH_pkv_bp_Strongbellow_Engines = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 267 } } }
+DA_SCH_pkv_bp_Sword = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 268 } } }
+DA_SCH_pkv_bp_Tesla_Culverin = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 269 } } }
+DA_SCH_pkv_bp_Tesla_portable_railgun = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 270 } } }
+DA_SCH_pkv_bp_Tesla_Railgun = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 271 } } }
+DA_SCH_pkv_bp_Tesla_Shocking_Warhammer = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 272 } } }
+DA_SCH_pkv_bp_Tesla_Suit = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 273 } } }
+DA_SCH_pkv_bp_Throwing_Spears = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 274 } } }
+DA_SCH_pkv_bp_Tower_shield = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 275 } } }
+DA_SCH_pkv_bp_Turret_Ship = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 276 } } }
+DA_SCH_pkv_bp_Vault_Arc_Lance = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 277 } } }
+DA_SCH_pkv_bp_Vault_Blade_of_Severance = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 278 } } }
+DA_SCH_pkv_bp_Vault_Clockwork_Menace = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 279 } } }
+DA_SCH_pkv_bp_Vault_Obsidian_Dreadnought = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 280 } } }
+DA_SCH_pkv_bp_Vault_Warden_Colossus = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 281 } } }
+DA_SCH_pkv_bp_Vehicle_Driller = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 282 } } }
+DA_SCH_pkv_bp_Vehicle_Electric_Arcanomech_Annihilator = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 283 } } }
+DA_SCH_pkv_bp_Vehicle_Forgefire_Fury = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 284 } } }
+DA_SCH_pkv_bp_Vehicle_Runesteel_Ravager = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 285 } } }
+DA_SCH_pkv_bp_Vehicle_Steam_Arcanomech_Holder = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 286 } } }
+DA_SCH_pkv_bp_Vehicle_Steam_Arcanomech_Vanguard = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 287 } } }
+DA_SCH_pkv_bp_Wand_of_magic_missile = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 288 } } }
+DA_SCH_pkv_bp_Wand_of_scorching_ray = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 289 } } }
+DA_SCH_pkv_bp_Warhammer = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 290 } } }
 DA_SCH_pkv_metal_Adamantium = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 1 } } }
 DA_SCH_pkv_metal_Aluminium = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 2 } } }
 DA_SCH_pkv_metal_Arcane_Copper = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 3 } } }
@@ -1771,20 +1784,24 @@ DA_SCH_pkv_punk_Obsidian = { hidden_effect = { set_variable = { which = DA_SCH_p
 DA_SCH_pkv_punk_Planar_Energy = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 39 } } }
 DA_SCH_pkv_punk_Planar_Energy_Stable = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 40 } } }
 DA_SCH_pkv_punk_Resonance = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 41 } } }
-DA_SCH_pkv_punk_SH_Clockwork = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 42 } } }
-DA_SCH_pkv_punk_SH_Curse = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 43 } } }
-DA_SCH_pkv_punk_SH_Divine = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 44 } } }
-DA_SCH_pkv_punk_SH_Dragonguard = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 45 } } }
-DA_SCH_pkv_punk_SH_Golden_Scales = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 46 } } }
-DA_SCH_pkv_punk_SH_Gommo_Calibration = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 47 } } }
-DA_SCH_pkv_punk_SH_Mechanization = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 48 } } }
-DA_SCH_pkv_punk_SH_Spirits = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 49 } } }
-DA_SCH_pkv_punk_SH_Tesla = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 50 } } }
-DA_SCH_pkv_punk_Spirits = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 51 } } }
-DA_SCH_pkv_punk_Standard_Pattern = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 52 } } }
-DA_SCH_pkv_punk_Tesla = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 53 } } }
-DA_SCH_pkv_punk_Vault = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 54 } } }
-DA_SCH_pkv_punk_Wyrmframe = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 55 } } }
+DA_SCH_pkv_punk_SH_Bio_Construct = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 42 } } }
+DA_SCH_pkv_punk_SH_Clockwork = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 43 } } }
+DA_SCH_pkv_punk_SH_Curse = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 44 } } }
+DA_SCH_pkv_punk_SH_Divine = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 45 } } }
+DA_SCH_pkv_punk_SH_Dragonguard = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 46 } } }
+DA_SCH_pkv_punk_SH_EXPLOSIVE = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 47 } } }
+DA_SCH_pkv_punk_SH_Golden_Scales = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 48 } } }
+DA_SCH_pkv_punk_SH_Gommo_Calibration = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 49 } } }
+DA_SCH_pkv_punk_SH_Mechanization = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 50 } } }
+DA_SCH_pkv_punk_SH_Motorization = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 51 } } }
+DA_SCH_pkv_punk_SH_Resonance = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 52 } } }
+DA_SCH_pkv_punk_SH_Spirits = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 53 } } }
+DA_SCH_pkv_punk_SH_Tesla = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 54 } } }
+DA_SCH_pkv_punk_Spirits = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 55 } } }
+DA_SCH_pkv_punk_Standard_Pattern = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 56 } } }
+DA_SCH_pkv_punk_Tesla = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 57 } } }
+DA_SCH_pkv_punk_Vault = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 58 } } }
+DA_SCH_pkv_punk_Wyrmframe = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 59 } } }
 DA_SCH_pkv_rune_Air_Airy_Shielding = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 1 } } }
 DA_SCH_pkv_rune_Air_Galeforce_Impact = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 2 } } }
 DA_SCH_pkv_rune_Air_Windborne_Swiftness = { hidden_effect = { set_variable = { which = DA_SCH_pk_n value = 3 } } }
@@ -1998,6 +2015,26 @@ DA_SCH_mec_numbers = {
 		if = { limit = { has_country_flag = DA_mechanics_army_on OR = { NOT = { check_variable = { which = DA_SCH_mec_sel value = 81 } } check_variable = { which = DA_SCH_mec_sel value = 101 } } } set_variable = { which = DA_SCH_mec_sel value = 81 } }
 		if = { limit = { has_country_flag = DA_mechanics_navy_on OR = { NOT = { check_variable = { which = DA_SCH_mec_sel value = 101 } } check_variable = { which = DA_SCH_mec_sel value = 121 } } } set_variable = { which = DA_SCH_mec_sel value = 101 } }
 		if = { limit = { has_country_flag = DA_mechanics_technology_on OR = { NOT = { check_variable = { which = DA_SCH_mec_sel value = 121 } } check_variable = { which = DA_SCH_mec_sel value = 141 } } } set_variable = { which = DA_SCH_mec_sel value = 121 } }
+	}
+}
+
+# Auto (doc 142): once a year an innovation point while innovativeness is 90 or more, two at most.
+DA_SCH_mec_auto = {
+	if = { limit = { has_country_flag = DA_SCH_mec_auto DA_completed.Mechanics_1 = yes innovativeness = 90 } DA_SCH_mec_buy_one = yes }
+	if = { limit = { has_country_flag = DA_SCH_mec_auto DA_completed.Mechanics_1 = yes innovativeness = 90 } DA_SCH_mec_buy_one = yes }
+}
+DA_SCH_mec_buy_one = {
+	if = { limit = { has_idea = DA_Mechanics_ideas6 } change_innovativeness = -4 }
+	if = { limit = { NOT = { has_idea = DA_Mechanics_ideas6 } } change_innovativeness = -5 }
+	DA_gain_mechanics_inno_points_1 = yes
+}
+DA_SCH_mec_auto_toggle = {
+	custom_tooltip = DA_SCH_mec_auto_toggle_tt
+	hidden_effect = {
+		if = { limit = { has_country_flag = DA_SCH_mec_auto } set_country_flag = DA_SCH_mec_auto_was }
+		if = { limit = { has_country_flag = DA_SCH_mec_auto_was } clr_country_flag = DA_SCH_mec_auto }
+		if = { limit = { NOT = { has_country_flag = DA_SCH_mec_auto_was } } set_country_flag = DA_SCH_mec_auto }
+		clr_country_flag = DA_SCH_mec_auto_was
 	}
 }
 

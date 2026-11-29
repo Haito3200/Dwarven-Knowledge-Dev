@@ -2277,6 +2277,172 @@ custom_button = {
 	}
 }
 
+custom_button = {	# Runic Traps (doc 155)
+	name = DA_Runesmith_invention_society_t1_5
+	tooltip = DA_RS_SOC_SECURITY_Runic_Traps
+	potential = {
+		has_country_flag = DA_DH_sel_society_t1_5
+	}
+	frame = {
+		number = 1
+		trigger = {
+			NOT = {
+				has_country_flag = DA_RS_SOC_SECURITY_Runic_Traps_enabled
+			}
+		}
+	}
+	frame = {
+		number = 2
+		trigger = {
+			NOT = {
+				has_estate_privilege = DA_RS_SOC_SECURITY_Runic_Traps
+			}
+			has_country_flag = DA_RS_SOC_SECURITY_Runic_Traps_enabled
+		}
+	}
+	frame = {
+		number = 3
+		trigger = {
+			has_estate_privilege = DA_RS_SOC_SECURITY_Runic_Traps
+		}
+	}
+	trigger = {
+		hidden_trigger = {
+			has_country_flag = DA_RS_SOC_SECURITY_Runic_Traps_enabled
+		}
+	}
+	effect = { 
+		if = {
+			limit = {
+				DA_RS_has_points_for_basic = yes
+				NOT = {
+					has_estate_privilege = DA_RS_SOC_SECURITY_Runic_Traps
+				}
+			}
+			set_estate_privilege = DA_RS_SOC_SECURITY_Runic_Traps
+		}
+		else_if = {
+			limit = {
+				DA_RS_has_points_for_basic = no
+				NOT = {
+					has_estate_privilege = DA_RS_SOC_SECURITY_Runic_Traps
+				}
+			}
+			custom_tooltip = DA_Runesmith_cannot_afford_invention
+			tooltip = {
+				set_estate_privilege = DA_RS_SOC_SECURITY_Runic_Traps
+			}
+		}
+        else_if = {
+			limit = {
+				has_estate_privilege = DA_RS_SOC_SECURITY_Runic_Traps
+			}
+			remove_estate_privilege = DA_RS_SOC_SECURITY_Runic_Traps
+		}
+	}
+}
+
+custom_button = {	# Runic Traps (doc 155)
+	name = DA_Runesmith_invention_society_t1_5_upgrades
+	tooltip = DA_RS_SOC_SECURITY_Runic_Traps
+	potential = { 
+		has_country_flag = DA_show_inventions_Arcane
+	}
+	trigger = {
+		hidden_trigger = {
+			has_country_flag = DA_RS_SOC_SECURITY_Runic_Traps_enabled
+		}
+	}
+	effect = { 
+		country_event = {
+			id = DA_Runesmith_invention.6001
+		}
+	}
+}
+
+custom_button = {	# Golem Police (doc 155)
+	name = DA_Runesmith_invention_society_t1_6
+	tooltip = DA_RS_SOC_SECURITY_Runic_Police
+	potential = {
+		has_country_flag = DA_DH_sel_society_t1_6
+	}
+	frame = {
+		number = 1
+		trigger = {
+			NOT = {
+				has_country_flag = DA_RS_SOC_SECURITY_Runic_Police_enabled
+			}
+		}
+	}
+	frame = {
+		number = 2
+		trigger = {
+			NOT = {
+				has_estate_privilege = DA_RS_SOC_SECURITY_Runic_Police
+			}
+			has_country_flag = DA_RS_SOC_SECURITY_Runic_Police_enabled
+		}
+	}
+	frame = {
+		number = 3
+		trigger = {
+			has_estate_privilege = DA_RS_SOC_SECURITY_Runic_Police
+		}
+	}
+	trigger = {
+		hidden_trigger = {
+			has_country_flag = DA_RS_SOC_SECURITY_Runic_Police_enabled
+		}
+	}
+	effect = { 
+		if = {
+			limit = {
+				DA_RS_has_points_for_basic = yes
+				NOT = {
+					has_estate_privilege = DA_RS_SOC_SECURITY_Runic_Police
+				}
+			}
+			set_estate_privilege = DA_RS_SOC_SECURITY_Runic_Police
+		}
+		else_if = {
+			limit = {
+				DA_RS_has_points_for_basic = no
+				NOT = {
+					has_estate_privilege = DA_RS_SOC_SECURITY_Runic_Police
+				}
+			}
+			custom_tooltip = DA_Runesmith_cannot_afford_invention
+			tooltip = {
+				set_estate_privilege = DA_RS_SOC_SECURITY_Runic_Police
+			}
+		}
+        else_if = {
+			limit = {
+				has_estate_privilege = DA_RS_SOC_SECURITY_Runic_Police
+			}
+			remove_estate_privilege = DA_RS_SOC_SECURITY_Runic_Police
+		}
+	}
+}
+
+custom_button = {	# Golem Police (doc 155)
+	name = DA_Runesmith_invention_society_t1_6_upgrades
+	tooltip = DA_RS_SOC_SECURITY_Runic_Police
+	potential = { 
+		has_country_flag = DA_show_inventions_Arcane
+	}
+	trigger = {
+		hidden_trigger = {
+			has_country_flag = DA_RS_SOC_SECURITY_Runic_Police_enabled
+		}
+	}
+	effect = { 
+		country_event = {
+			id = DA_Runesmith_invention.6011
+		}
+	}
+}
+
 # T1 military
 
 

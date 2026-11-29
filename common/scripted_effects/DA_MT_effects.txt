@@ -524,9 +524,13 @@ DA_MT_window_numbers = {   # the Secondary Technologies window opens or changes 
 		DA_MT_refresh = yes
 		if = { limit = { NOT = { check_variable = { which = DA_MT_sel value = 1 } } } set_variable = { which = DA_MT_sel value = 1 } }
 		if = { limit = { DA_MT_academy_0 = yes } set_variable = { which = DA_MT_ww_mil value = 100 } }
+		if = { limit = { DA_MT_academy_0 = yes } set_variable = { which = DA_MT_arc_mil value = 75 } }
 		if = { limit = { DA_MT_academy_1 = yes } set_variable = { which = DA_MT_ww_mil value = 80 } }
+		if = { limit = { DA_MT_academy_1 = yes } set_variable = { which = DA_MT_arc_mil value = 60 } }
 		if = { limit = { DA_MT_academy_2 = yes } set_variable = { which = DA_MT_ww_mil value = 60 } }
+		if = { limit = { DA_MT_academy_2 = yes } set_variable = { which = DA_MT_arc_mil value = 45 } }
 		if = { limit = { DA_MT_academy_3 = yes } set_variable = { which = DA_MT_ww_mil value = 40 } }
+		if = { limit = { DA_MT_academy_3 = yes } set_variable = { which = DA_MT_arc_mil value = 30 } }
 		set_variable = { which = DA_MT_ww_mil20 which = DA_MT_ww_mil }
 		change_variable = { which = DA_MT_ww_mil20 value = 20 }
 		if = { limit = { NOT = { has_country_modifier = DA_MT_law_cd.Universal_Law_Life } } set_variable = { which = DA_MT_law_left_13 value = 0 } }
@@ -562,6 +566,16 @@ DA_MT_yearly = {   # every country with a mage tower (or a network to take off),
 }
 DA_MT_monthly = {   # players: the months shown on the Mana page
 	hidden_effect = { if = { limit = { check_variable = { which = DA_MT_tutor_left value = 1 } } subtract_variable = { which = DA_MT_tutor_left value = 1 } } }
+	if = { limit = { has_country_flag = DA_MT_auto_tutor DA_MT_can_tutor = yes } hidden_effect = { DA_MT_tutor = yes } }   # Auto (doc 142)
+}
+DA_MT_auto_tutor_toggle = {   # the Auto switch of Tutor the Study (night of 27 November 2026, doc 142)
+	custom_tooltip = DA_MT_auto_tutor_toggle_tt
+	hidden_effect = {
+		if = { limit = { has_country_flag = DA_MT_auto_tutor } set_country_flag = DA_MT_auto_tutor_was }
+		if = { limit = { has_country_flag = DA_MT_auto_tutor_was } clr_country_flag = DA_MT_auto_tutor }
+		if = { limit = { NOT = { has_country_flag = DA_MT_auto_tutor_was } } set_country_flag = DA_MT_auto_tutor }
+		clr_country_flag = DA_MT_auto_tutor_was
+	}
 }
 
 # ---------------------------------------- the commissions
@@ -572,10 +586,10 @@ DA_MT_next_gender = {   # the officers alternate: one man, one woman
 	clr_country_flag = DA_MT_female_was
 }
 DA_MT_pay_mil_0 = {
-	if = { limit = { DA_MT_academy_0 = yes } add_mil_power = -100 }
-	if = { limit = { DA_MT_academy_1 = yes } add_mil_power = -80 }
-	if = { limit = { DA_MT_academy_2 = yes } add_mil_power = -60 }
-	if = { limit = { DA_MT_academy_3 = yes } add_mil_power = -40 }
+	if = { limit = { DA_MT_academy_0 = yes } add_mil_power = -75 }
+	if = { limit = { DA_MT_academy_1 = yes } add_mil_power = -60 }
+	if = { limit = { DA_MT_academy_2 = yes } add_mil_power = -45 }
+	if = { limit = { DA_MT_academy_3 = yes } add_mil_power = -30 }
 }
 DA_MT_pay_mil_20 = {
 	if = { limit = { DA_MT_academy_0 = yes } add_mil_power = -120 }
@@ -583,15 +597,15 @@ DA_MT_pay_mil_20 = {
 	if = { limit = { DA_MT_academy_2 = yes } add_mil_power = -80 }
 	if = { limit = { DA_MT_academy_3 = yes } add_mil_power = -60 }
 }
-DA_MT_define_arcanist = {   # $trait$: the War Wizard's skills, at our Battlemage Academy level
-	if = { limit = { DA_MT_academy_0 = yes NOT = { DA_MT_female = yes } } define_general = { fire = 0 shock = 7 manuever = 3 siege = 1 trait = $trait$ name = DA_MT_name_m } }
-	if = { limit = { DA_MT_academy_0 = yes DA_MT_female = yes } define_general = { fire = 0 shock = 7 manuever = 3 siege = 1 trait = $trait$ female = yes name = DA_MT_name_f } }
-	if = { limit = { DA_MT_academy_1 = yes NOT = { DA_MT_female = yes } } define_general = { fire = 1 shock = 7 manuever = 5 siege = 2 trait = $trait$ name = DA_MT_name_m } }
-	if = { limit = { DA_MT_academy_1 = yes DA_MT_female = yes } define_general = { fire = 1 shock = 7 manuever = 5 siege = 2 trait = $trait$ female = yes name = DA_MT_name_f } }
-	if = { limit = { DA_MT_academy_2 = yes NOT = { DA_MT_female = yes } } define_general = { fire = 2 shock = 8 manuever = 6 siege = 3 trait = $trait$ name = DA_MT_name_m } }
-	if = { limit = { DA_MT_academy_2 = yes DA_MT_female = yes } define_general = { fire = 2 shock = 8 manuever = 6 siege = 3 trait = $trait$ female = yes name = DA_MT_name_f } }
-	if = { limit = { DA_MT_academy_3 = yes NOT = { DA_MT_female = yes } } define_general = { fire = 4 shock = 9 manuever = 7 siege = 4 trait = $trait$ name = DA_MT_name_m } }
-	if = { limit = { DA_MT_academy_3 = yes DA_MT_female = yes } define_general = { fire = 4 shock = 9 manuever = 7 siege = 4 trait = $trait$ female = yes name = DA_MT_name_f } }
+DA_MT_define_arcanist = {   # $trait$: the War Wizard's skills, less at each Battlemage Academy level (C.ARCANIST, doc 142)
+	if = { limit = { DA_MT_academy_0 = yes NOT = { DA_MT_female = yes } } define_general = { fire = 0 shock = 5 manuever = 2 siege = 1 trait = $trait$ name = DA_MT_name_m } }
+	if = { limit = { DA_MT_academy_0 = yes DA_MT_female = yes } define_general = { fire = 0 shock = 5 manuever = 2 siege = 1 trait = $trait$ female = yes name = DA_MT_name_f } }
+	if = { limit = { DA_MT_academy_1 = yes NOT = { DA_MT_female = yes } } define_general = { fire = 1 shock = 5 manuever = 3 siege = 1 trait = $trait$ name = DA_MT_name_m } }
+	if = { limit = { DA_MT_academy_1 = yes DA_MT_female = yes } define_general = { fire = 1 shock = 5 manuever = 3 siege = 1 trait = $trait$ female = yes name = DA_MT_name_f } }
+	if = { limit = { DA_MT_academy_2 = yes NOT = { DA_MT_female = yes } } define_general = { fire = 1 shock = 6 manuever = 4 siege = 2 trait = $trait$ name = DA_MT_name_m } }
+	if = { limit = { DA_MT_academy_2 = yes DA_MT_female = yes } define_general = { fire = 1 shock = 6 manuever = 4 siege = 2 trait = $trait$ female = yes name = DA_MT_name_f } }
+	if = { limit = { DA_MT_academy_3 = yes NOT = { DA_MT_female = yes } } define_general = { fire = 2 shock = 7 manuever = 5 siege = 3 trait = $trait$ name = DA_MT_name_m } }
+	if = { limit = { DA_MT_academy_3 = yes DA_MT_female = yes } define_general = { fire = 2 shock = 7 manuever = 5 siege = 3 trait = $trait$ female = yes name = DA_MT_name_f } }
 }
 DA_MT_define_elementalist = {   # $trait$: the War Wizard's skills, one level higher
 	if = { limit = { DA_MT_academy_0 = yes NOT = { DA_MT_female = yes } } define_general = { fire = 1 shock = 7 manuever = 5 siege = 2 trait = $trait$ name = DA_MT_name_m } }
@@ -766,7 +780,7 @@ DA_MT_commission_law_16 = {   # Planeswalker
 	hidden_effect = { add_country_modifier = { name = DA_MT_law_cd.Universal_Law_Space duration = 7300 hidden = yes } set_variable = { which = DA_MT_law_left_16 value = 20 } }
 }
 DA_MT_commission_arcanist = {
-	DA_mana_spend = { amount = 25 }
+	DA_mana_spend = { amount = 20 }
 	DA_MT_pay_mil_0 = yes
 	custom_tooltip = DA_MT_pick_school_tt
 	hidden_effect = { country_event = { id = DA_MT.10 } }
@@ -801,10 +815,10 @@ DA_MT_take_chair = {
 	add_country_modifier = { name = DA_MT_archmage_chair duration = 7300 }
 }
 DA_MT_tutor = {   # Anbennar's increase_magic_experience picks the study under way (ruler, heir or country)
-	DA_mana_spend = { amount = 20 }
-	increase_magic_experience = { amount = 200 }
+	DA_mana_spend = { amount = 50 }
+	increase_magic_experience = { amount = 100 }
 	custom_tooltip = DA_MT_tutor_cd_tt
-	hidden_effect = { add_country_modifier = { name = DA_MT_tutor_cd duration = 730 hidden = yes } set_variable = { which = DA_MT_tutor_left value = 24 } }
+	hidden_effect = { add_country_modifier = { name = DA_MT_tutor_cd duration = 1825 hidden = yes } set_variable = { which = DA_MT_tutor_left value = 60 } }
 }
 DA_MT_magic_menu_main = {
 	custom_tooltip = DA_MT_mm_main_eff_tt

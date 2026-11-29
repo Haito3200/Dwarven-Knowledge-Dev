@@ -203,6 +203,18 @@ DA_Tech_prov.Metallurgy = {
 		}
 	}
 }
+# DA_Allow_Tech.<project> for a province scope (doc 137, 26 November 2026). The country effects above set their flag
+# on their own scope and on its owner: in a province the first of the two wrote "set_country_flag ... Effect condition
+# set on the wrong scope" to error.log at every find (the owner's flag was set all the same). This one asks the owner
+# only and shows the same line. DA_Found_Blue_rune_effect and the province events of the finds use it.
+DA_Allow_Tech_in_province = {
+	custom_tooltip = DA_$project$.tt
+	hidden_effect = {
+		owner = {
+			set_country_flag = DA_Project.Allowed.$project$
+		}
+	}
+}
 # Proper Projects, about unique blueprints and runes
 
 # runes and laws
@@ -379,58 +391,58 @@ DA_Found_Blue_rune_effect = { # this effect is made to be used in province scope
 	custom_tooltip = DA_Unlock_The_following_Techs_tt
 	
 	[[Motorization]
-		DA_Allow_Tech.Motorization = yes
+		DA_Allow_Tech_in_province = { project = Motorization }
 	]
 	[[ClockWork]
-		DA_Allow_Tech.ClockWork = yes
+		DA_Allow_Tech_in_province = { project = ClockWork }
 	]
 	[[Explosive]
-		DA_Allow_Tech.Explosive = yes
+		DA_Allow_Tech_in_province = { project = Explosive }
 	]
 	[[Golem]
-		DA_Allow_Tech.Golem = yes
+		DA_Allow_Tech_in_province = { project = Golem }
 	]
 	[[Enhancement]
-		DA_Allow_Tech.Enhancement = yes
+		DA_Allow_Tech_in_province = { project = Enhancement }
 	]
 	[[Bio_Construct]
-		DA_Allow_Tech.Bio_Construct = yes
+		DA_Allow_Tech_in_province = { project = Bio_Construct }
 	]
 	[[Resonance]
-		DA_Allow_Tech.Resonance = yes
+		DA_Allow_Tech_in_province = { project = Resonance }
 	]
 	[[Tesla]
-		DA_Allow_Tech.Tesla = yes
+		DA_Allow_Tech_in_province = { project = Tesla }
 	]
 	[[Soul_Genesis]
-		DA_Allow_Tech.Soul_Genesis = yes
+		DA_Allow_Tech_in_province = { project = Soul_Genesis }
 	]
 	[[Dimensional_Eng]
-		DA_Allow_Tech.Dimensional_Eng = yes
+		DA_Allow_Tech_in_province = { project = Dimensional_Eng }
 	]
 	[[Elemental_Magic_Air]
-		DA_Allow_Tech.Elemental_Magic_Air = yes
+		DA_Allow_Tech_in_province = { project = Elemental_Magic_Air }
 	]
 	[[Elemental_Magic_Earth]
-		DA_Allow_Tech.Elemental_Magic_Earth = yes
+		DA_Allow_Tech_in_province = { project = Elemental_Magic_Earth }
 	]
 	[[Elemental_Magic_Water]
-		DA_Allow_Tech.Elemental_Magic_Water = yes
+		DA_Allow_Tech_in_province = { project = Elemental_Magic_Water }
 	]
 	[[Elemental_Magic_Fire]
-		DA_Allow_Tech.Elemental_Magic_Fire = yes
+		DA_Allow_Tech_in_province = { project = Elemental_Magic_Fire }
 	]
 	[[Universal_Law_Life]
-		DA_Allow_Tech.Universal_Law_Life = yes
+		DA_Allow_Tech_in_province = { project = Universal_Law_Life }
 	]
 	[[Universal_Law_Death]
-		DA_Allow_Tech.Universal_Law_Death = yes
+		DA_Allow_Tech_in_province = { project = Universal_Law_Death }
 	]
 	[[Universal_Law_Time]
-		DA_Allow_Tech.Universal_Law_Time = yes
+		DA_Allow_Tech_in_province = { project = Universal_Law_Time }
 	]
 	[[Universal_Law_Space]
-		DA_Allow_Tech.Universal_Law_Space = yes
+		DA_Allow_Tech_in_province = { project = Universal_Law_Space }
 	]
 	[[Medicine]
 		DA_Tech_prov.Medicine = {

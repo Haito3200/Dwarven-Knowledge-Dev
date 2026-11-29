@@ -92,6 +92,45 @@ country_event = {
 
 
 
+# P6 (doc 155): the yearly pass of on_yearly_pulse_4, in place of DA_building_event.2-4 and DA_adk.150 (each still
+# does its part when called alone): the three materials' yearly income, then the production capacity. A material
+# whose income is 0 leaves its total alone, so a country with none of them keeps no totals at 0.
+country_event = {
+	id = DA_building_event.5
+	title = "DA_building_event.1.t"
+	desc = "DA_building_event.1.d"
+	picture = INVENTION_eventPicture
+
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			export_to_variable = { value = modifier:DA_fake_arcane_metal_adder which = DA_arcane_metal_adder }
+			if = {
+				limit = { NOT = { is_variable_equal = { which = DA_arcane_metal_adder value = 0 } } }
+				change_variable = { which = DA_arcane_metal_total which = DA_arcane_metal_adder }
+			}
+			export_to_variable = { value = modifier:DA_fake_alchemy_reagents_adder which = DA_alchemy_reagents_adder }
+			if = {
+				limit = { NOT = { is_variable_equal = { which = DA_alchemy_reagents_adder value = 0 } } }
+				change_variable = { which = DA_alchemy_reagents_total which = DA_alchemy_reagents_adder }
+			}
+			export_to_variable = { value = modifier:DA_fake_enchanted_building_material_adder which = DA_enchanted_building_material_adder }
+			if = {
+				limit = { NOT = { is_variable_equal = { which = DA_enchanted_building_material_adder value = 0 } } }
+				change_variable = { which = DA_enchanted_building_material_total which = DA_enchanted_building_material_adder }
+			}
+			DA_setup_Production_points_system = yes
+			DA_Update_production_points = yes
+		}
+	}
+
+	option = {
+		name = "DA_building_event.1.a"
+	}
+}
+
 ################# special buildings Events ##################
 
 country_event = {
