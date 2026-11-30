@@ -3830,6 +3830,7 @@ DA_GN_yearly = {
 				add_treasury = 12
 			}
 		}
+		DA_GN_chronicle_pulse = yes	# doc 163: the Gommo Chronicle
 		# The International Gommo and the Great Ideation Engine: innovativeness every year
 		if = {
 			limit = { has_country_flag = DA_PR_done.GN_International DA_RH_active_gnomish = yes }
@@ -4519,4 +4520,124 @@ DA_GN_ai_switch = {
 		set_country_flag = DA_GN_tmp_ai
 	}
 	clr_country_flag = DA_GN_tmp_ai
+}
+
+# ---- doc 163: the Gommo Chronicle (DA_GN_yearly): one chance in 4 a year of the hidden roll DA_GN_event.39 ----
+DA_GN_chronicle_pulse = {
+	if = {
+		limit = { DA_RH_active_gnomish = yes has_country_flag = DA_PR_done.GN_Workshop }
+		random = {
+			chance = 25
+			country_event = { id = DA_GN_event.39 }
+		}
+	}
+}
+# A patent's next upgrade for free (a Chronicle event): the first one not made; both made, +2 innovativeness.
+DA_GN_gift_bombards = {
+	if = {
+		limit = { NOT = { has_country_flag = DA_GN_up.bombards.1 } }
+		set_country_flag = DA_GN_up.bombards.1
+		set_country_flag = DA_GN_tmp_gift
+	}
+	if = {
+		limit = { NOT = { has_country_flag = DA_GN_tmp_gift } NOT = { has_country_flag = DA_GN_up.bombards.2 } }
+		set_country_flag = DA_GN_up.bombards.2
+		set_country_flag = DA_GN_tmp_gift
+	}
+	if = {
+		limit = { NOT = { has_country_flag = DA_GN_tmp_gift } }
+		change_innovativeness = 2
+	}
+	clr_country_flag = DA_GN_tmp_gift
+	DA_GN_reconcile_capacity = yes
+}
+DA_GN_gift_cocolocogram = {
+	if = {
+		limit = { NOT = { has_country_flag = DA_GN_up.cocolocogram.1 } }
+		set_country_flag = DA_GN_up.cocolocogram.1
+		set_country_flag = DA_GN_tmp_gift
+	}
+	if = {
+		limit = { NOT = { has_country_flag = DA_GN_tmp_gift } NOT = { has_country_flag = DA_GN_up.cocolocogram.2 } }
+		set_country_flag = DA_GN_up.cocolocogram.2
+		set_country_flag = DA_GN_tmp_gift
+	}
+	if = {
+		limit = { NOT = { has_country_flag = DA_GN_tmp_gift } }
+		change_innovativeness = 2
+	}
+	clr_country_flag = DA_GN_tmp_gift
+	DA_GN_reconcile_capacity = yes
+}
+DA_GN_gift_dynamos = {
+	if = {
+		limit = { NOT = { has_country_flag = DA_GN_up.dynamos.1 } }
+		set_country_flag = DA_GN_up.dynamos.1
+		set_country_flag = DA_GN_tmp_gift
+	}
+	if = {
+		limit = { NOT = { has_country_flag = DA_GN_tmp_gift } NOT = { has_country_flag = DA_GN_up.dynamos.2 } }
+		set_country_flag = DA_GN_up.dynamos.2
+		set_country_flag = DA_GN_tmp_gift
+	}
+	if = {
+		limit = { NOT = { has_country_flag = DA_GN_tmp_gift } }
+		change_innovativeness = 2
+	}
+	clr_country_flag = DA_GN_tmp_gift
+	DA_GN_reconcile_capacity = yes
+}
+DA_GN_gift_recuverinator = {
+	if = {
+		limit = { NOT = { has_country_flag = DA_GN_up.recuverinator.1 } }
+		set_country_flag = DA_GN_up.recuverinator.1
+		set_country_flag = DA_GN_tmp_gift
+	}
+	if = {
+		limit = { NOT = { has_country_flag = DA_GN_tmp_gift } NOT = { has_country_flag = DA_GN_up.recuverinator.2 } }
+		set_country_flag = DA_GN_up.recuverinator.2
+		set_country_flag = DA_GN_tmp_gift
+	}
+	if = {
+		limit = { NOT = { has_country_flag = DA_GN_tmp_gift } }
+		change_innovativeness = 2
+	}
+	clr_country_flag = DA_GN_tmp_gift
+	DA_GN_reconcile_capacity = yes
+}
+DA_GN_gift_spyglass = {
+	if = {
+		limit = { NOT = { has_country_flag = DA_GN_up.spyglass.1 } }
+		set_country_flag = DA_GN_up.spyglass.1
+		set_country_flag = DA_GN_tmp_gift
+	}
+	if = {
+		limit = { NOT = { has_country_flag = DA_GN_tmp_gift } NOT = { has_country_flag = DA_GN_up.spyglass.2 } }
+		set_country_flag = DA_GN_up.spyglass.2
+		set_country_flag = DA_GN_tmp_gift
+	}
+	if = {
+		limit = { NOT = { has_country_flag = DA_GN_tmp_gift } }
+		change_innovativeness = 2
+	}
+	clr_country_flag = DA_GN_tmp_gift
+	DA_GN_reconcile_capacity = yes
+}
+DA_GN_gift_walking = {
+	if = {
+		limit = { NOT = { has_country_flag = DA_GN_up.walking.1 } }
+		set_country_flag = DA_GN_up.walking.1
+		set_country_flag = DA_GN_tmp_gift
+	}
+	if = {
+		limit = { NOT = { has_country_flag = DA_GN_tmp_gift } NOT = { has_country_flag = DA_GN_up.walking.2 } }
+		set_country_flag = DA_GN_up.walking.2
+		set_country_flag = DA_GN_tmp_gift
+	}
+	if = {
+		limit = { NOT = { has_country_flag = DA_GN_tmp_gift } }
+		change_innovativeness = 2
+	}
+	clr_country_flag = DA_GN_tmp_gift
+	DA_GN_reconcile_capacity = yes
 }

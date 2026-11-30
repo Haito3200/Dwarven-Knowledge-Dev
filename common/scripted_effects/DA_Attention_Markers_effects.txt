@@ -143,3 +143,334 @@ DA_AM_open_halted_wonder = {
 	} } } } } } } } } } } } } } } } }
 	hidden_effect = { set_variable = { which = DA_else_DA_AM_open_halted_wonder_1 value = 0 } }
 }
+
+# doc 161: the ruins marker. The first ruin of the Ruins page's list that can send an expedition now is selected
+# there (filter Ours, the page of its row). A Temple Complex or a Fragment site, which the page does not list, is
+# shown on the map (DA_AM.1) with its Excavation panel open. If none can go, the markers are read again.
+# Each ruin is read once (the province flag DA_AM_rr_ok, cleared before the end): the rule is large (30 November).
+DA_AM_open_ready_ruin = {
+	set_variable = { which = DA_AM_rr value = 0 }
+	set_variable = { which = DA_AM_rr_row value = 0 }
+	every_owned_province = { limit = { DA_AM_ruin_ready = yes } set_province_flag = DA_AM_rr_ok }
+	if = {   # Antir Soara
+		limit = { 945 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 945 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 1 } }
+	}
+	if = {   # Antir Tifur
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 932 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 932 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 2 } }
+	}
+	if = {   # Boek'taraw
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 1044 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 1044 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 3 } }
+	}
+	if = {   # Cheshosh'tchuka
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 1948 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 1948 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 4 } }
+	}
+	if = {   # Ciallaire
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 1068 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 1068 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 5 } }
+	}
+	if = {   # Dalairevar
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 1201 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 1201 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 6 } }
+	}
+	if = {   # Lokemeion
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2745 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2745 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 7 } }
+	}
+	if = {   # Marmorac
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2023 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2023 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 8 } }
+	}
+	if = {   # Nagar Vyechei
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2520 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2520 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 9 } }
+	}
+	if = {   # Nani Kinn
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2112 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2112 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 10 } }
+	}
+	if = {   # Nanru Nakar
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2497 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2497 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 11 } }
+	}
+	if = {   # Sanebanko
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2454 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2454 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 12 } }
+	}
+	if = {   # Serpentfall East
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2201 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2201 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 13 } }
+	}
+	if = {   # Bazuneizar
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 5200 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 5200 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 14 } }
+	}
+	if = {   # Bizoharite
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 5392 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 5392 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 15 } }
+	}
+	if = {   # Bukkana Varanya
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 1791 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 1791 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 16 } }
+	}
+	if = {   # Calcip
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2020 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2020 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 17 } }
+	}
+	if = {   # Cara Lafquén
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2388 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2388 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 18 } }
+	}
+	if = {   # Degakheion
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2736 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2736 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 19 } }
+	}
+	if = {   # Dubcadh
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 1967 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 1967 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 20 } }
+	}
+	if = {   # Ethanan
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2477 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2477 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 21 } }
+	}
+	if = {   # Iona Saothar
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 5387 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 5387 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 22 } }
+	}
+	if = {   # Kuene
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 6821 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 6821 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 23 } }
+	}
+	if = {   # Letmener
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2036 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2036 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 24 } }
+	}
+	if = {   # Malcadh
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2005 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2005 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 25 } }
+	}
+	if = {   # Marathmas
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 1974 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 1974 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 26 } }
+	}
+	if = {   # Minnorac
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2503 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2503 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 27 } }
+	}
+	if = {   # Nakar Kriadvai
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2495 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2495 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 28 } }
+	}
+	if = {   # Nakseseom
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 5419 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 5419 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 29 } }
+	}
+	if = {   # Nopanais
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2586 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2586 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 30 } }
+	}
+	if = {   # Parakendram
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 6753 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 6753 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 31 } }
+	}
+	if = {   # Rabkhowarh
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2633 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2633 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 32 } }
+	}
+	if = {   # Rift Bearer
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 6838 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 6838 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 33 } }
+	}
+	if = {   # Royakottar
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2500 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2500 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 34 } }
+	}
+	if = {   # Skyfall
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 3675 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 3675 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 35 } }
+	}
+	if = {   # Sorupiatt
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2467 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2467 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 36 } }
+	}
+	if = {   # The'as Aschur
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 6841 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 6841 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 37 } }
+	}
+	if = {   # Uyarbaid
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2534 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2534 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 38 } }
+	}
+	if = {   # Varn
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } 2026 = { owned_by = ROOT } }
+		change_variable = { which = DA_AM_rr_row value = 1 }
+		if = { limit = { 2026 = { has_province_flag = DA_AM_rr_ok } } set_variable = { which = DA_AM_rr value = 39 } }
+	}
+	if = {
+		limit = { check_variable = { which = DA_AM_rr value = 1 } }
+		set_variable = { which = DA_EL_rsel which = DA_AM_rr }
+		set_variable = { which = DA_EL_rfilter value = 0 }
+		set_variable = { which = DA_EL_rpage value = 1 }
+		if = { limit = { check_variable = { which = DA_AM_rr_row value = 9 } } set_variable = { which = DA_EL_rpage value = 2 } }
+		if = { limit = { check_variable = { which = DA_AM_rr_row value = 17 } } set_variable = { which = DA_EL_rpage value = 3 } }
+		if = { limit = { check_variable = { which = DA_AM_rr_row value = 25 } } set_variable = { which = DA_EL_rpage value = 4 } }
+		if = { limit = { check_variable = { which = DA_AM_rr_row value = 33 } } set_variable = { which = DA_EL_rpage value = 5 } }
+	}
+	clr_country_flag = DA_AM_rr_other
+	if = {
+		limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } }
+		every_owned_province = {
+			limit = { has_province_flag = DA_AM_rr_ok }
+			if = {
+				limit = { owner = { NOT = { has_country_flag = DA_AM_rr_other } } }
+				owner = { set_country_flag = DA_AM_rr_other }
+				save_event_target_as = DA_AM_goto_site
+				set_province_flag = DA_RX_open
+				clr_province_flag = DA_LE_open
+				clr_province_flag = DA_HX_open
+			}
+		}
+	}
+	every_owned_province = { limit = { has_province_flag = DA_AM_rr_ok } clr_province_flag = DA_AM_rr_ok }
+	if = {
+		limit = { has_country_flag = DA_AM_rr_other }
+		clr_country_flag = DA_province_mega_engineering_open
+		clr_country_flag = DA_province_medicine_open
+		clr_country_flag = DA_province_fortifications_open
+		country_event = { id = DA_AM.1 }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = DA_AM_rr_other } }
+		if = { limit = { NOT = { check_variable = { which = DA_AM_rr value = 1 } } } DA_EL_refresh_156 = yes }   # none can go: an old marker
+		DA_EL_open_archive = yes
+		clr_country_flag = DA_EL_pg_arts
+		clr_country_flag = DA_EL_pg_marvels
+		clr_country_flag = DA_EL_pg_ruins
+		clr_country_flag = DA_EL_pg_guide
+		set_country_flag = DA_EL_pg_ruins
+		DA_EL_ruins_refresh = yes
+	}
+	clr_country_flag = DA_AM_rr_other
+}
+
+# doc 161: the hold marker. A hold of ours that can send a company now (the capital first) is shown on the map
+# (DA_AM.2); its province view has the Dig Deeper! button.
+DA_AM_goto_ready_hold = {
+	clr_country_flag = DA_AM_hold_found
+	if = {
+		limit = { capital_scope = { OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } DA_HX_can_send = yes } }
+		capital_scope = { save_event_target_as = DA_AM_goto_site }
+		set_country_flag = DA_AM_hold_found
+	}
+	if = {
+		limit = { NOT = { has_country_flag = DA_AM_hold_found } }
+		every_owned_province = {
+			limit = { OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } DA_HX_can_send = yes }
+			if = {
+				limit = { owner = { NOT = { has_country_flag = DA_AM_hold_found } } }
+				owner = { set_country_flag = DA_AM_hold_found }
+				save_event_target_as = DA_AM_goto_site
+			}
+		}
+	}
+	if = {
+		limit = { has_country_flag = DA_AM_hold_found }
+		country_event = { id = DA_AM.2 }
+	}
+	clr_country_flag = DA_AM_hold_found
+}
+
+# doc 161: the capacity marker of the goblins, whose rigs book Production Capacity too: the Inventions page of
+# the Boomworks (as the Boomworks plaque of the hub opens the hall, then its Inventions tab).
+DA_AM_open_boomworks_inventions = {
+	clr_country_flag = DA_RH_hub_on
+	DA_GB_open_boomworks = yes
+	set_variable = { which = DA_GB_page value = 1 }
+	clr_country_flag = DA_GB_guide
+}
+
+# doc 161 (30 November): the clicks of the markers. A click on any copy of a marker only fires the marker's
+# hidden event (DA_Attention_Markers_events.txt), whose immediate calls the _now effect. An event fired without
+# a delay runs its immediate at once, in the middle of the click (doc 111): the work is done as before, and EU4
+# copies it once when it loads the game, not once a copy of the marker.
+DA_AM_click_research = { hidden_effect = { country_event = { id = DA_AM.10 } } }
+DA_AM_click_research_now = {
+	DA_AM_open_projects_research = yes
+}
+DA_AM_click_school = { hidden_effect = { country_event = { id = DA_AM.11 } } }
+DA_AM_click_school_now = {
+	DA_AM_open_school_page = yes
+}
+DA_AM_click_facility = { hidden_effect = { country_event = { id = DA_AM.12 } } }
+DA_AM_click_facility_now = {
+	DA_AM_open_hall = { page = research_facility }
+}
+DA_AM_click_capacity = { hidden_effect = { country_event = { id = DA_AM.13 } } }
+DA_AM_click_capacity_now = {
+	if = { limit = { culture_group = dwarven } DA_AM_open_hall = { page = inventions } } if = { limit = { NOT = { culture_group = dwarven } has_estate = estate_da_tinker_bosses } DA_AM_open_boomworks_inventions = yes }
+}
+DA_AM_click_works = { hidden_effect = { country_event = { id = DA_AM.14 } } }
+DA_AM_click_works_now = {
+	DA_AM_open_halted_wonder = yes
+}
+DA_AM_click_el_exp = { hidden_effect = { country_event = { id = DA_AM.15 } } }
+DA_AM_click_el_exp_now = {
+	DA_AM_open_ready_ruin = yes
+}
+DA_AM_click_el_level = { hidden_effect = { country_event = { id = DA_AM.16 } } }
+DA_AM_click_el_level_now = {
+	DA_EL_open_archive = yes clr_country_flag = DA_EL_pg_arts clr_country_flag = DA_EL_pg_marvels clr_country_flag = DA_EL_pg_ruins clr_country_flag = DA_EL_pg_guide
+}
+DA_AM_click_el_aside = { hidden_effect = { country_event = { id = DA_AM.17 } } }
+DA_AM_click_el_aside_now = {
+	DA_EL_open_archive = yes clr_country_flag = DA_EL_pg_arts clr_country_flag = DA_EL_pg_marvels clr_country_flag = DA_EL_pg_ruins clr_country_flag = DA_EL_pg_guide set_country_flag = DA_EL_pg_arts
+}
+DA_AM_click_el_marvel = { hidden_effect = { country_event = { id = DA_AM.18 } } }
+DA_AM_click_el_marvel_now = {
+	DA_EL_open_archive = yes clr_country_flag = DA_EL_pg_arts clr_country_flag = DA_EL_pg_marvels clr_country_flag = DA_EL_pg_ruins clr_country_flag = DA_EL_pg_guide set_country_flag = DA_EL_pg_marvels
+}
+DA_AM_click_explore = { hidden_effect = { country_event = { id = DA_AM.19 } } }
+DA_AM_click_explore_now = {
+	DA_AM_goto_ready_hold = yes
+}

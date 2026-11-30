@@ -177,3 +177,46 @@ DA_AM_any_works_halted = {
 		DA_AM_works_halted_4311 = yes
 	}
 }
+
+# doc 161: when each marker is due. A copy of a marker counts how many of the markers before it are due.
+DA_AM_on_research = {
+	NOT = { has_country_flag = DA_research_in_progress } OR = { DA_GN_has_bench = yes NOT = { DA_SCH_studying_any = yes } }
+}
+DA_AM_on_school = {
+	DA_AM_any_school_ready = yes
+}
+DA_AM_on_facility = {
+	DA_AM_rf_can_expand = yes
+}
+DA_AM_on_capacity = {
+	has_country_modifier = DA_over_production_cap
+}
+DA_AM_on_works = {
+	DA_AM_any_works_halted = yes
+}
+DA_AM_on_el_exp = {
+	has_country_flag = DA_AM_el_exp
+}
+DA_AM_on_el_level = {
+	has_country_flag = DA_AM_el_level
+}
+DA_AM_on_el_aside = {
+	has_country_flag = DA_AM_el_aside
+}
+DA_AM_on_el_marvel = {
+	has_country_flag = DA_AM_el_marvel
+}
+DA_AM_on_explore = {
+	any_owned_province = { OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } DA_HX_can_send = yes }
+}
+
+# doc 161: a ruin of ours from which an expedition can set out now, as DA_EL_rdy_exp reads it (province scope;
+# ROOT is the country)
+DA_AM_ruin_ready = {
+	owned_by = ROOT
+	has_province_flag = DA_RX_site_f
+	NOT = { DA_RX_lz = yes }
+	DA_RX_idle = yes
+	DA_RX_room = yes
+	DA_RX_affordable = yes
+}

@@ -1,0 +1,40 @@
+# doc 161 (apply_evening_fixes_2026-11-29.py): the state tab of the province view.
+# Under the state tab the game keeps the province window drawn and puts the state window over it, so the panels
+# that stand right of the province window stay on screen. While one of them is open in this province, the
+# transparent DA_state_tab_closer lies over the state tab (interface/provinceview.gui, DA_STATE_TAB): its click
+# closes them, and the tab answers the next click. Province scope; FROM is the player. The conditions are those
+# of the six panels: DA_RX_Ruin_Excavation.txt, DA_Hold_Exploration_interface.txt,
+# DA_Legendary_Encounter_interface.txt, DA_Mega_Engineering_interface.txt, DA_province_services.txt.
+
+custom_button = {
+	name = DA_state_tab_closer
+	tooltip = DA_state_tab_closer_tt
+	potential = {
+		owned_by = FROM
+		OR = {
+			AND = { has_province_flag = DA_RX_open DA_RX_site = yes }
+			has_province_flag = DA_HX_open
+			AND = { has_province_flag = DA_LE_open DA_LE_province_has_legend = yes }
+			FROM = {
+				OR = {
+					has_country_flag = DA_province_mega_engineering_open
+					has_country_flag = DA_province_medicine_open
+					has_country_flag = DA_province_fortifications_open
+				}
+			}
+		}
+	}
+	trigger = { hidden_trigger = { always = yes } }
+	effect = {
+		hidden_effect = {
+			clr_province_flag = DA_RX_open
+			clr_province_flag = DA_HX_open
+			clr_province_flag = DA_LE_open
+			FROM = {
+				clr_country_flag = DA_province_mega_engineering_open
+				clr_country_flag = DA_province_medicine_open
+				clr_country_flag = DA_province_fortifications_open
+			}
+		}
+	}
+}

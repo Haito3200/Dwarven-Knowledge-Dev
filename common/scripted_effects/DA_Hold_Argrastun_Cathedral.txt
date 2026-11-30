@@ -1,4 +1,9 @@
+# The shrines of the Argrastun Cathedral (Ovdal-az-An, 4284). Written by "Claude files/tools/apply_argrastun_shrines_2026-11-29.py";
+# the tables are in argrastun_shrines_base.py.
 
+# Empties one shrine before it is dedicated again: shrine = sec_1 / sec_2 / Main, and secondary = yes for the two
+# secondary shrines or main = yes for the nave (the clans of Runefather Worship bless only the secondary shrines,
+# the Runefather only the nave).
 Da_Remove_Argrastun_Blessings_effect = {
 	remove_country_modifier = DA_Argrastun_Cathedral.$shrine$.dagrin
 	remove_country_modifier = DA_Argrastun_Cathedral.$shrine$.anvelind
@@ -20,7 +25,6 @@ Da_Remove_Argrastun_Blessings_effect = {
 	remove_country_modifier = DA_Argrastun_Cathedral.$shrine$.lorgrim
 	remove_country_modifier = DA_Argrastun_Cathedral.$shrine$.lorgram
 	remove_country_modifier = DA_Argrastun_Cathedral.$shrine$.grobilazk
-
 	remove_country_modifier = DA_Argrastun_Cathedral.$shrine$.dagrin_a
 	remove_country_modifier = DA_Argrastun_Cathedral.$shrine$.gimron
 	remove_country_modifier = DA_Argrastun_Cathedral.$shrine$.hehogrim
@@ -30,4 +34,139 @@ Da_Remove_Argrastun_Blessings_effect = {
 	remove_country_modifier = DA_Argrastun_Cathedral.$shrine$.balgar
 	remove_country_modifier = DA_Argrastun_Cathedral.$shrine$.krummul
 	remove_country_modifier = DA_Argrastun_Cathedral.$shrine$.murri
+	[[secondary]
+		remove_country_modifier = DA_Argrastun_Cathedral.$shrine$.Clan_Shadowhammer
+		remove_country_modifier = DA_Argrastun_Cathedral.$shrine$.Clan_Darkstone
+		remove_country_modifier = DA_Argrastun_Cathedral.$shrine$.Groedi_az_an
+		remove_country_modifier = DA_Argrastun_Cathedral.$shrine$.Amlruzskappa
+		remove_country_modifier = DA_Argrastun_Cathedral.$shrine$.Furdanhund
+	]
+	[[main]
+		remove_country_modifier = DA_Argrastun_Cathedral.$shrine$.Runefather
+	]
+}
+
+# One god or ancestor per shrine. A save from before 29 November 2026 may have the same patron in two shrines.
+# DA_initialise_interface_variables calls this when the hall opens; EU4 copies it into each of its callers, so it
+# stays small (doc 111): until the hidden event DA_Hold_Ovdal_Az_An.5 has looked once, it fires that event.
+DA_AC_settle_double_patrons = {
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_country_flag = DA_AC_patrons_checked } }
+			country_event = { id = DA_Hold_Ovdal_Az_An.5 }
+		}
+	}
+}
+
+# Run by DA_Hold_Ovdal_Az_An.5 only. The second shrine of each pair is emptied (the nave keeps its patron over a secondary
+# shrine) and what that secondary shrine cost is given back; DA_Hold_Ovdal_Az_An.4 tells the player.
+DA_AC_settle_double_patrons_now = {
+	if = {
+		limit = { DA_AC_has_double_patron = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.dagrin has_country_modifier = DA_Argrastun_Cathedral.sec_1.dagrin } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.dagrin DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.dagrin_a has_country_modifier = DA_Argrastun_Cathedral.sec_1.dagrin } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.dagrin DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.anvelind has_country_modifier = DA_Argrastun_Cathedral.sec_1.anvelind } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.anvelind DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.durvorazir has_country_modifier = DA_Argrastun_Cathedral.sec_1.durvorazir } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.durvorazir DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.margurz has_country_modifier = DA_Argrastun_Cathedral.sec_1.margurz } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.margurz DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.miradeth has_country_modifier = DA_Argrastun_Cathedral.sec_1.miradeth } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.miradeth DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.azmirethazin has_country_modifier = DA_Argrastun_Cathedral.sec_1.azmirethazin } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.azmirethazin DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.argezenna has_country_modifier = DA_Argrastun_Cathedral.sec_1.argezenna } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.argezenna DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.auirikus has_country_modifier = DA_Argrastun_Cathedral.sec_1.auirikus } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.auirikus DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.urisazirn has_country_modifier = DA_Argrastun_Cathedral.sec_1.urisazirn } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.urisazirn DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.dolurazan has_country_modifier = DA_Argrastun_Cathedral.sec_1.dolurazan } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.dolurazan DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.derzobrazan has_country_modifier = DA_Argrastun_Cathedral.sec_1.derzobrazan } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.derzobrazan DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.bervinazan has_country_modifier = DA_Argrastun_Cathedral.sec_1.bervinazan } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.bervinazan DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.karazlov has_country_modifier = DA_Argrastun_Cathedral.sec_1.karazlov } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.karazlov DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.grimthar has_country_modifier = DA_Argrastun_Cathedral.sec_1.grimthar } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.grimthar DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.verdrik has_country_modifier = DA_Argrastun_Cathedral.sec_1.verdrik } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.verdrik DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.thyrfen has_country_modifier = DA_Argrastun_Cathedral.sec_1.thyrfen } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.thyrfen DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.werdun has_country_modifier = DA_Argrastun_Cathedral.sec_1.werdun } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.werdun DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.lorgrim has_country_modifier = DA_Argrastun_Cathedral.sec_1.lorgrim } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.lorgrim DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.lorgram has_country_modifier = DA_Argrastun_Cathedral.sec_1.lorgram } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.lorgram DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.grobilazk has_country_modifier = DA_Argrastun_Cathedral.sec_1.grobilazk } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.grobilazk DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.dagrin has_country_modifier = DA_Argrastun_Cathedral.sec_1.dagrin_a } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.dagrin_a DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.dagrin_a has_country_modifier = DA_Argrastun_Cathedral.sec_1.dagrin_a } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.dagrin_a DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.gimron has_country_modifier = DA_Argrastun_Cathedral.sec_1.gimron } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.gimron DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.hehogrim has_country_modifier = DA_Argrastun_Cathedral.sec_1.hehogrim } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.hehogrim DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.mellegar has_country_modifier = DA_Argrastun_Cathedral.sec_1.mellegar } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.mellegar DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.urist has_country_modifier = DA_Argrastun_Cathedral.sec_1.urist } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.urist DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.quila has_country_modifier = DA_Argrastun_Cathedral.sec_1.quila } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.quila DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.balgar has_country_modifier = DA_Argrastun_Cathedral.sec_1.balgar } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.balgar DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.krummul has_country_modifier = DA_Argrastun_Cathedral.sec_1.krummul } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.krummul DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.murri has_country_modifier = DA_Argrastun_Cathedral.sec_1.murri } remove_country_modifier = DA_Argrastun_Cathedral.sec_1.murri DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.dagrin has_country_modifier = DA_Argrastun_Cathedral.sec_2.dagrin } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.dagrin DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.dagrin_a has_country_modifier = DA_Argrastun_Cathedral.sec_2.dagrin } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.dagrin DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.anvelind has_country_modifier = DA_Argrastun_Cathedral.sec_2.anvelind } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.anvelind DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.durvorazir has_country_modifier = DA_Argrastun_Cathedral.sec_2.durvorazir } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.durvorazir DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.margurz has_country_modifier = DA_Argrastun_Cathedral.sec_2.margurz } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.margurz DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.miradeth has_country_modifier = DA_Argrastun_Cathedral.sec_2.miradeth } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.miradeth DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.azmirethazin has_country_modifier = DA_Argrastun_Cathedral.sec_2.azmirethazin } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.azmirethazin DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.argezenna has_country_modifier = DA_Argrastun_Cathedral.sec_2.argezenna } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.argezenna DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.auirikus has_country_modifier = DA_Argrastun_Cathedral.sec_2.auirikus } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.auirikus DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.urisazirn has_country_modifier = DA_Argrastun_Cathedral.sec_2.urisazirn } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.urisazirn DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.dolurazan has_country_modifier = DA_Argrastun_Cathedral.sec_2.dolurazan } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.dolurazan DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.derzobrazan has_country_modifier = DA_Argrastun_Cathedral.sec_2.derzobrazan } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.derzobrazan DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.bervinazan has_country_modifier = DA_Argrastun_Cathedral.sec_2.bervinazan } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.bervinazan DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.karazlov has_country_modifier = DA_Argrastun_Cathedral.sec_2.karazlov } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.karazlov DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.grimthar has_country_modifier = DA_Argrastun_Cathedral.sec_2.grimthar } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.grimthar DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.verdrik has_country_modifier = DA_Argrastun_Cathedral.sec_2.verdrik } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.verdrik DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.thyrfen has_country_modifier = DA_Argrastun_Cathedral.sec_2.thyrfen } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.thyrfen DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.werdun has_country_modifier = DA_Argrastun_Cathedral.sec_2.werdun } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.werdun DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.lorgrim has_country_modifier = DA_Argrastun_Cathedral.sec_2.lorgrim } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.lorgrim DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.lorgram has_country_modifier = DA_Argrastun_Cathedral.sec_2.lorgram } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.lorgram DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.grobilazk has_country_modifier = DA_Argrastun_Cathedral.sec_2.grobilazk } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.grobilazk DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.dagrin has_country_modifier = DA_Argrastun_Cathedral.sec_2.dagrin_a } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.dagrin_a DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.dagrin_a has_country_modifier = DA_Argrastun_Cathedral.sec_2.dagrin_a } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.dagrin_a DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.gimron has_country_modifier = DA_Argrastun_Cathedral.sec_2.gimron } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.gimron DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.hehogrim has_country_modifier = DA_Argrastun_Cathedral.sec_2.hehogrim } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.hehogrim DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.mellegar has_country_modifier = DA_Argrastun_Cathedral.sec_2.mellegar } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.mellegar DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.urist has_country_modifier = DA_Argrastun_Cathedral.sec_2.urist } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.urist DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.quila has_country_modifier = DA_Argrastun_Cathedral.sec_2.quila } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.quila DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.balgar has_country_modifier = DA_Argrastun_Cathedral.sec_2.balgar } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.balgar DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.krummul has_country_modifier = DA_Argrastun_Cathedral.sec_2.krummul } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.krummul DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.Main.murri has_country_modifier = DA_Argrastun_Cathedral.sec_2.murri } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.murri DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.dagrin has_country_modifier = DA_Argrastun_Cathedral.sec_2.dagrin } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.dagrin DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.dagrin_a has_country_modifier = DA_Argrastun_Cathedral.sec_2.dagrin } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.dagrin DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.anvelind has_country_modifier = DA_Argrastun_Cathedral.sec_2.anvelind } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.anvelind DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.durvorazir has_country_modifier = DA_Argrastun_Cathedral.sec_2.durvorazir } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.durvorazir DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.margurz has_country_modifier = DA_Argrastun_Cathedral.sec_2.margurz } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.margurz DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.miradeth has_country_modifier = DA_Argrastun_Cathedral.sec_2.miradeth } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.miradeth DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.azmirethazin has_country_modifier = DA_Argrastun_Cathedral.sec_2.azmirethazin } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.azmirethazin DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.argezenna has_country_modifier = DA_Argrastun_Cathedral.sec_2.argezenna } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.argezenna DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.auirikus has_country_modifier = DA_Argrastun_Cathedral.sec_2.auirikus } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.auirikus DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.urisazirn has_country_modifier = DA_Argrastun_Cathedral.sec_2.urisazirn } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.urisazirn DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.dolurazan has_country_modifier = DA_Argrastun_Cathedral.sec_2.dolurazan } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.dolurazan DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.derzobrazan has_country_modifier = DA_Argrastun_Cathedral.sec_2.derzobrazan } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.derzobrazan DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.bervinazan has_country_modifier = DA_Argrastun_Cathedral.sec_2.bervinazan } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.bervinazan DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.karazlov has_country_modifier = DA_Argrastun_Cathedral.sec_2.karazlov } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.karazlov DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.grimthar has_country_modifier = DA_Argrastun_Cathedral.sec_2.grimthar } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.grimthar DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.verdrik has_country_modifier = DA_Argrastun_Cathedral.sec_2.verdrik } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.verdrik DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.thyrfen has_country_modifier = DA_Argrastun_Cathedral.sec_2.thyrfen } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.thyrfen DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.werdun has_country_modifier = DA_Argrastun_Cathedral.sec_2.werdun } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.werdun DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.lorgrim has_country_modifier = DA_Argrastun_Cathedral.sec_2.lorgrim } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.lorgrim DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.lorgram has_country_modifier = DA_Argrastun_Cathedral.sec_2.lorgram } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.lorgram DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.grobilazk has_country_modifier = DA_Argrastun_Cathedral.sec_2.grobilazk } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.grobilazk DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.dagrin has_country_modifier = DA_Argrastun_Cathedral.sec_2.dagrin_a } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.dagrin_a DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.dagrin_a has_country_modifier = DA_Argrastun_Cathedral.sec_2.dagrin_a } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.dagrin_a DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.gimron has_country_modifier = DA_Argrastun_Cathedral.sec_2.gimron } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.gimron DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.hehogrim has_country_modifier = DA_Argrastun_Cathedral.sec_2.hehogrim } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.hehogrim DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.mellegar has_country_modifier = DA_Argrastun_Cathedral.sec_2.mellegar } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.mellegar DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.urist has_country_modifier = DA_Argrastun_Cathedral.sec_2.urist } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.urist DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.quila has_country_modifier = DA_Argrastun_Cathedral.sec_2.quila } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.quila DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.balgar has_country_modifier = DA_Argrastun_Cathedral.sec_2.balgar } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.balgar DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.krummul has_country_modifier = DA_Argrastun_Cathedral.sec_2.krummul } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.krummul DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.murri has_country_modifier = DA_Argrastun_Cathedral.sec_2.murri } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.murri DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.Clan_Shadowhammer has_country_modifier = DA_Argrastun_Cathedral.sec_2.Clan_Shadowhammer } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.Clan_Shadowhammer DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.Clan_Darkstone has_country_modifier = DA_Argrastun_Cathedral.sec_2.Clan_Darkstone } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.Clan_Darkstone DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.Groedi_az_an has_country_modifier = DA_Argrastun_Cathedral.sec_2.Groedi_az_an } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.Groedi_az_an DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.Amlruzskappa has_country_modifier = DA_Argrastun_Cathedral.sec_2.Amlruzskappa } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.Amlruzskappa DA_AC_refund_shrine = yes }
+		if = { limit = { has_country_modifier = DA_Argrastun_Cathedral.sec_1.Furdanhund has_country_modifier = DA_Argrastun_Cathedral.sec_2.Furdanhund } remove_country_modifier = DA_Argrastun_Cathedral.sec_2.Furdanhund DA_AC_refund_shrine = yes }
+		country_event = { id = DA_Hold_Ovdal_Az_An.4 }
+	}
+}
+
+# What a secondary shrine cost: 350 ducats and 5 Enchanted Building Material.
+DA_AC_refund_shrine = {
+	add_treasury = 350
+	change_variable = { which = DA_enchanted_building_material_total value = 5 }
 }

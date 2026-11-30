@@ -636,6 +636,10 @@ DA_KB_refresh = {
 		change_variable = { which = DA_KB_tolerance value = 2 }
 	}
 	change_variable = { which = DA_KB_tolerance which = DA_KB_stable_mutations }
+	if = {
+		limit = { has_country_modifier = DA_KB_first_nest }
+		change_variable = { which = DA_KB_tolerance value = 1 }
+	}
 	set_variable = { which = DA_KB_band value = 0 }
 	set_variable = { which = DA_KB_x which = DA_KB_strain }
 	multiply_variable = { which = DA_KB_x value = 2 }
@@ -843,6 +847,10 @@ DA_KB_monthly = {
 	}
 	DA_KB_monthly_works = yes
 	DA_KB_forge_tick = yes
+	if = {
+		limit = { has_country_flag = DA_KB_lair_out }
+		DA_KB_lair_tick = yes
+	}
 }
 # The yearly pulse: dragon remains give Essence; the Iron Wyrm ages; the inventions (doc 67): their yields, the
 # capacity they book, and the AI's.
@@ -860,6 +868,7 @@ DA_KB_yearly = {
 	}
 	DA_KB_yearly_works = yes
 	DA_KB_inv_yearly = yes
+	DA_KB_chronicle_pulse = yes
 }
 
 # Which table a strain event rolls on: Rejection for a Brass-heavy realm, Mutation for a Blood-heavy one, either
@@ -4056,6 +4065,311 @@ DA_KB_ai_tile = {
 			flag = PR_KB_Chimera
 			time = 96
 			steam = yes
+		}
+	}
+}
+
+# ---- doc 162: the dragon lairs (kobold_lairs_162.py) ----
+# Send a party (the Lairs page's button): pay, and the months of the way down; a pilgrimage once every ring is open.
+DA_KB_lair_send.depths = {
+	set_country_flag = DA_KB_lair_out
+	set_variable = { which = DA_KB_lair_job value = 1 }
+	if = {
+		limit = { DA_KB_lair_open.depths = yes }
+		add_treasury = -100
+		clr_country_flag = DA_KB_pilgrim.depths
+		set_country_flag = DA_KB_pilgrim.depths
+		set_variable = { which = DA_KB_lair_ring value = 9 }
+		set_variable = { which = DA_KB_lair_months value = 2 }
+	}
+	if = {
+		limit = { NOT = { DA_KB_lair_open.depths = yes } is_variable_equal = { which = DA_KB_lair_depths value = 0 } }
+		add_treasury = -100
+		add_manpower = -0.5
+		set_variable = { which = DA_KB_lair_ring value = 1 }
+		set_variable = { which = DA_KB_lair_months value = 2 }
+	}
+	if = {
+		limit = { NOT = { DA_KB_lair_open.depths = yes } is_variable_equal = { which = DA_KB_lair_depths value = 1 } }
+		add_treasury = -200
+		add_manpower = -1
+		set_variable = { which = DA_KB_lair_ring value = 2 }
+		set_variable = { which = DA_KB_lair_months value = 3 }
+	}
+	if = {
+		limit = { NOT = { DA_KB_lair_open.depths = yes } is_variable_equal = { which = DA_KB_lair_depths value = 2 } }
+		add_treasury = -350
+		add_manpower = -1.5
+		set_variable = { which = DA_KB_lair_ring value = 3 }
+		set_variable = { which = DA_KB_lair_months value = 4 }
+	}
+	if = {
+		limit = { NOT = { DA_KB_lair_open.depths = yes } is_variable_equal = { which = DA_KB_lair_depths value = 3 } }
+		add_treasury = -500
+		add_manpower = -2
+		set_variable = { which = DA_KB_lair_ring value = 4 }
+		set_variable = { which = DA_KB_lair_months value = 6 }
+	}
+	set_variable = { which = DA_KB_lair_total which = DA_KB_lair_months }
+	set_variable = { which = DA_KB_lair_gone value = 0 }
+	set_variable = { which = DA_KB_lair_pct value = 0 }
+	set_variable = { which = DA_KB_sel value = 21 }
+}
+DA_KB_lair_send.mire = {
+	set_country_flag = DA_KB_lair_out
+	set_variable = { which = DA_KB_lair_job value = 2 }
+	if = {
+		limit = { DA_KB_lair_open.mire = yes }
+		add_treasury = -100
+		clr_country_flag = DA_KB_pilgrim.mire
+		set_country_flag = DA_KB_pilgrim.mire
+		set_variable = { which = DA_KB_lair_ring value = 9 }
+		set_variable = { which = DA_KB_lair_months value = 2 }
+	}
+	if = {
+		limit = { NOT = { DA_KB_lair_open.mire = yes } is_variable_equal = { which = DA_KB_lair_mire value = 0 } }
+		if = {
+			limit = { OR = { has_church_aspect = black_dragon_1_base has_church_aspect = black_dragon_1_upgraded has_church_aspect = black_dragon_2_base has_church_aspect = black_dragon_2_upgraded has_church_aspect = black_dragon_3_base has_church_aspect = black_dragon_3_upgraded } }
+			add_treasury = -75
+		}
+		if = {
+			limit = { NOT = { OR = { has_church_aspect = black_dragon_1_base has_church_aspect = black_dragon_1_upgraded has_church_aspect = black_dragon_2_base has_church_aspect = black_dragon_2_upgraded has_church_aspect = black_dragon_3_base has_church_aspect = black_dragon_3_upgraded } } }
+			add_treasury = -100
+		}
+		add_manpower = -0.5
+		set_variable = { which = DA_KB_lair_ring value = 1 }
+		set_variable = { which = DA_KB_lair_months value = 2 }
+	}
+	if = {
+		limit = { NOT = { DA_KB_lair_open.mire = yes } is_variable_equal = { which = DA_KB_lair_mire value = 1 } }
+		if = {
+			limit = { OR = { has_church_aspect = black_dragon_1_base has_church_aspect = black_dragon_1_upgraded has_church_aspect = black_dragon_2_base has_church_aspect = black_dragon_2_upgraded has_church_aspect = black_dragon_3_base has_church_aspect = black_dragon_3_upgraded } }
+			add_treasury = -150
+		}
+		if = {
+			limit = { NOT = { OR = { has_church_aspect = black_dragon_1_base has_church_aspect = black_dragon_1_upgraded has_church_aspect = black_dragon_2_base has_church_aspect = black_dragon_2_upgraded has_church_aspect = black_dragon_3_base has_church_aspect = black_dragon_3_upgraded } } }
+			add_treasury = -200
+		}
+		add_manpower = -1
+		set_variable = { which = DA_KB_lair_ring value = 2 }
+		set_variable = { which = DA_KB_lair_months value = 3 }
+	}
+	if = {
+		limit = { NOT = { DA_KB_lair_open.mire = yes } is_variable_equal = { which = DA_KB_lair_mire value = 2 } }
+		if = {
+			limit = { OR = { has_church_aspect = black_dragon_1_base has_church_aspect = black_dragon_1_upgraded has_church_aspect = black_dragon_2_base has_church_aspect = black_dragon_2_upgraded has_church_aspect = black_dragon_3_base has_church_aspect = black_dragon_3_upgraded } }
+			add_treasury = -262
+		}
+		if = {
+			limit = { NOT = { OR = { has_church_aspect = black_dragon_1_base has_church_aspect = black_dragon_1_upgraded has_church_aspect = black_dragon_2_base has_church_aspect = black_dragon_2_upgraded has_church_aspect = black_dragon_3_base has_church_aspect = black_dragon_3_upgraded } } }
+			add_treasury = -350
+		}
+		add_manpower = -1.5
+		set_variable = { which = DA_KB_lair_ring value = 3 }
+		set_variable = { which = DA_KB_lair_months value = 4 }
+	}
+	if = {
+		limit = { NOT = { DA_KB_lair_open.mire = yes } is_variable_equal = { which = DA_KB_lair_mire value = 3 } }
+		if = {
+			limit = { OR = { has_church_aspect = black_dragon_1_base has_church_aspect = black_dragon_1_upgraded has_church_aspect = black_dragon_2_base has_church_aspect = black_dragon_2_upgraded has_church_aspect = black_dragon_3_base has_church_aspect = black_dragon_3_upgraded } }
+			add_treasury = -375
+		}
+		if = {
+			limit = { NOT = { OR = { has_church_aspect = black_dragon_1_base has_church_aspect = black_dragon_1_upgraded has_church_aspect = black_dragon_2_base has_church_aspect = black_dragon_2_upgraded has_church_aspect = black_dragon_3_base has_church_aspect = black_dragon_3_upgraded } } }
+			add_treasury = -500
+		}
+		add_manpower = -2
+		set_variable = { which = DA_KB_lair_ring value = 4 }
+		set_variable = { which = DA_KB_lair_months value = 6 }
+	}
+	set_variable = { which = DA_KB_lair_total which = DA_KB_lair_months }
+	set_variable = { which = DA_KB_lair_gone value = 0 }
+	set_variable = { which = DA_KB_lair_pct value = 0 }
+	set_variable = { which = DA_KB_sel value = 22 }
+}
+DA_KB_lair_send.vaeng = {
+	set_country_flag = DA_KB_lair_out
+	set_variable = { which = DA_KB_lair_job value = 3 }
+	if = {
+		limit = { DA_KB_lair_open.vaeng = yes }
+		add_treasury = -100
+		clr_country_flag = DA_KB_pilgrim.vaeng
+		set_country_flag = DA_KB_pilgrim.vaeng
+		set_variable = { which = DA_KB_lair_ring value = 9 }
+		set_variable = { which = DA_KB_lair_months value = 2 }
+	}
+	if = {
+		limit = { NOT = { DA_KB_lair_open.vaeng = yes } is_variable_equal = { which = DA_KB_lair_vaeng value = 0 } }
+		add_treasury = -100
+		add_manpower = -0.5
+		set_variable = { which = DA_KB_lair_ring value = 1 }
+		set_variable = { which = DA_KB_lair_months value = 2 }
+	}
+	if = {
+		limit = { NOT = { DA_KB_lair_open.vaeng = yes } is_variable_equal = { which = DA_KB_lair_vaeng value = 1 } }
+		add_treasury = -200
+		add_manpower = -1
+		set_variable = { which = DA_KB_lair_ring value = 2 }
+		set_variable = { which = DA_KB_lair_months value = 3 }
+	}
+	set_variable = { which = DA_KB_lair_total which = DA_KB_lair_months }
+	set_variable = { which = DA_KB_lair_gone value = 0 }
+	set_variable = { which = DA_KB_lair_pct value = 0 }
+	set_variable = { which = DA_KB_sel value = 23 }
+}
+# the monthly tick (DA_KB_monthly): the party goes down; at the bottom, the hidden roll of its report
+DA_KB_lair_tick = {
+	change_variable = { which = DA_KB_lair_months value = -1 }
+	change_variable = { which = DA_KB_lair_gone value = 1 }
+	set_variable = { which = DA_KB_lair_pct which = DA_KB_lair_gone }
+	multiply_variable = { which = DA_KB_lair_pct value = 100 }
+	divide_variable = { which = DA_KB_lair_pct which = DA_KB_lair_total }
+	if = {
+		limit = { NOT = { check_variable = { which = DA_KB_lair_months value = 1 } } }
+		clr_country_flag = DA_KB_lair_out
+		country_event = { id = DA_KB_event.110 }
+	}
+}
+# the report's outcome (DA_KB_lair_outcome) and the ring it opens; the dice are in the hidden event DA_KB_event.110
+DA_KB_lair_roll = {
+	if = {
+		limit = { is_variable_equal = { which = DA_KB_lair_job value = 1 } }
+		4645 = { save_event_target_as = DA_KB_goto_lair }
+		if = {
+			limit = { is_variable_equal = { which = DA_KB_lair_ring value = 9 } }
+			set_variable = { which = DA_KB_lair_outcome value = 99 }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_KB_lair_ring value = 4 } }
+			set_variable = { which = DA_KB_lair_outcome value = 91 }
+			change_variable = { which = DA_KB_lair_depths value = 1 }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_KB_lair_ring value = 1 } }
+			random_list = {
+				40 = { set_variable = { which = DA_KB_lair_outcome value = 11 } }
+				30 = { set_variable = { which = DA_KB_lair_outcome value = 12 } }
+				30 = { set_variable = { which = DA_KB_lair_outcome value = 13 } }
+			}
+			change_variable = { which = DA_KB_lair_depths value = 1 }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_KB_lair_ring value = 2 } }
+			random_list = {
+				40 = { set_variable = { which = DA_KB_lair_outcome value = 21 } }
+				30 = { set_variable = { which = DA_KB_lair_outcome value = 22 } }
+				30 = { set_variable = { which = DA_KB_lair_outcome value = 23 } }
+			}
+			change_variable = { which = DA_KB_lair_depths value = 1 }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_KB_lair_ring value = 3 } }
+			random_list = {
+				40 = { set_variable = { which = DA_KB_lair_outcome value = 31 } }
+				30 = { set_variable = { which = DA_KB_lair_outcome value = 32 } }
+				30 = { set_variable = { which = DA_KB_lair_outcome value = 33 } }
+			}
+			change_variable = { which = DA_KB_lair_depths value = 1 }
+		}
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_KB_lair_job value = 2 } }
+		229 = { save_event_target_as = DA_KB_goto_lair }
+		if = {
+			limit = { is_variable_equal = { which = DA_KB_lair_ring value = 9 } }
+			set_variable = { which = DA_KB_lair_outcome value = 99 }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_KB_lair_ring value = 4 } }
+			set_variable = { which = DA_KB_lair_outcome value = 92 }
+			change_variable = { which = DA_KB_lair_mire value = 1 }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_KB_lair_ring value = 1 } }
+			random_list = {
+				40 = { set_variable = { which = DA_KB_lair_outcome value = 11 } }
+				30 = { set_variable = { which = DA_KB_lair_outcome value = 12 } }
+				30 = { set_variable = { which = DA_KB_lair_outcome value = 13 } }
+			}
+			change_variable = { which = DA_KB_lair_mire value = 1 }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_KB_lair_ring value = 2 } }
+			random_list = {
+				40 = { set_variable = { which = DA_KB_lair_outcome value = 21 } }
+				30 = { set_variable = { which = DA_KB_lair_outcome value = 22 } }
+				30 = { set_variable = { which = DA_KB_lair_outcome value = 23 } }
+			}
+			change_variable = { which = DA_KB_lair_mire value = 1 }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_KB_lair_ring value = 3 } }
+			random_list = {
+				40 = { set_variable = { which = DA_KB_lair_outcome value = 31 } }
+				30 = { set_variable = { which = DA_KB_lair_outcome value = 32 } }
+				30 = { set_variable = { which = DA_KB_lair_outcome value = 33 } }
+			}
+			change_variable = { which = DA_KB_lair_mire value = 1 }
+		}
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_KB_lair_job value = 3 } }
+		6271 = { save_event_target_as = DA_KB_goto_lair }
+		if = {
+			limit = { is_variable_equal = { which = DA_KB_lair_ring value = 9 } }
+			set_variable = { which = DA_KB_lair_outcome value = 99 }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_KB_lair_ring value = 2 } }
+			set_variable = { which = DA_KB_lair_outcome value = 93 }
+			change_variable = { which = DA_KB_lair_vaeng value = 1 }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_KB_lair_ring value = 1 } }
+			random_list = {
+				40 = { set_variable = { which = DA_KB_lair_outcome value = 11 } }
+				30 = { set_variable = { which = DA_KB_lair_outcome value = 12 } }
+				30 = { set_variable = { which = DA_KB_lair_outcome value = 13 } }
+			}
+			change_variable = { which = DA_KB_lair_vaeng value = 1 }
+		}
+	}
+	country_event = { id = DA_KB_event.111 }
+}
+# Go to the lair or the dragon's hold (the Lairs page): an event whose button centres the map on it
+DA_KB_lair_goto.depths = {
+	4645 = { save_event_target_as = DA_KB_goto_lair }
+	set_variable = { which = DA_KB_goto_row value = 1 }
+	country_event = { id = DA_KB_event.100 }
+}
+DA_KB_lair_goto.mire = {
+	229 = { save_event_target_as = DA_KB_goto_lair }
+	set_variable = { which = DA_KB_goto_row value = 2 }
+	country_event = { id = DA_KB_event.100 }
+}
+DA_KB_lair_goto.vaeng = {
+	6271 = { save_event_target_as = DA_KB_goto_lair }
+	set_variable = { which = DA_KB_goto_row value = 3 }
+	country_event = { id = DA_KB_event.100 }
+}
+DA_KB_lair_goto.nimrith = {
+	2863 = { save_event_target_as = DA_KB_goto_lair }
+	set_variable = { which = DA_KB_goto_row value = 4 }
+	country_event = { id = DA_KB_event.100 }
+}
+DA_KB_lair_goto.hunter = {
+	4217 = { save_event_target_as = DA_KB_goto_lair }
+	set_variable = { which = DA_KB_goto_row value = 5 }
+	country_event = { id = DA_KB_event.100 }
+}
+
+# ---- doc 162: the Brood Chronicle (DA_KB_yearly): one chance in 4 a year of the hidden roll DA_KB_event.80 ----
+DA_KB_chronicle_pulse = {
+	if = {
+		limit = { DA_KB_on = yes }
+		random = {
+			chance = 25
+			country_event = { id = DA_KB_event.80 }
 		}
 	}
 }

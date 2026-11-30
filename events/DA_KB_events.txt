@@ -570,3 +570,863 @@ country_event = {	# over capacity (DA_KB_inv_over_capacity; players only)
 	}
 }
 
+
+# ---- doc 162: the delve (Hold Exploration's floor tables, kobold finds; province events of the hold) ----
+province_event = {	# Malliath's Marrow (a kobold find of the floor tables, doc 162)
+	id = DA_KB_event.71
+	title = DA_KB_event.71.t
+	desc = DA_KB_event.71.d
+	picture = DA_KB_marrow_eventPicture
+
+	is_triggered_only = yes
+	immediate = { DA_pre_setting_Dig_level_as_explored = yes }
+
+	option = {
+		name = DA_KB_event.71.a
+		if = {
+			limit = { is_variable_equal = { which = DA_KB_delve_floor value = 7 } }
+			custom_tooltip = DA_KB_ess_tt.5
+			hidden_effect = { owner = { change_variable = { which = DA_KB_essence value = 5 } change_variable = { which = DA_KB_delve_essence value = 5 } } }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_KB_delve_floor value = 8 } }
+			custom_tooltip = DA_KB_ess_tt.5
+			hidden_effect = { owner = { change_variable = { which = DA_KB_essence value = 5 } change_variable = { which = DA_KB_delve_essence value = 5 } } }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_KB_delve_floor value = 9 } }
+			custom_tooltip = DA_KB_ess_tt.8
+			hidden_effect = { owner = { change_variable = { which = DA_KB_essence value = 8 } change_variable = { which = DA_KB_delve_essence value = 8 } } }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_KB_delve_floor value = 10 } }
+			custom_tooltip = DA_KB_ess_tt.8
+			hidden_effect = { owner = { change_variable = { which = DA_KB_essence value = 8 } change_variable = { which = DA_KB_delve_essence value = 8 } } }
+		}
+		if = {
+			limit = { is_variable_equal = { which = DA_KB_delve_floor value = 11 } }
+			custom_tooltip = DA_KB_ess_tt.12
+			hidden_effect = { owner = { change_variable = { which = DA_KB_essence value = 12 } change_variable = { which = DA_KB_delve_essence value = 12 } } }
+		}
+		hidden_effect = { owner = { change_variable = { which = DA_KB_marrow_n value = 1 } } }
+		DA_Set_level_as_explored = yes
+		ai_chance = { factor = 1 }
+	}
+	after = {
+		hidden_effect = {
+			owner = {
+				add_country_modifier = {
+					name = DA_ADK_menu_cooldown
+					duration = 10
+					hidden = yes
+				}
+			}
+		}
+		clr_province_flag = DA_expedition_in_progress
+	}
+}
+
+province_event = {	# Dragonbone Splinters (a kobold find of the floor tables, doc 162)
+	id = DA_KB_event.72
+	title = DA_KB_event.72.t
+	desc = DA_KB_event.72.d
+	picture = DA_KB_delve_eventPicture
+
+	is_triggered_only = yes
+	immediate = { DA_pre_setting_Dig_level_as_explored = yes }
+
+	option = {
+		name = DA_KB_event.72.a
+		custom_tooltip = DA_KB_ess_tt.2
+		hidden_effect = { owner = { change_variable = { which = DA_KB_essence value = 2 } change_variable = { which = DA_KB_delve_essence value = 2 } } }
+		DA_Set_level_as_explored = yes
+		ai_chance = { factor = 1 }
+	}
+	after = {
+		hidden_effect = {
+			owner = {
+				add_country_modifier = {
+					name = DA_ADK_menu_cooldown
+					duration = 10
+					hidden = yes
+				}
+			}
+		}
+		clr_province_flag = DA_expedition_in_progress
+	}
+}
+
+province_event = {	# An Old Warren (a kobold find of the floor tables, doc 162)
+	id = DA_KB_event.73
+	title = DA_KB_event.73.t
+	desc = DA_KB_event.73.d
+	picture = DA_KB_delve_eventPicture
+
+	is_triggered_only = yes
+	immediate = { DA_pre_setting_Dig_level_as_explored = yes }
+
+	option = {
+		name = DA_KB_event.73.a
+		add_base_manpower = 1
+		DA_Set_level_as_explored = yes
+		ai_chance = { factor = 1 }
+	}
+	after = {
+		hidden_effect = {
+			owner = {
+				add_country_modifier = {
+					name = DA_ADK_menu_cooldown
+					duration = 10
+					hidden = yes
+				}
+			}
+		}
+		clr_province_flag = DA_expedition_in_progress
+	}
+}
+
+province_event = {	# Dwarven Traps (a kobold find of the floor tables, doc 162)
+	id = DA_KB_event.74
+	title = DA_KB_event.74.t
+	desc = DA_KB_event.74.d
+	picture = DA_KB_traps_eventPicture
+
+	is_triggered_only = yes
+	immediate = { DA_pre_setting_Dig_level_as_explored = yes }
+
+	option = {
+		name = DA_KB_event.74.a
+		add_province_modifier = { name = DA_KB_trapseers duration = 3650 }
+		DA_Set_level_as_explored = yes
+		ai_chance = { factor = 1 }
+	}
+	after = {
+		hidden_effect = {
+			owner = {
+				add_country_modifier = {
+					name = DA_ADK_menu_cooldown
+					duration = 10
+					hidden = yes
+				}
+			}
+		}
+		clr_province_flag = DA_expedition_in_progress
+	}
+}
+
+province_event = {	# A Gnome Expedition (a kobold find of the floor tables, doc 162)
+	id = DA_KB_event.75
+	title = DA_KB_event.75.t
+	desc = DA_KB_event.75.d
+	picture = DA_KB_gnomes_eventPicture
+
+	is_triggered_only = yes
+	immediate = { DA_pre_setting_Dig_level_as_explored = yes }
+
+	option = {
+		name = DA_KB_event.75.parley
+		owner = {
+			custom_tooltip = DA_KB_gnome_parley_tt
+			add_prestige = 5
+			hidden_effect = {
+				change_variable = { which = DA_arcane_metal_total value = 2 }
+			}
+		}
+		DA_Set_level_as_explored = yes
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.75.ambush
+		owner = {
+			add_manpower = -0.5
+			add_prestige = 10
+		}
+		DA_Set_level_as_explored = yes
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.75.notes
+		owner = {
+			custom_tooltip = DA_KB_gnome_notes_tt
+			add_prestige = -5
+			hidden_effect = {
+				change_variable = { which = DA_arcane_metal_total value = 5 }
+			}
+		}
+		DA_Set_level_as_explored = yes
+		ai_chance = { factor = 1 }
+	}
+	after = {
+		hidden_effect = {
+			owner = {
+				add_country_modifier = {
+					name = DA_ADK_menu_cooldown
+					duration = 10
+					hidden = yes
+				}
+			}
+		}
+		clr_province_flag = DA_expedition_in_progress
+	}
+}
+
+# ---- doc 162: the dragon lairs ----
+country_event = {	# Go to the lair or the dragon's hold (the Lairs page)
+	id = DA_KB_event.100
+	title = DA_KB_event.100.t
+	desc = {
+		trigger = { is_variable_equal = { which = DA_KB_goto_row value = 1 } }
+		desc = DA_KB_event.100.d_depths
+	}
+	desc = {
+		trigger = { is_variable_equal = { which = DA_KB_goto_row value = 2 } }
+		desc = DA_KB_event.100.d_mire
+	}
+	desc = {
+		trigger = { is_variable_equal = { which = DA_KB_goto_row value = 3 } }
+		desc = DA_KB_event.100.d_vaeng
+	}
+	desc = {
+		trigger = { is_variable_equal = { which = DA_KB_goto_row value = 4 } }
+		desc = DA_KB_event.100.d_nimrith
+	}
+	desc = {
+		trigger = { is_variable_equal = { which = DA_KB_goto_row value = 5 } }
+		desc = DA_KB_event.100.d_hunter
+	}
+	picture = {
+		trigger = { is_variable_equal = { which = DA_KB_goto_row value = 1 } }
+		picture = DA_KB_lair_depths_eventPicture
+	}
+	picture = {
+		trigger = { is_variable_equal = { which = DA_KB_goto_row value = 2 } }
+		picture = DA_KB_lair_mire_eventPicture
+	}
+	picture = {
+		trigger = { is_variable_equal = { which = DA_KB_goto_row value = 3 } }
+		picture = DA_KB_lair_vaeng_eventPicture
+	}
+	picture = {
+		trigger = { is_variable_equal = { which = DA_KB_goto_row value = 4 } }
+		picture = KOBOLD_BALRIS_eventPicture
+	}
+	picture = {
+		trigger = { is_variable_equal = { which = DA_KB_goto_row value = 5 } }
+		picture = KOBOLD_BALRIS_eventPicture
+	}
+	is_triggered_only = yes
+	option = {
+		name = DA_KB_event.100.a
+		goto = DA_KB_goto_lair
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {	# a party at the bottom of its ring (DA_KB_lair_tick): the hidden roll
+	id = DA_KB_event.110
+	title = DA_KB_event.110.t
+	desc = DA_KB_event.110.d
+	picture = DA_KB_lair_depths_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			DA_KB_lair_roll = yes
+		}
+	}
+	option = { name = DA_KB_event.110.a }
+}
+
+country_event = {	# the report of a delve-party (doc 162)
+	id = DA_KB_event.111
+	title = DA_KB_event.111.t
+	desc = {
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 11 } }
+		desc = DA_KB_event.111.d_scales
+	}
+	desc = {
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 12 } }
+		desc = DA_KB_event.111.d_oldtraps
+	}
+	desc = {
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 13 } }
+		desc = DA_KB_event.111.d_cavein
+	}
+	desc = {
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 21 } }
+		desc = DA_KB_event.111.d_bones
+	}
+	desc = {
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 22 } }
+		desc = DA_KB_event.111.d_carvings
+	}
+	desc = {
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 23 } }
+		desc = DA_KB_event.111.d_wardens
+	}
+	desc = {
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 31 } }
+		desc = DA_KB_event.111.d_hoard
+	}
+	desc = {
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 32 } }
+		desc = DA_KB_event.111.d_goldessence
+	}
+	desc = {
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 33 } }
+		desc = DA_KB_event.111.d_guardians
+	}
+	desc = {
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 91 } }
+		desc = DA_KB_event.111.d_nest_depths
+	}
+	desc = {
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 92 } }
+		desc = DA_KB_event.111.d_nest_mire
+	}
+	desc = {
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 93 } }
+		desc = DA_KB_event.111.d_nest_vaeng
+	}
+	desc = {
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 99 } }
+		desc = DA_KB_event.111.d_pilgrim
+	}
+	picture = {
+		trigger = { is_variable_equal = { which = DA_KB_lair_job value = 1 } }
+		picture = DA_KB_lair_depths_eventPicture
+	}
+	picture = {
+		trigger = { is_variable_equal = { which = DA_KB_lair_job value = 2 } }
+		picture = DA_KB_lair_mire_eventPicture
+	}
+	picture = {
+		trigger = { is_variable_equal = { which = DA_KB_lair_job value = 3 } }
+		picture = DA_KB_lair_vaeng_eventPicture
+	}
+	is_triggered_only = yes
+
+	option = {
+		name = DA_KB_event.111.o_scales
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 11 } }
+		custom_tooltip = DA_KB_ess_tt.3
+		hidden_effect = {
+			change_variable = { which = DA_KB_essence value = 3 }
+		}
+		goto = DA_KB_goto_lair
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.111.o_oldtraps
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 12 } }
+		add_army_tradition = 5
+		goto = DA_KB_goto_lair
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.111.o_cavein
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 13 } }
+		add_manpower = -0.5
+		goto = DA_KB_goto_lair
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.111.o_bones
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 21 } }
+		custom_tooltip = DA_KB_ess_tt.5
+		hidden_effect = {
+			change_variable = { which = DA_KB_essence value = 5 }
+		}
+		goto = DA_KB_goto_lair
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.111.o_carvings
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 22 } }
+		add_prestige = 10
+		goto = DA_KB_goto_lair
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.111.o_wardens
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 23 } }
+		add_manpower = -1
+		add_army_tradition = 5
+		goto = DA_KB_goto_lair
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.111.o_hoard
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 31 } }
+		add_years_of_income = 0.5
+		goto = DA_KB_goto_lair
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.111.o_hoard_cult
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 31 } DA_KB_cult = yes }
+		add_prestige = 10
+		custom_tooltip = DA_KB_hoard_tt.500
+		hidden_effect = {
+			REB = { change_variable = { dragon_cult_hoard = 500 } }
+			upgrade_kobold_hoard = yes
+		}
+		goto = DA_KB_goto_lair
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.111.o_goldessence
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 32 } }
+		custom_tooltip = DA_KB_ess_tt.8
+		hidden_effect = {
+			change_variable = { which = DA_KB_essence value = 8 }
+		}
+		goto = DA_KB_goto_lair
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.111.o_guardians
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 33 } }
+		custom_tooltip = DA_KB_metal_tt.3
+		add_manpower = -1
+		hidden_effect = {
+			change_variable = { which = DA_arcane_metal_total value = 3 }
+		}
+		goto = DA_KB_goto_lair
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.111.o_nest_depths
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 91 } }
+		custom_tooltip = DA_KB_ess_tt.10
+		hidden_effect = {
+			change_variable = { which = DA_KB_essence value = 10 }
+		}
+		add_country_modifier = { name = DA_KB_first_nest duration = -1 }
+		hidden_effect = { DA_KB_refresh = yes }
+		goto = DA_KB_goto_lair
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.111.o_nest_mire
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 92 } }
+		custom_tooltip = DA_KB_ess_tt.10
+		add_years_of_income = 1
+		hidden_effect = {
+			change_variable = { which = DA_KB_essence value = 10 }
+		}
+		add_country_modifier = { name = DA_KB_zaamalot_spoils duration = -1 }
+		goto = DA_KB_goto_lair
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.111.o_nest_vaeng
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 93 } }
+		custom_tooltip = DA_KB_ess_tt.10
+		hidden_effect = {
+			change_variable = { which = DA_KB_essence value = 10 }
+		}
+		add_country_modifier = { name = DA_KB_elkaesal_rime duration = -1 }
+		goto = DA_KB_goto_lair
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.111.o_pilgrim
+		trigger = { is_variable_equal = { which = DA_KB_lair_outcome value = 99 } }
+		custom_tooltip = DA_KB_ess_tt.5
+		add_prestige = 10
+		hidden_effect = {
+			change_variable = { which = DA_KB_essence value = 5 }
+		}
+		goto = DA_KB_goto_lair
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ---- doc 162: the Brood Chronicle ----
+country_event = {	# the yearly roll of the Brood Chronicle (DA_KB_chronicle_pulse)
+	id = DA_KB_event.80
+	title = DA_KB_event.80.t
+	desc = DA_KB_event.80.d
+	picture = KOBOLD_HOARD_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			random_list = {
+				1 = { }
+				10 = {
+					trigger = { DA_KB_chr_ok.shedding = yes }
+					clr_country_flag = DA_KB_chr.shedding
+					set_country_flag = DA_KB_chr.shedding
+					country_event = { id = DA_KB_event.81 }
+				}
+				10 = {
+					trigger = { DA_KB_chr_ok.dispute = yes }
+					clr_country_flag = DA_KB_chr.dispute
+					set_country_flag = DA_KB_chr.dispute
+					country_event = { id = DA_KB_event.82 }
+				}
+				8 = {
+					trigger = { DA_KB_chr_ok.eggs = yes }
+					clr_country_flag = DA_KB_chr.eggs
+					set_country_flag = DA_KB_chr.eggs
+					country_event = { id = DA_KB_event.83 }
+				}
+				8 = {
+					trigger = { DA_KB_chr_ok.wager = yes }
+					clr_country_flag = DA_KB_chr.wager
+					set_country_flag = DA_KB_chr.wager
+					country_event = { id = DA_KB_event.84 }
+				}
+				8 = {
+					trigger = { DA_KB_chr_ok.malliath = yes }
+					clr_country_flag = DA_KB_chr.malliath
+					set_country_flag = DA_KB_chr.malliath
+					country_event = { id = DA_KB_event.85 }
+				}
+				8 = {
+					trigger = { DA_KB_chr_ok.drake = yes }
+					clr_country_flag = DA_KB_chr.drake
+					set_country_flag = DA_KB_chr.drake
+					country_event = { id = DA_KB_event.86 }
+				}
+				8 = {
+					trigger = { DA_KB_chr_ok.rust = yes }
+					clr_country_flag = DA_KB_chr.rust
+					set_country_flag = DA_KB_chr.rust
+					country_event = { id = DA_KB_event.87 }
+				}
+				8 = {
+					trigger = { DA_KB_chr_ok.dream = yes }
+					clr_country_flag = DA_KB_chr.dream
+					set_country_flag = DA_KB_chr.dream
+					country_event = { id = DA_KB_event.88 }
+				}
+				8 = {
+					trigger = { DA_KB_chr_ok.gnome = yes }
+					clr_country_flag = DA_KB_chr.gnome
+					set_country_flag = DA_KB_chr.gnome
+					country_event = { id = DA_KB_event.89 }
+				}
+				8 = {
+					trigger = { DA_KB_chr_ok.petition = yes }
+					clr_country_flag = DA_KB_chr.petition
+					set_country_flag = DA_KB_chr.petition
+					country_event = { id = DA_KB_event.90 }
+				}
+				12 = {
+					trigger = { DA_KB_chr_ok.hunger = yes }
+					clr_country_flag = DA_KB_chr.hunger
+					set_country_flag = DA_KB_chr.hunger
+					country_event = { id = DA_KB_event.91 }
+				}
+				12 = {
+					trigger = { DA_KB_chr_ok.wyrm = yes }
+					clr_country_flag = DA_KB_chr.wyrm
+					set_country_flag = DA_KB_chr.wyrm
+					country_event = { id = DA_KB_event.92 }
+				}
+			}
+		}
+	}
+	option = { name = DA_KB_event.80.a }
+}
+
+country_event = {	# the Brood Chronicle: The Great Shedding
+	id = DA_KB_event.81
+	title = DA_KB_event.81.t
+	desc = DA_KB_event.81.d
+	picture = DA_KB_shedding_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = DA_KB_event.81.a
+		custom_tooltip = DA_KB_ess_tt.3
+		hidden_effect = {
+			change_variable = { which = DA_KB_essence value = 3 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.81.b
+		add_years_of_income = 0.25
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.81.c
+		trigger = { DA_KB_cult = yes }
+		add_prestige = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {	# the Brood Chronicle: A Hoard Dispute
+	id = DA_KB_event.82
+	title = DA_KB_event.82.t
+	desc = DA_KB_event.82.d
+	picture = KOBOLD_HOARD_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = DA_KB_event.82.a
+		add_years_of_income = 0.5
+		add_stability = -1
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.82.b
+		add_manpower = -0.5
+		add_army_tradition = 5
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.82.c
+		add_years_of_income = -0.25
+		add_stability = 1
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {	# the Brood Chronicle: Egg-Thieves
+	id = DA_KB_event.83
+	title = DA_KB_event.83.t
+	desc = DA_KB_event.83.d
+	picture = DA_KB_hatchery_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = DA_KB_event.83.a
+		add_manpower = -0.25
+		add_army_tradition = 5
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.83.b
+		add_years_of_income = -0.5
+		add_country_modifier = { name = DA_KB_clutch_returned duration = 1825 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.83.c
+		add_country_modifier = { name = DA_KB_clutch_lost duration = 1825 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {	# the Brood Chronicle: The Trapmasters' Wager
+	id = DA_KB_event.84
+	title = DA_KB_event.84.t
+	desc = DA_KB_event.84.d
+	picture = DA_KB_trapmasters_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = DA_KB_event.84.a
+		capital_scope = { add_province_modifier = { name = DA_KB_wager_pit duration = 7300 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.84.b
+		add_country_modifier = { name = DA_KB_wager_bellows duration = 3650 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.84.c
+		trigger = { OR = { tag = A26 tag = A27 tag = A28 tag = Z38 } }
+		custom_tooltip = DA_KB_trapmastery_tt
+		hidden_effect = {
+			kobold_trap_mastery_effect = yes
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {	# the Brood Chronicle: Malliath Stirs
+	id = DA_KB_event.85
+	title = DA_KB_event.85.t
+	desc = DA_KB_event.85.d
+	picture = DA_KB_malliath_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = DA_KB_event.85.a
+		custom_tooltip = DA_KB_ess_tt.4
+		add_manpower = -0.5
+		hidden_effect = {
+			change_variable = { which = DA_KB_essence value = 4 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.85.b
+		add_country_modifier = { name = DA_KB_sealed_crack duration = 1825 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {	# the Brood Chronicle: A Wild Drake
+	id = DA_KB_event.86
+	title = DA_KB_event.86.t
+	desc = DA_KB_event.86.d
+	picture = DA_KB_drake_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = DA_KB_event.86.a
+		add_country_modifier = { name = DA_KB_tamed_drake duration = 3650 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.86.b
+		custom_tooltip = DA_KB_ess_tt.5
+		hidden_effect = {
+			change_variable = { which = DA_KB_essence value = 5 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.86.c
+		trigger = { DA_KB_cult = yes }
+		add_prestige = 15
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {	# the Brood Chronicle: Rust in the Warrens
+	id = DA_KB_event.87
+	title = DA_KB_event.87.t
+	desc = DA_KB_event.87.d
+	picture = DA_Clockwork_dragon_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = DA_KB_event.87.a
+		trigger = { check_variable = { which = DA_arcane_metal_total value = 5 } }
+		custom_tooltip = DA_KB_metal_tt.m5
+		hidden_effect = {
+			change_variable = { which = DA_arcane_metal_total value = -5 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.87.b
+		add_country_modifier = { name = DA_KB_green_brass duration = 1095 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {	# the Brood Chronicle: The Blood-Priest's Dream
+	id = DA_KB_event.88
+	title = DA_KB_event.88.t
+	desc = DA_KB_event.88.d
+	picture = KOBOLD_BALRIS_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = DA_KB_event.88.a
+		add_prestige = 10
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.88.b
+		custom_tooltip = DA_KB_ess_tt.3
+		add_stability = -1
+		hidden_effect = {
+			change_variable = { which = DA_KB_essence value = 3 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {	# the Brood Chronicle: A Gnome in the Tunnels
+	id = DA_KB_event.89
+	title = DA_KB_event.89.t
+	desc = DA_KB_event.89.d
+	picture = DA_KB_gnomes_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = DA_KB_event.89.a
+		custom_tooltip = DA_KB_metal_tt.4
+		hidden_effect = {
+			change_variable = { which = DA_arcane_metal_total value = 4 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.89.b
+		add_years_of_income = 0.5
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.89.c
+		add_country_modifier = { name = DA_KB_gnome_respects duration = 3650 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {	# the Brood Chronicle: The Hatch-Mothers' Petition
+	id = DA_KB_event.90
+	title = DA_KB_event.90.t
+	desc = DA_KB_event.90.d
+	picture = DA_KB_hatchery_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = DA_KB_event.90.a
+		add_years_of_income = -0.5
+		add_country_modifier = { name = DA_KB_warm_hatcheries duration = 3650 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.90.b
+		add_country_modifier = { name = DA_KB_cold_hatcheries duration = 1825 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {	# the Brood Chronicle: The Dragon-Ruler Hungers
+	id = DA_KB_event.91
+	title = DA_KB_event.91.t
+	desc = DA_KB_event.91.d
+	picture = KOBOLD_BALRIS_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = DA_KB_event.91.a
+		add_years_of_income = -1
+		add_prestige = 25
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.91.b
+		custom_tooltip = DA_KB_ess_tt.3
+		add_stability = -1
+		custom_tooltip = DA_KB_chr_sulks_tt
+		hidden_effect = {
+			change_variable = { which = DA_KB_essence value = 3 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {	# the Brood Chronicle: The Iron Wyrm Walks
+	id = DA_KB_event.92
+	title = DA_KB_event.92.t
+	desc = DA_KB_event.92.d
+	picture = DA_Clockwork_dragon_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = DA_KB_event.92.a
+		add_prestige = 15
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = DA_KB_event.92.b
+		add_army_tradition = 5
+		ai_chance = { factor = 1 }
+	}
+}
+

@@ -253,13 +253,23 @@ custom_text_box = {
     #To localize it, use the name of the button as a key, can also use customizable localisation
 }
 
-custom_button = {
+# BEGIN DA_AC_SHRINES (written by "Claude files/tools/apply_argrastun_shrines_2026-11-29.py"; the tables are in argrastun_shrines_base.py)
+# The shrines are plaques: the picture is lit (frame 2) when a god or an ancestor stands in the shrine. The
+# texts on a plaque let the clicks through to it; its tooltip says what it holds and what a dedication asks.
+custom_text_box = {
+	name = DA_Argrastun_Cathedral_shrines_header
+	potential = { DA_AC_shrine_found = yes }
+}
+custom_text_box = {
+	name = DA_Argrastun_Cathedral_shrines_rule
+	potential = { DA_AC_shrine_found = yes }
+}
+
+custom_button = { # the first secondary shrine
 	name = DA_Argrastun_Cathedral_button_1
 	tooltip = DA_Argrastun_Cathedral_button_1_tt
 	potential = {
-		4284 = {
-			has_province_flag = DA_Argrastun_Cathedral_found_secondary_shrine_1
-		}
+		4284 = { has_province_flag = DA_Argrastun_Cathedral_found_secondary_shrine_1 }
 	}
 	trigger = {
 		custom_trigger_tooltip = {
@@ -267,10 +277,15 @@ custom_button = {
 			NOT = { has_country_flag = DA_Wonder_Argrastun_Cathedral_in_use }
 		}
 		4284 = {
+			owned_by = FROM
 			has_great_project = {
 				type = DA_Argrastun_Cathedral
 				tier = 1
 			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = DA_AC_patron_available_tt
+			DA_AC_patron_available_sec_1 = yes
 		}
 		DA_enchanted_building_material_total_required = {
 			amount = 5
@@ -282,30 +297,34 @@ custom_button = {
 			amount = 5
 		}
 		add_treasury = -350
-		country_event = {
-			id = DA_Hold_Ovdal_Az_An.1
+		custom_tooltip = DA_AC_dedicate_tt
+		hidden_effect = {
+			country_event = {
+				id = DA_Hold_Ovdal_Az_An.1
+			}
 		}
 	}
+	frame = { number = 2 trigger = { DA_AC_has_patron_sec_1 = yes } }
+	frame = { number = 1 trigger = { always = yes } }
 }
-
 custom_text_box = {
-    name = DA_Argrastun_Cathedral_button_1_shower #Must match a scripted instantTextBoxType in a .gui file
-    potential = {
-		4284 = {
-			has_province_flag = DA_Argrastun_Cathedral_found_secondary_shrine_1
-		}
-	 } #Determines when the text is visible
-    tooltip = DA_Argrastun_Cathedral_button_1_shower #Can use customizable localisation
-    #To localize it, use the name of the button as a key, can also use customizable localisation
+	name = DA_Argrastun_Cathedral_button_1_shower
+	potential = { 4284 = { has_province_flag = DA_Argrastun_Cathedral_found_secondary_shrine_1 } }
+}
+custom_text_box = {
+	name = DA_Argrastun_Cathedral_button_1_label
+	potential = { 4284 = { has_province_flag = DA_Argrastun_Cathedral_found_secondary_shrine_1 } }
+}
+custom_text_box = {
+	name = DA_Argrastun_Cathedral_button_1_blessing
+	potential = { 4284 = { has_province_flag = DA_Argrastun_Cathedral_found_secondary_shrine_1 } }
 }
 
-custom_button = {
+custom_button = { # the second secondary shrine
 	name = DA_Argrastun_Cathedral_button_2
 	tooltip = DA_Argrastun_Cathedral_button_2_tt
 	potential = {
-		4284 = {
-			has_province_flag = DA_Argrastun_Cathedral_found_secondary_shrine_2
-		}
+		4284 = { has_province_flag = DA_Argrastun_Cathedral_found_secondary_shrine_2 }
 	}
 	trigger = {
 		custom_trigger_tooltip = {
@@ -313,10 +332,15 @@ custom_button = {
 			NOT = { has_country_flag = DA_Wonder_Argrastun_Cathedral_in_use }
 		}
 		4284 = {
+			owned_by = FROM
 			has_great_project = {
 				type = DA_Argrastun_Cathedral
 				tier = 1
 			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = DA_AC_patron_available_tt
+			DA_AC_patron_available_sec_2 = yes
 		}
 		DA_enchanted_building_material_total_required = {
 			amount = 5
@@ -328,31 +352,34 @@ custom_button = {
 			amount = 5
 		}
 		add_treasury = -350
-		country_event = {
-			id = DA_Hold_Ovdal_Az_An.2
+		custom_tooltip = DA_AC_dedicate_tt
+		hidden_effect = {
+			country_event = {
+				id = DA_Hold_Ovdal_Az_An.2
+			}
 		}
 	}
+	frame = { number = 2 trigger = { DA_AC_has_patron_sec_2 = yes } }
+	frame = { number = 1 trigger = { always = yes } }
 }
-
 custom_text_box = {
-    name = DA_Argrastun_Cathedral_button_2_shower #Must match a scripted instantTextBoxType in a .gui file
-    potential = {
-		4284 = {
-			has_province_flag = DA_Argrastun_Cathedral_found_secondary_shrine_2
-		}
-	 } #Determines when the text is visible
-    tooltip = DA_Argrastun_Cathedral_button_2_shower #Can use customizable localisation
-    #To localize it, use the name of the button as a key, can also use customizable localisation
+	name = DA_Argrastun_Cathedral_button_2_shower
+	potential = { 4284 = { has_province_flag = DA_Argrastun_Cathedral_found_secondary_shrine_2 } }
+}
+custom_text_box = {
+	name = DA_Argrastun_Cathedral_button_2_label
+	potential = { 4284 = { has_province_flag = DA_Argrastun_Cathedral_found_secondary_shrine_2 } }
+}
+custom_text_box = {
+	name = DA_Argrastun_Cathedral_button_2_blessing
+	potential = { 4284 = { has_province_flag = DA_Argrastun_Cathedral_found_secondary_shrine_2 } }
 }
 
-
-custom_button = {
+custom_button = { # the main cathedral
 	name = DA_Argrastun_Cathedral_button_3
 	tooltip = DA_Argrastun_Cathedral_button_3_tt
 	potential = {
-		4284 = {
-			has_province_flag = DA_Argrastun_Cathedral_found_Main_Cathedral
-		}
+		4284 = { has_province_flag = DA_Argrastun_Cathedral_found_Main_Cathedral }
 	}
 	trigger = {
 		custom_trigger_tooltip = {
@@ -360,10 +387,15 @@ custom_button = {
 			NOT = { has_country_flag = DA_Wonder_Argrastun_Cathedral_in_use }
 		}
 		4284 = {
+			owned_by = FROM
 			has_great_project = {
 				type = DA_Argrastun_Cathedral
 				tier = 2
 			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = DA_AC_patron_available_tt
+			DA_AC_patron_available_Main = yes
 		}
 		DA_enchanted_building_material_total_required = {
 			amount = 15
@@ -375,22 +407,29 @@ custom_button = {
 			amount = 15
 		}
 		add_treasury = -1000
-		country_event = {
-			id = DA_Hold_Ovdal_Az_An.3
+		custom_tooltip = DA_AC_dedicate_tt
+		hidden_effect = {
+			country_event = {
+				id = DA_Hold_Ovdal_Az_An.3
+			}
 		}
 	}
+	frame = { number = 2 trigger = { DA_AC_has_patron_Main = yes } }
+	frame = { number = 1 trigger = { always = yes } }
 }
-
 custom_text_box = {
-    name = DA_Argrastun_Cathedral_button_3_shower #Must match a scripted instantTextBoxType in a .gui file
-    potential = {
-		4284 = {
-			has_province_flag = DA_Argrastun_Cathedral_found_Main_Cathedral
-		}
-	 } #Determines when the text is visible
-    tooltip = DA_Argrastun_Cathedral_button_3_shower #Can use customizable localisation
-    #To localize it, use the name of the button as a key, can also use customizable localisation
+	name = DA_Argrastun_Cathedral_button_3_shower
+	potential = { 4284 = { has_province_flag = DA_Argrastun_Cathedral_found_Main_Cathedral } }
 }
+custom_text_box = {
+	name = DA_Argrastun_Cathedral_button_3_label
+	potential = { 4284 = { has_province_flag = DA_Argrastun_Cathedral_found_Main_Cathedral } }
+}
+custom_text_box = {
+	name = DA_Argrastun_Cathedral_button_3_blessing
+	potential = { 4284 = { has_province_flag = DA_Argrastun_Cathedral_found_Main_Cathedral } }
+}
+# END DA_AC_SHRINES
 
 
 custom_button = { # Vurodrmonir, the fourth find (DA_ADK_explore.228): raised once in ten years at tier III (apply_kanzad_az_an_2026-11-12.py)

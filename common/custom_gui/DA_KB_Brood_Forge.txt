@@ -51,12 +51,13 @@ custom_button = {
 	name = DA_KB_tab_body
 	tooltip = DA_KB_tab_body_tt
 	potential = { always = yes }
-	frame = { number = 2 trigger = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } } }
+	frame = { number = 2 trigger = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } NOT = { has_country_flag = DA_KB_lairs_page } } }
 	frame = { number = 1 trigger = { always = yes } }
 	effect = {
 		hidden_effect = {
 			clr_country_flag = DA_KB_works_page
 			clr_country_flag = DA_KB_guide_page
+			clr_country_flag = DA_KB_lairs_page
 		}
 	}
 }
@@ -69,7 +70,26 @@ custom_button = {
 	effect = {
 		hidden_effect = {
 			clr_country_flag = DA_KB_guide_page
+			clr_country_flag = DA_KB_lairs_page
 			set_country_flag = DA_KB_works_page
+		}
+	}
+}
+custom_button = {
+	name = DA_KB_tab_lairs
+	tooltip = DA_KB_tab_lairs_tt
+	potential = { always = yes }
+	frame = { number = 2 trigger = { has_country_flag = DA_KB_lairs_page } }
+	frame = { number = 1 trigger = { always = yes } }
+	effect = {
+		hidden_effect = {
+			clr_country_flag = DA_KB_works_page
+			clr_country_flag = DA_KB_guide_page
+			set_country_flag = DA_KB_lairs_page
+			if = {
+				limit = { NOT = { check_variable = { which = DA_KB_sel value = 21 } } }
+				set_variable = { which = DA_KB_sel value = 21 }
+			}
 		}
 	}
 }
@@ -82,13 +102,14 @@ custom_button = {
 	effect = {
 		hidden_effect = {
 			clr_country_flag = DA_KB_works_page
+			clr_country_flag = DA_KB_lairs_page
 			set_country_flag = DA_KB_guide_page
 		}
 	}
 }
 custom_icon = {
 	name = DA_KB_body_art
-	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } }
+	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } NOT = { has_country_flag = DA_KB_lairs_page } }
 }
 custom_icon = {
 	name = DA_KB_works_art
@@ -233,7 +254,7 @@ custom_icon = {
 custom_button = {
 	name = DA_KB_ring_Wings
 	tooltip = DA_KB_ring_tt.Wings
-	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } }
+	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } NOT = { has_country_flag = DA_KB_lairs_page } }
 	frame = { number = 6 trigger = { has_country_flag = DA_PR_done.KB_Wings_Brass1 has_country_flag = DA_PR_done.KB_Wings_Blood1 } }
 	frame = { number = 3 trigger = { has_country_flag = DA_PR_done.KB_Wings_Brass2 } }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.KB_Wings_Brass1 } }
@@ -246,12 +267,12 @@ custom_button = {
 }
 custom_icon = {
 	name = DA_KB_ring_sel_Wings
-	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } is_variable_equal = { which = DA_KB_sel value = 11 } }
+	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } NOT = { has_country_flag = DA_KB_lairs_page } is_variable_equal = { which = DA_KB_sel value = 11 } }
 }
 custom_button = {
 	name = DA_KB_ring_Scales
 	tooltip = DA_KB_ring_tt.Scales
-	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } }
+	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } NOT = { has_country_flag = DA_KB_lairs_page } }
 	frame = { number = 6 trigger = { has_country_flag = DA_PR_done.KB_Scales_Brass1 has_country_flag = DA_PR_done.KB_Scales_Blood1 } }
 	frame = { number = 3 trigger = { has_country_flag = DA_PR_done.KB_Scales_Brass2 } }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.KB_Scales_Brass1 } }
@@ -264,12 +285,12 @@ custom_button = {
 }
 custom_icon = {
 	name = DA_KB_ring_sel_Scales
-	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } is_variable_equal = { which = DA_KB_sel value = 12 } }
+	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } NOT = { has_country_flag = DA_KB_lairs_page } is_variable_equal = { which = DA_KB_sel value = 12 } }
 }
 custom_button = {
 	name = DA_KB_ring_Claws
 	tooltip = DA_KB_ring_tt.Claws
-	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } }
+	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } NOT = { has_country_flag = DA_KB_lairs_page } }
 	frame = { number = 6 trigger = { has_country_flag = DA_PR_done.KB_Claws_Brass1 has_country_flag = DA_PR_done.KB_Claws_Blood1 } }
 	frame = { number = 3 trigger = { has_country_flag = DA_PR_done.KB_Claws_Brass2 } }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.KB_Claws_Brass1 } }
@@ -282,12 +303,12 @@ custom_button = {
 }
 custom_icon = {
 	name = DA_KB_ring_sel_Claws
-	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } is_variable_equal = { which = DA_KB_sel value = 13 } }
+	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } NOT = { has_country_flag = DA_KB_lairs_page } is_variable_equal = { which = DA_KB_sel value = 13 } }
 }
 custom_button = {
 	name = DA_KB_ring_Bones
 	tooltip = DA_KB_ring_tt.Bones
-	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } }
+	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } NOT = { has_country_flag = DA_KB_lairs_page } }
 	frame = { number = 6 trigger = { has_country_flag = DA_PR_done.KB_Bones_Brass1 has_country_flag = DA_PR_done.KB_Bones_Blood1 } }
 	frame = { number = 3 trigger = { has_country_flag = DA_PR_done.KB_Bones_Brass2 } }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.KB_Bones_Brass1 } }
@@ -300,12 +321,12 @@ custom_button = {
 }
 custom_icon = {
 	name = DA_KB_ring_sel_Bones
-	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } is_variable_equal = { which = DA_KB_sel value = 14 } }
+	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } NOT = { has_country_flag = DA_KB_lairs_page } is_variable_equal = { which = DA_KB_sel value = 14 } }
 }
 custom_button = {
 	name = DA_KB_ring_Mind
 	tooltip = DA_KB_ring_tt.Mind
-	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } }
+	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } NOT = { has_country_flag = DA_KB_lairs_page } }
 	frame = { number = 6 trigger = { has_country_flag = DA_PR_done.KB_Mind_Brass1 has_country_flag = DA_PR_done.KB_Mind_Blood1 } }
 	frame = { number = 3 trigger = { has_country_flag = DA_PR_done.KB_Mind_Brass2 } }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.KB_Mind_Brass1 } }
@@ -318,12 +339,12 @@ custom_button = {
 }
 custom_icon = {
 	name = DA_KB_ring_sel_Mind
-	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } is_variable_equal = { which = DA_KB_sel value = 15 } }
+	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } NOT = { has_country_flag = DA_KB_lairs_page } is_variable_equal = { which = DA_KB_sel value = 15 } }
 }
 custom_button = {
 	name = DA_KB_ring_Fire
 	tooltip = DA_KB_ring_tt.Fire
-	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } }
+	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } NOT = { has_country_flag = DA_KB_lairs_page } }
 	frame = { number = 6 trigger = { has_country_flag = DA_PR_done.KB_Fire_Brass1 has_country_flag = DA_PR_done.KB_Fire_Blood1 } }
 	frame = { number = 3 trigger = { has_country_flag = DA_PR_done.KB_Fire_Brass2 } }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.KB_Fire_Brass1 } }
@@ -336,12 +357,12 @@ custom_button = {
 }
 custom_icon = {
 	name = DA_KB_ring_sel_Fire
-	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } is_variable_equal = { which = DA_KB_sel value = 16 } }
+	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } NOT = { has_country_flag = DA_KB_lairs_page } is_variable_equal = { which = DA_KB_sel value = 16 } }
 }
 custom_button = {
 	name = DA_KB_ring_Heart
 	tooltip = DA_KB_ring_tt.Heart
-	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } }
+	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } NOT = { has_country_flag = DA_KB_lairs_page } }
 	frame = { number = 6 trigger = { has_country_flag = DA_PR_done.KB_Heart_Brass1 has_country_flag = DA_PR_done.KB_Heart_Blood1 } }
 	frame = { number = 3 trigger = { has_country_flag = DA_PR_done.KB_Heart_Brass2 } }
 	frame = { number = 2 trigger = { has_country_flag = DA_PR_done.KB_Heart_Brass1 } }
@@ -354,12 +375,12 @@ custom_button = {
 }
 custom_icon = {
 	name = DA_KB_ring_sel_Heart
-	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } is_variable_equal = { which = DA_KB_sel value = 17 } }
+	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } NOT = { has_country_flag = DA_KB_lairs_page } is_variable_equal = { which = DA_KB_sel value = 17 } }
 }
 custom_button = {
 	name = DA_KB_ring_Ascension
 	tooltip = DA_KB_ring_tt.Ascension
-	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } }
+	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } NOT = { has_country_flag = DA_KB_lairs_page } }
 	frame = { number = 3 trigger = { OR = { has_country_flag = DA_KB_molted has_country_flag = DA_KB_wyrm_built } } }
 	frame = { number = 2 trigger = { OR = { has_country_flag = DA_PR_done.KB_Awakening has_country_flag = DA_PR_done.KB_Chimera has_country_flag = DA_PR_done.KB_IronWyrm has_country_flag = DA_PR_done.KB_Molt } } }
 	frame = { number = 1 trigger = { always = yes } }
@@ -369,7 +390,7 @@ custom_button = {
 }
 custom_icon = {
 	name = DA_KB_ring_sel_Ascension
-	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } is_variable_equal = { which = DA_KB_sel value = 18 } }
+	potential = { NOT = { has_country_flag = DA_KB_works_page } NOT = { has_country_flag = DA_KB_guide_page } NOT = { has_country_flag = DA_KB_lairs_page } is_variable_equal = { which = DA_KB_sel value = 18 } }
 }
 custom_text_box = {
 	name = DA_KB_works_head
@@ -1270,7 +1291,7 @@ custom_text_box = {
 custom_button = {
 	name = DA_KB_rp_research
 	tooltip = DA_KB_nav_research_tt
-	potential = { check_variable = { which = DA_KB_sel value = 11 } }
+	potential = { check_variable = { which = DA_KB_sel value = 11 } NOT = { check_variable = { which = DA_KB_sel value = 19 } } }
 	effect = {
 		hidden_effect = {
 			DA_KB_close_forge = yes
@@ -1440,4 +1461,367 @@ custom_text_box = {
 	name = DA_KB_stores
 	tooltip = DA_KB_stores_tt
 	potential = { always = yes }
+}
+custom_text_box = {
+	name = DA_KB_lr_head
+	potential = { has_country_flag = DA_KB_lairs_page }
+}
+custom_text_box = {
+	name = DA_KB_lr_delves
+	tooltip = DA_KB_lr_delves_tt
+	potential = { has_country_flag = DA_KB_lairs_page }
+}
+custom_button = {
+	name = DA_KB_lr_row_depths
+	tooltip = DA_KB_lr_row_tt.depths
+	potential = { has_country_flag = DA_KB_lairs_page }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_KB_sel value = 21 } } }
+	frame = { number = 1 trigger = { always = yes } }
+	effect = {
+		hidden_effect = { set_variable = { which = DA_KB_sel value = 21 } }
+	}
+}
+custom_icon = {
+	name = DA_KB_lr_icon_depths
+	potential = { has_country_flag = DA_KB_lairs_page }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_KB_lr_name_depths
+	potential = { has_country_flag = DA_KB_lairs_page }
+}
+custom_text_box = {
+	name = DA_KB_lr_state_depths
+	potential = { has_country_flag = DA_KB_lairs_page }
+}
+custom_icon = {
+	name = DA_KB_lr_pip_depths_1
+	potential = { has_country_flag = DA_KB_lairs_page }
+	frame = { number = 3 trigger = { DA_KB_lair_here.depths = yes is_variable_equal = { which = DA_KB_lair_ring value = 1 } } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_KB_lair_depths value = 1 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_KB_lr_pip_depths_2
+	potential = { has_country_flag = DA_KB_lairs_page }
+	frame = { number = 3 trigger = { DA_KB_lair_here.depths = yes is_variable_equal = { which = DA_KB_lair_ring value = 2 } } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_KB_lair_depths value = 2 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_KB_lr_pip_depths_3
+	potential = { has_country_flag = DA_KB_lairs_page }
+	frame = { number = 3 trigger = { DA_KB_lair_here.depths = yes is_variable_equal = { which = DA_KB_lair_ring value = 3 } } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_KB_lair_depths value = 3 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_KB_lr_pip_depths_4
+	potential = { has_country_flag = DA_KB_lairs_page }
+	frame = { number = 3 trigger = { DA_KB_lair_here.depths = yes is_variable_equal = { which = DA_KB_lair_ring value = 4 } } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_KB_lair_depths value = 4 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_button = {
+	name = DA_KB_lr_row_mire
+	tooltip = DA_KB_lr_row_tt.mire
+	potential = { has_country_flag = DA_KB_lairs_page }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_KB_sel value = 22 } } }
+	frame = { number = 1 trigger = { always = yes } }
+	effect = {
+		hidden_effect = { set_variable = { which = DA_KB_sel value = 22 } }
+	}
+}
+custom_icon = {
+	name = DA_KB_lr_icon_mire
+	potential = { has_country_flag = DA_KB_lairs_page }
+	frame = { number = 2 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_KB_lr_name_mire
+	potential = { has_country_flag = DA_KB_lairs_page }
+}
+custom_text_box = {
+	name = DA_KB_lr_state_mire
+	potential = { has_country_flag = DA_KB_lairs_page }
+}
+custom_icon = {
+	name = DA_KB_lr_pip_mire_1
+	potential = { has_country_flag = DA_KB_lairs_page }
+	frame = { number = 3 trigger = { DA_KB_lair_here.mire = yes is_variable_equal = { which = DA_KB_lair_ring value = 1 } } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_KB_lair_mire value = 1 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_KB_lr_pip_mire_2
+	potential = { has_country_flag = DA_KB_lairs_page }
+	frame = { number = 3 trigger = { DA_KB_lair_here.mire = yes is_variable_equal = { which = DA_KB_lair_ring value = 2 } } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_KB_lair_mire value = 2 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_KB_lr_pip_mire_3
+	potential = { has_country_flag = DA_KB_lairs_page }
+	frame = { number = 3 trigger = { DA_KB_lair_here.mire = yes is_variable_equal = { which = DA_KB_lair_ring value = 3 } } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_KB_lair_mire value = 3 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_KB_lr_pip_mire_4
+	potential = { has_country_flag = DA_KB_lairs_page }
+	frame = { number = 3 trigger = { DA_KB_lair_here.mire = yes is_variable_equal = { which = DA_KB_lair_ring value = 4 } } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_KB_lair_mire value = 4 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_button = {
+	name = DA_KB_lr_row_vaeng
+	tooltip = DA_KB_lr_row_tt.vaeng
+	potential = { has_country_flag = DA_KB_lairs_page }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_KB_sel value = 23 } } }
+	frame = { number = 1 trigger = { always = yes } }
+	effect = {
+		hidden_effect = { set_variable = { which = DA_KB_sel value = 23 } }
+	}
+}
+custom_icon = {
+	name = DA_KB_lr_icon_vaeng
+	potential = { has_country_flag = DA_KB_lairs_page }
+	frame = { number = 3 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_KB_lr_name_vaeng
+	potential = { has_country_flag = DA_KB_lairs_page }
+}
+custom_text_box = {
+	name = DA_KB_lr_state_vaeng
+	potential = { has_country_flag = DA_KB_lairs_page }
+}
+custom_icon = {
+	name = DA_KB_lr_pip_vaeng_1
+	potential = { has_country_flag = DA_KB_lairs_page }
+	frame = { number = 3 trigger = { DA_KB_lair_here.vaeng = yes is_variable_equal = { which = DA_KB_lair_ring value = 1 } } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_KB_lair_vaeng value = 1 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = DA_KB_lr_pip_vaeng_2
+	potential = { has_country_flag = DA_KB_lairs_page }
+	frame = { number = 3 trigger = { DA_KB_lair_here.vaeng = yes is_variable_equal = { which = DA_KB_lair_ring value = 2 } } }
+	frame = { number = 2 trigger = { check_variable = { which = DA_KB_lair_vaeng value = 2 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_button = {
+	name = DA_KB_lr_row_nimrith
+	tooltip = DA_KB_lr_row_tt.nimrith
+	potential = { has_country_flag = DA_KB_lairs_page }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_KB_sel value = 24 } } }
+	frame = { number = 1 trigger = { always = yes } }
+	effect = {
+		hidden_effect = { set_variable = { which = DA_KB_sel value = 24 } }
+	}
+}
+custom_icon = {
+	name = DA_KB_lr_icon_nimrith
+	potential = { has_country_flag = DA_KB_lairs_page }
+	frame = { number = 4 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_KB_lr_name_nimrith
+	potential = { has_country_flag = DA_KB_lairs_page }
+}
+custom_text_box = {
+	name = DA_KB_lr_state_nimrith
+	potential = { has_country_flag = DA_KB_lairs_page }
+}
+custom_button = {
+	name = DA_KB_lr_row_hunter
+	tooltip = DA_KB_lr_row_tt.hunter
+	potential = { has_country_flag = DA_KB_lairs_page }
+	frame = { number = 2 trigger = { is_variable_equal = { which = DA_KB_sel value = 25 } } }
+	frame = { number = 1 trigger = { always = yes } }
+	effect = {
+		hidden_effect = { set_variable = { which = DA_KB_sel value = 25 } }
+	}
+}
+custom_icon = {
+	name = DA_KB_lr_icon_hunter
+	potential = { has_country_flag = DA_KB_lairs_page }
+	frame = { number = 5 trigger = { always = yes } }
+}
+custom_text_box = {
+	name = DA_KB_lr_name_hunter
+	potential = { has_country_flag = DA_KB_lairs_page }
+}
+custom_text_box = {
+	name = DA_KB_lr_state_hunter
+	potential = { has_country_flag = DA_KB_lairs_page }
+}
+custom_text_box = {
+	name = DA_KB_lr_text
+	potential = { check_variable = { which = DA_KB_sel value = 21 } NOT = { check_variable = { which = DA_KB_sel value = 24 } } }
+}
+custom_text_box = {
+	name = DA_KB_lr_htext
+	potential = { check_variable = { which = DA_KB_sel value = 24 } }
+}
+custom_icon = {
+	name = DA_KB_lr_seg_1
+	potential = { OR = { AND = { is_variable_equal = { which = DA_KB_sel value = 21 } DA_KB_lair_here.depths = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 22 } DA_KB_lair_here.mire = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 23 } DA_KB_lair_here.vaeng = yes } } check_variable = { which = DA_KB_lair_pct value = 10 } }
+}
+custom_icon = {
+	name = DA_KB_lr_seg_2
+	potential = { OR = { AND = { is_variable_equal = { which = DA_KB_sel value = 21 } DA_KB_lair_here.depths = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 22 } DA_KB_lair_here.mire = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 23 } DA_KB_lair_here.vaeng = yes } } check_variable = { which = DA_KB_lair_pct value = 20 } }
+}
+custom_icon = {
+	name = DA_KB_lr_seg_3
+	potential = { OR = { AND = { is_variable_equal = { which = DA_KB_sel value = 21 } DA_KB_lair_here.depths = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 22 } DA_KB_lair_here.mire = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 23 } DA_KB_lair_here.vaeng = yes } } check_variable = { which = DA_KB_lair_pct value = 30 } }
+}
+custom_icon = {
+	name = DA_KB_lr_seg_4
+	potential = { OR = { AND = { is_variable_equal = { which = DA_KB_sel value = 21 } DA_KB_lair_here.depths = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 22 } DA_KB_lair_here.mire = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 23 } DA_KB_lair_here.vaeng = yes } } check_variable = { which = DA_KB_lair_pct value = 40 } }
+}
+custom_icon = {
+	name = DA_KB_lr_seg_5
+	potential = { OR = { AND = { is_variable_equal = { which = DA_KB_sel value = 21 } DA_KB_lair_here.depths = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 22 } DA_KB_lair_here.mire = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 23 } DA_KB_lair_here.vaeng = yes } } check_variable = { which = DA_KB_lair_pct value = 50 } }
+}
+custom_icon = {
+	name = DA_KB_lr_seg_6
+	potential = { OR = { AND = { is_variable_equal = { which = DA_KB_sel value = 21 } DA_KB_lair_here.depths = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 22 } DA_KB_lair_here.mire = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 23 } DA_KB_lair_here.vaeng = yes } } check_variable = { which = DA_KB_lair_pct value = 60 } }
+}
+custom_icon = {
+	name = DA_KB_lr_seg_7
+	potential = { OR = { AND = { is_variable_equal = { which = DA_KB_sel value = 21 } DA_KB_lair_here.depths = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 22 } DA_KB_lair_here.mire = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 23 } DA_KB_lair_here.vaeng = yes } } check_variable = { which = DA_KB_lair_pct value = 70 } }
+}
+custom_icon = {
+	name = DA_KB_lr_seg_8
+	potential = { OR = { AND = { is_variable_equal = { which = DA_KB_sel value = 21 } DA_KB_lair_here.depths = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 22 } DA_KB_lair_here.mire = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 23 } DA_KB_lair_here.vaeng = yes } } check_variable = { which = DA_KB_lair_pct value = 80 } }
+}
+custom_icon = {
+	name = DA_KB_lr_seg_9
+	potential = { OR = { AND = { is_variable_equal = { which = DA_KB_sel value = 21 } DA_KB_lair_here.depths = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 22 } DA_KB_lair_here.mire = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 23 } DA_KB_lair_here.vaeng = yes } } check_variable = { which = DA_KB_lair_pct value = 90 } }
+}
+custom_icon = {
+	name = DA_KB_lr_seg_10
+	potential = { OR = { AND = { is_variable_equal = { which = DA_KB_sel value = 21 } DA_KB_lair_here.depths = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 22 } DA_KB_lair_here.mire = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 23 } DA_KB_lair_here.vaeng = yes } } check_variable = { which = DA_KB_lair_pct value = 100 } }
+}
+custom_icon = {
+	name = DA_KB_lr_track
+	potential = { OR = { AND = { is_variable_equal = { which = DA_KB_sel value = 21 } DA_KB_lair_here.depths = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 22 } DA_KB_lair_here.mire = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 23 } DA_KB_lair_here.vaeng = yes } } }
+}
+custom_text_box = {
+	name = DA_KB_lr_bar
+	tooltip = DA_KB_lr_bar_tt
+	potential = { OR = { AND = { is_variable_equal = { which = DA_KB_sel value = 21 } DA_KB_lair_here.depths = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 22 } DA_KB_lair_here.mire = yes } AND = { is_variable_equal = { which = DA_KB_sel value = 23 } DA_KB_lair_here.vaeng = yes } } }
+}
+custom_button = {
+	name = DA_KB_lr_send_depths
+	tooltip = DA_KB_lr_send_tt.depths
+	potential = { is_variable_equal = { which = DA_KB_sel value = 21 } NOT = { DA_KB_lair_open.depths = yes } NOT = { DA_KB_lair_here.depths = yes } }
+	trigger = {
+		DA_KB_lair_can_send.depths = yes
+	}
+	effect = {
+		custom_tooltip = DA_KB_lr_send_eff_tt.depths
+		hidden_effect = { DA_KB_lair_send.depths = yes }
+	}
+}
+custom_button = {
+	name = DA_KB_lr_pilgrim_depths
+	tooltip = DA_KB_lr_send_tt.depths
+	potential = { is_variable_equal = { which = DA_KB_sel value = 21 } DA_KB_lair_open.depths = yes NOT = { DA_KB_lair_here.depths = yes } }
+	trigger = {
+		DA_KB_lair_can_send.depths = yes
+	}
+	effect = {
+		custom_tooltip = DA_KB_lr_send_eff_tt.depths
+		hidden_effect = { DA_KB_lair_send.depths = yes }
+	}
+}
+custom_button = {
+	name = DA_KB_lr_send_mire
+	tooltip = DA_KB_lr_send_tt.mire
+	potential = { is_variable_equal = { which = DA_KB_sel value = 22 } NOT = { DA_KB_lair_open.mire = yes } NOT = { DA_KB_lair_here.mire = yes } }
+	trigger = {
+		DA_KB_lair_can_send.mire = yes
+	}
+	effect = {
+		custom_tooltip = DA_KB_lr_send_eff_tt.mire
+		hidden_effect = { DA_KB_lair_send.mire = yes }
+	}
+}
+custom_button = {
+	name = DA_KB_lr_pilgrim_mire
+	tooltip = DA_KB_lr_send_tt.mire
+	potential = { is_variable_equal = { which = DA_KB_sel value = 22 } DA_KB_lair_open.mire = yes NOT = { DA_KB_lair_here.mire = yes } }
+	trigger = {
+		DA_KB_lair_can_send.mire = yes
+	}
+	effect = {
+		custom_tooltip = DA_KB_lr_send_eff_tt.mire
+		hidden_effect = { DA_KB_lair_send.mire = yes }
+	}
+}
+custom_button = {
+	name = DA_KB_lr_send_vaeng
+	tooltip = DA_KB_lr_send_tt.vaeng
+	potential = { is_variable_equal = { which = DA_KB_sel value = 23 } NOT = { DA_KB_lair_open.vaeng = yes } NOT = { DA_KB_lair_here.vaeng = yes } }
+	trigger = {
+		DA_KB_lair_can_send.vaeng = yes
+	}
+	effect = {
+		custom_tooltip = DA_KB_lr_send_eff_tt.vaeng
+		hidden_effect = { DA_KB_lair_send.vaeng = yes }
+	}
+}
+custom_button = {
+	name = DA_KB_lr_pilgrim_vaeng
+	tooltip = DA_KB_lr_send_tt.vaeng
+	potential = { is_variable_equal = { which = DA_KB_sel value = 23 } DA_KB_lair_open.vaeng = yes NOT = { DA_KB_lair_here.vaeng = yes } }
+	trigger = {
+		DA_KB_lair_can_send.vaeng = yes
+	}
+	effect = {
+		custom_tooltip = DA_KB_lr_send_eff_tt.vaeng
+		hidden_effect = { DA_KB_lair_send.vaeng = yes }
+	}
+}
+custom_button = {
+	name = DA_KB_lr_goto_depths
+	tooltip = DA_KB_lr_goto_tt.depths
+	potential = { is_variable_equal = { which = DA_KB_sel value = 21 } }
+	effect = {
+		hidden_effect = { DA_KB_lair_goto.depths = yes }
+	}
+}
+custom_button = {
+	name = DA_KB_lr_goto_mire
+	tooltip = DA_KB_lr_goto_tt.mire
+	potential = { is_variable_equal = { which = DA_KB_sel value = 22 } }
+	effect = {
+		hidden_effect = { DA_KB_lair_goto.mire = yes }
+	}
+}
+custom_button = {
+	name = DA_KB_lr_goto_vaeng
+	tooltip = DA_KB_lr_goto_tt.vaeng
+	potential = { is_variable_equal = { which = DA_KB_sel value = 23 } }
+	effect = {
+		hidden_effect = { DA_KB_lair_goto.vaeng = yes }
+	}
+}
+custom_button = {
+	name = DA_KB_lr_goto_nimrith
+	tooltip = DA_KB_lr_goto_tt.nimrith
+	potential = { is_variable_equal = { which = DA_KB_sel value = 24 } }
+	effect = {
+		hidden_effect = { DA_KB_lair_goto.nimrith = yes }
+	}
+}
+custom_button = {
+	name = DA_KB_lr_goto_hunter
+	tooltip = DA_KB_lr_goto_tt.hunter
+	potential = { is_variable_equal = { which = DA_KB_sel value = 25 } }
+	effect = {
+		hidden_effect = { DA_KB_lair_goto.hunter = yes }
+	}
 }

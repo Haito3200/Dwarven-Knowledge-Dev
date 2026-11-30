@@ -1820,3 +1820,487 @@ DA_KB_can_off.roosts = {
 		has_country_flag = DA_KB_inv_on.roosts
 	}
 }
+
+# ---- doc 162: the dragon lairs (kobold_lairs_162.py) ----
+# Country scope. A lair can take a party: discovered, no party below, a ring left (or the pilgrimage due), and for
+# a lair of another country rings I and II only, with its owner's opinion of us at 100 or more (doc 158).
+DA_KB_lair_known.depths = {
+	4645 = { has_discovered = ROOT }
+}
+DA_KB_lair_ours.depths = {
+	owns = 4645
+}
+DA_KB_lair_open.depths = {	# every ring open
+	check_variable = { which = DA_KB_lair_depths value = 4 }
+}
+# may we go in at all: ours, nobody's, or an owner who thinks well of us
+DA_KB_lair_welcome.depths = {
+	4645 = {
+		OR = {
+			owned_by = ROOT
+			is_empty = yes
+			owner = { has_opinion = { who = ROOT value = 100 } }
+		}
+	}
+}
+DA_KB_lair_reach.depths = {	# a ring we may open now (abroad: rings I and II only)
+	NOT = { DA_KB_lair_open.depths = yes }
+	OR = {
+		owns = 4645
+		NOT = { check_variable = { which = DA_KB_lair_depths value = 2 } }
+	}
+}
+DA_KB_lair_pilgrim_due.depths = {
+	DA_KB_lair_open.depths = yes
+	OR = {
+		NOT = { has_country_flag = DA_KB_pilgrim.depths }
+		had_country_flag = { flag = DA_KB_pilgrim.depths days = 3650 }
+	}
+}
+DA_KB_lair_price.depths = {
+	if = {
+		limit = { is_variable_equal = { which = DA_KB_lair_depths value = 0 } }
+		treasury = 100
+		manpower = 0.5
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_KB_lair_depths value = 1 } }
+		treasury = 200
+		manpower = 1
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_KB_lair_depths value = 2 } }
+		treasury = 350
+		manpower = 1.5
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_KB_lair_depths value = 3 } }
+		treasury = 500
+		manpower = 2
+	}
+}
+DA_KB_lair_can_send.depths = {	# the Send button of the Lairs page
+	DA_KB_on = yes
+	custom_trigger_tooltip = {
+		tooltip = DA_KB_lr_known_tt
+		DA_KB_lair_known.depths = yes
+	}
+	custom_trigger_tooltip = {
+		tooltip = DA_KB_lr_idle_tt
+		NOT = { has_country_flag = DA_KB_lair_out }
+	}
+	custom_trigger_tooltip = {
+		tooltip = DA_KB_lr_welcome_tt
+		DA_KB_lair_welcome.depths = yes
+	}
+	if = {
+		limit = { DA_KB_lair_open.depths = yes }
+		custom_trigger_tooltip = {
+			tooltip = DA_KB_lr_pilgrim_clock_tt
+			DA_KB_lair_pilgrim_due.depths = yes
+		}
+		treasury = 100
+	}
+	else = {
+		custom_trigger_tooltip = {
+			tooltip = DA_KB_lr_survey_tt
+			DA_KB_lair_reach.depths = yes
+		}
+		DA_KB_lair_price.depths = yes
+	}
+}
+DA_KB_lair_known.mire = {
+	229 = { has_discovered = ROOT }
+}
+DA_KB_lair_ours.mire = {
+	owns = 229
+}
+DA_KB_lair_open.mire = {	# every ring open
+	check_variable = { which = DA_KB_lair_mire value = 4 }
+}
+# may we go in at all: ours, nobody's, or an owner who thinks well of us
+DA_KB_lair_welcome.mire = {
+	229 = {
+		OR = {
+			owned_by = ROOT
+			is_empty = yes
+			owner = { has_opinion = { who = ROOT value = 100 } }
+		}
+	}
+}
+DA_KB_lair_reach.mire = {	# a ring we may open now (abroad: rings I and II only)
+	NOT = { DA_KB_lair_open.mire = yes }
+	OR = {
+		owns = 229
+		NOT = { check_variable = { which = DA_KB_lair_mire value = 2 } }
+	}
+}
+DA_KB_lair_pilgrim_due.mire = {
+	DA_KB_lair_open.mire = yes
+	OR = {
+		NOT = { has_country_flag = DA_KB_pilgrim.mire }
+		had_country_flag = { flag = DA_KB_pilgrim.mire days = 3650 }
+	}
+}
+DA_KB_lair_price.mire = {
+	if = {
+		limit = { is_variable_equal = { which = DA_KB_lair_mire value = 0 } }
+		if = {
+			limit = { OR = { has_church_aspect = black_dragon_1_base has_church_aspect = black_dragon_1_upgraded has_church_aspect = black_dragon_2_base has_church_aspect = black_dragon_2_upgraded has_church_aspect = black_dragon_3_base has_church_aspect = black_dragon_3_upgraded } }
+			treasury = 75
+		}
+		else = {
+			treasury = 100
+		}
+		manpower = 0.5
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_KB_lair_mire value = 1 } }
+		if = {
+			limit = { OR = { has_church_aspect = black_dragon_1_base has_church_aspect = black_dragon_1_upgraded has_church_aspect = black_dragon_2_base has_church_aspect = black_dragon_2_upgraded has_church_aspect = black_dragon_3_base has_church_aspect = black_dragon_3_upgraded } }
+			treasury = 150
+		}
+		else = {
+			treasury = 200
+		}
+		manpower = 1
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_KB_lair_mire value = 2 } }
+		if = {
+			limit = { OR = { has_church_aspect = black_dragon_1_base has_church_aspect = black_dragon_1_upgraded has_church_aspect = black_dragon_2_base has_church_aspect = black_dragon_2_upgraded has_church_aspect = black_dragon_3_base has_church_aspect = black_dragon_3_upgraded } }
+			treasury = 262
+		}
+		else = {
+			treasury = 350
+		}
+		manpower = 1.5
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_KB_lair_mire value = 3 } }
+		if = {
+			limit = { OR = { has_church_aspect = black_dragon_1_base has_church_aspect = black_dragon_1_upgraded has_church_aspect = black_dragon_2_base has_church_aspect = black_dragon_2_upgraded has_church_aspect = black_dragon_3_base has_church_aspect = black_dragon_3_upgraded } }
+			treasury = 375
+		}
+		else = {
+			treasury = 500
+		}
+		manpower = 2
+	}
+}
+DA_KB_lair_can_send.mire = {	# the Send button of the Lairs page
+	DA_KB_on = yes
+	custom_trigger_tooltip = {
+		tooltip = DA_KB_lr_known_tt
+		DA_KB_lair_known.mire = yes
+	}
+	custom_trigger_tooltip = {
+		tooltip = DA_KB_lr_idle_tt
+		NOT = { has_country_flag = DA_KB_lair_out }
+	}
+	custom_trigger_tooltip = {
+		tooltip = DA_KB_lr_welcome_tt
+		DA_KB_lair_welcome.mire = yes
+	}
+	if = {
+		limit = { DA_KB_lair_open.mire = yes }
+		custom_trigger_tooltip = {
+			tooltip = DA_KB_lr_pilgrim_clock_tt
+			DA_KB_lair_pilgrim_due.mire = yes
+		}
+		treasury = 100
+	}
+	else = {
+		custom_trigger_tooltip = {
+			tooltip = DA_KB_lr_survey_tt
+			DA_KB_lair_reach.mire = yes
+		}
+		DA_KB_lair_price.mire = yes
+	}
+}
+DA_KB_lair_known.vaeng = {
+	6271 = { has_discovered = ROOT }
+}
+DA_KB_lair_ours.vaeng = {
+	owns = 6271
+}
+DA_KB_lair_open.vaeng = {	# every ring open
+	check_variable = { which = DA_KB_lair_vaeng value = 2 }
+}
+# may we go in at all: ours, nobody's, or an owner who thinks well of us
+DA_KB_lair_welcome.vaeng = {
+	6271 = {
+		OR = {
+			owned_by = ROOT
+			is_empty = yes
+			owner = { has_opinion = { who = ROOT value = 100 } }
+		}
+	}
+}
+DA_KB_lair_reach.vaeng = {	# a ring we may open now (abroad: rings I and II only)
+	NOT = { DA_KB_lair_open.vaeng = yes }
+	OR = {
+		owns = 6271
+		NOT = { check_variable = { which = DA_KB_lair_vaeng value = 2 } }
+	}
+}
+DA_KB_lair_pilgrim_due.vaeng = {
+	DA_KB_lair_open.vaeng = yes
+	OR = {
+		NOT = { has_country_flag = DA_KB_pilgrim.vaeng }
+		had_country_flag = { flag = DA_KB_pilgrim.vaeng days = 3650 }
+	}
+}
+DA_KB_lair_price.vaeng = {
+	if = {
+		limit = { is_variable_equal = { which = DA_KB_lair_vaeng value = 0 } }
+		treasury = 100
+		manpower = 0.5
+	}
+	if = {
+		limit = { is_variable_equal = { which = DA_KB_lair_vaeng value = 1 } }
+		treasury = 200
+		manpower = 1
+	}
+}
+DA_KB_lair_can_send.vaeng = {	# the Send button of the Lairs page
+	DA_KB_on = yes
+	custom_trigger_tooltip = {
+		tooltip = DA_KB_lr_known_tt
+		DA_KB_lair_known.vaeng = yes
+	}
+	custom_trigger_tooltip = {
+		tooltip = DA_KB_lr_idle_tt
+		NOT = { has_country_flag = DA_KB_lair_out }
+	}
+	custom_trigger_tooltip = {
+		tooltip = DA_KB_lr_welcome_tt
+		DA_KB_lair_welcome.vaeng = yes
+	}
+	if = {
+		limit = { DA_KB_lair_open.vaeng = yes }
+		custom_trigger_tooltip = {
+			tooltip = DA_KB_lr_pilgrim_clock_tt
+			DA_KB_lair_pilgrim_due.vaeng = yes
+		}
+		treasury = 100
+	}
+	else = {
+		custom_trigger_tooltip = {
+			tooltip = DA_KB_lr_survey_tt
+			DA_KB_lair_reach.vaeng = yes
+		}
+		DA_KB_lair_price.vaeng = yes
+	}
+}
+# a row of the Lairs page can take a party now (its "ready" word)
+DA_KB_lair_ready.depths = {
+	DA_KB_lair_known.depths = yes
+	NOT = { has_country_flag = DA_KB_lair_out }
+	DA_KB_lair_welcome.depths = yes
+	OR = {
+		DA_KB_lair_reach.depths = yes
+		DA_KB_lair_pilgrim_due.depths = yes
+	}
+}
+DA_KB_lair_ready.mire = {
+	DA_KB_lair_known.mire = yes
+	NOT = { has_country_flag = DA_KB_lair_out }
+	DA_KB_lair_welcome.mire = yes
+	OR = {
+		DA_KB_lair_reach.mire = yes
+		DA_KB_lair_pilgrim_due.mire = yes
+	}
+}
+DA_KB_lair_ready.vaeng = {
+	DA_KB_lair_known.vaeng = yes
+	NOT = { has_country_flag = DA_KB_lair_out }
+	DA_KB_lair_welcome.vaeng = yes
+	OR = {
+		DA_KB_lair_reach.vaeng = yes
+		DA_KB_lair_pilgrim_due.vaeng = yes
+	}
+}
+# the party below is in this lair
+DA_KB_lair_here.depths = {
+	has_country_flag = DA_KB_lair_out
+	is_variable_equal = { which = DA_KB_lair_job value = 1 }
+}
+DA_KB_lair_here.mire = {
+	has_country_flag = DA_KB_lair_out
+	is_variable_equal = { which = DA_KB_lair_job value = 2 }
+}
+DA_KB_lair_here.vaeng = {
+	has_country_flag = DA_KB_lair_out
+	is_variable_equal = { which = DA_KB_lair_job value = 3 }
+}
+
+# ---- doc 162: the Brood Chronicle ----
+DA_KB_chr_ok.shedding = {
+	DA_KB_on = yes
+	OR = {
+		NOT = { has_country_flag = DA_KB_chr.shedding }
+		had_country_flag = { flag = DA_KB_chr.shedding days = 7300 }
+	}
+}
+DA_KB_chr_ok.dispute = {
+	DA_KB_on = yes
+	OR = {
+		NOT = { has_country_flag = DA_KB_chr.dispute }
+		had_country_flag = { flag = DA_KB_chr.dispute days = 7300 }
+	}
+}
+DA_KB_chr_ok.eggs = {
+	DA_KB_on = yes
+	OR = {
+		NOT = { has_country_flag = DA_KB_chr.eggs }
+		had_country_flag = { flag = DA_KB_chr.eggs days = 7300 }
+	}
+	DA_PR_done.KB_Hatcheries = yes
+}
+DA_KB_chr_ok.wager = {
+	DA_KB_on = yes
+	OR = {
+		NOT = { has_country_flag = DA_KB_chr.wager }
+		had_country_flag = { flag = DA_KB_chr.wager days = 7300 }
+	}
+}
+DA_KB_chr_ok.malliath = {
+	DA_KB_on = yes
+	OR = {
+		NOT = { has_country_flag = DA_KB_chr.malliath }
+		had_country_flag = { flag = DA_KB_chr.malliath days = 7300 }
+	}
+	any_owned_province = { OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface has_terrain = cavern has_terrain = dwarven_road } }
+}
+DA_KB_chr_ok.drake = {
+	DA_KB_on = yes
+	OR = {
+		NOT = { has_country_flag = DA_KB_chr.drake }
+		had_country_flag = { flag = DA_KB_chr.drake days = 7300 }
+	}
+}
+DA_KB_chr_ok.rust = {
+	DA_KB_on = yes
+	OR = {
+		NOT = { has_country_flag = DA_KB_chr.rust }
+		had_country_flag = { flag = DA_KB_chr.rust days = 7300 }
+	}
+	DA_KB_has_parts.brass1_2 = yes
+}
+DA_KB_chr_ok.dream = {
+	DA_KB_on = yes
+	OR = {
+		NOT = { has_country_flag = DA_KB_chr.dream }
+		had_country_flag = { flag = DA_KB_chr.dream days = 7300 }
+	}
+	DA_KB_has_parts.blood1_2 = yes
+}
+DA_KB_chr_ok.gnome = {
+	DA_KB_on = yes
+	OR = {
+		NOT = { has_country_flag = DA_KB_chr.gnome }
+		had_country_flag = { flag = DA_KB_chr.gnome days = 7300 }
+	}
+}
+DA_KB_chr_ok.petition = {
+	DA_KB_on = yes
+	OR = {
+		NOT = { has_country_flag = DA_KB_chr.petition }
+		had_country_flag = { flag = DA_KB_chr.petition days = 7300 }
+	}
+	DA_PR_done.KB_Hatcheries = yes
+}
+DA_KB_chr_ok.hunger = {
+	DA_KB_on = yes
+	OR = {
+		NOT = { has_country_flag = DA_KB_chr.hunger }
+		had_country_flag = { flag = DA_KB_chr.hunger days = 7300 }
+	}
+	has_ruler_modifier = DA_KB_dragon_ruler
+}
+DA_KB_chr_ok.wyrm = {
+	DA_KB_on = yes
+	OR = {
+		NOT = { has_country_flag = DA_KB_chr.wyrm }
+		had_country_flag = { flag = DA_KB_chr.wyrm days = 7300 }
+	}
+	has_country_flag = DA_KB_wyrm_built
+}
+
+# ---- doc 162: the clocks of the Works cards ----
+DA_KB_rest_clutch.1 = {
+	has_country_flag = DA_KB_clutch_blessed
+	NOT = { had_country_flag = { flag = DA_KB_clutch_blessed days = 1825 } }
+	had_country_flag = { flag = DA_KB_clutch_blessed days = 1460 }
+}
+DA_KB_rest_clutch.2 = {
+	has_country_flag = DA_KB_clutch_blessed
+	NOT = { had_country_flag = { flag = DA_KB_clutch_blessed days = 1825 } }
+	had_country_flag = { flag = DA_KB_clutch_blessed days = 1095 }
+}
+DA_KB_rest_clutch.3 = {
+	has_country_flag = DA_KB_clutch_blessed
+	NOT = { had_country_flag = { flag = DA_KB_clutch_blessed days = 1825 } }
+	had_country_flag = { flag = DA_KB_clutch_blessed days = 730 }
+}
+DA_KB_rest_clutch.4 = {
+	has_country_flag = DA_KB_clutch_blessed
+	NOT = { had_country_flag = { flag = DA_KB_clutch_blessed days = 1825 } }
+	had_country_flag = { flag = DA_KB_clutch_blessed days = 365 }
+}
+DA_KB_rest_clutch.5 = {
+	has_country_flag = DA_KB_clutch_blessed
+	NOT = { had_country_flag = { flag = DA_KB_clutch_blessed days = 1825 } }
+	had_country_flag = { flag = DA_KB_clutch_blessed days = 0 }
+}
+DA_KB_rest_moot.1 = {
+	has_country_flag = DA_KB_moot_held
+	NOT = { had_country_flag = { flag = DA_KB_moot_held days = 3650 } }
+	had_country_flag = { flag = DA_KB_moot_held days = 3285 }
+}
+DA_KB_rest_moot.2 = {
+	has_country_flag = DA_KB_moot_held
+	NOT = { had_country_flag = { flag = DA_KB_moot_held days = 3650 } }
+	had_country_flag = { flag = DA_KB_moot_held days = 2920 }
+}
+DA_KB_rest_moot.3 = {
+	has_country_flag = DA_KB_moot_held
+	NOT = { had_country_flag = { flag = DA_KB_moot_held days = 3650 } }
+	had_country_flag = { flag = DA_KB_moot_held days = 2555 }
+}
+DA_KB_rest_moot.4 = {
+	has_country_flag = DA_KB_moot_held
+	NOT = { had_country_flag = { flag = DA_KB_moot_held days = 3650 } }
+	had_country_flag = { flag = DA_KB_moot_held days = 2190 }
+}
+DA_KB_rest_moot.5 = {
+	has_country_flag = DA_KB_moot_held
+	NOT = { had_country_flag = { flag = DA_KB_moot_held days = 3650 } }
+	had_country_flag = { flag = DA_KB_moot_held days = 1825 }
+}
+DA_KB_rest_moot.6 = {
+	has_country_flag = DA_KB_moot_held
+	NOT = { had_country_flag = { flag = DA_KB_moot_held days = 3650 } }
+	had_country_flag = { flag = DA_KB_moot_held days = 1460 }
+}
+DA_KB_rest_moot.7 = {
+	has_country_flag = DA_KB_moot_held
+	NOT = { had_country_flag = { flag = DA_KB_moot_held days = 3650 } }
+	had_country_flag = { flag = DA_KB_moot_held days = 1095 }
+}
+DA_KB_rest_moot.8 = {
+	has_country_flag = DA_KB_moot_held
+	NOT = { had_country_flag = { flag = DA_KB_moot_held days = 3650 } }
+	had_country_flag = { flag = DA_KB_moot_held days = 730 }
+}
+DA_KB_rest_moot.9 = {
+	has_country_flag = DA_KB_moot_held
+	NOT = { had_country_flag = { flag = DA_KB_moot_held days = 3650 } }
+	had_country_flag = { flag = DA_KB_moot_held days = 365 }
+}
+DA_KB_rest_moot.10 = {
+	has_country_flag = DA_KB_moot_held
+	NOT = { had_country_flag = { flag = DA_KB_moot_held days = 3650 } }
+	had_country_flag = { flag = DA_KB_moot_held days = 0 }
+}

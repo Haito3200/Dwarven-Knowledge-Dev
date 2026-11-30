@@ -137,6 +137,32 @@ DA_ILL_can_catch_18 = {
 	owner = { NOT = { has_country_modifier = DA_ILL_inoculated.White_Pestilence } }   # S5 (doc 84)
 }
 
+# A city of ours where a natural illness can break out (30 November 2026): no illness yet, no Houses of Healing IV,
+# and at least one natural illness it is not immune to (nor its owner inoculated against). The outbreak roll picks
+# its province among these, so that it is never lost on a province where nothing can start.
+DA_ILL_can_start_outbreak = {
+	is_city = yes
+	NOT = { DA_has_disease_in_province = yes }
+	NOT = { has_province_modifier = DA_mechanics_upgrade.healing_4 }
+	OR = {
+		DA_ILL_can_catch_1 = yes
+		DA_ILL_can_catch_2 = yes
+		DA_ILL_can_catch_3 = yes
+		DA_ILL_can_catch_4 = yes
+		DA_ILL_can_catch_5 = yes
+		DA_ILL_can_catch_6 = yes
+		DA_ILL_can_catch_7 = yes
+		DA_ILL_can_catch_8 = yes
+		DA_ILL_can_catch_9 = yes
+		DA_ILL_can_catch_10 = yes
+		DA_ILL_can_catch_11 = yes
+		DA_ILL_can_catch_12 = yes
+		DA_ILL_can_catch_13 = yes
+		DA_ILL_can_catch_14 = yes
+		DA_ILL_can_catch_15 = yes
+	}
+}
+
 # S5 (doc 84): the habitat of an illness: it breaks out there x3 and spreads from there x1.5.
 DA_ILL_habitat_1 = {   # Marsh Fever: marshes, jungles and coasts (not where the water is chlorinated)
 	AND = { OR = { has_terrain = marsh has_terrain = jungle has_port = yes } NOT = { OR = { AND = { owner = { has_country_flag = DA_PR_done.Chlorinated_Water } has_building = DA_electricity_cables } } } }

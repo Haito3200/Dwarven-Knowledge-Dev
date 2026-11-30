@@ -750,6 +750,7 @@ DA_RX_send = {
 				clr_country_flag = DA_RX_guided
 				PREV = { set_province_flag = DA_RX_guided_here }
 			}
+			if = { limit = { ai = no has_country_flag = DA_EL_built DA_EL_heritage = yes } DA_EL_refresh_156 = yes }   # doc 161: the markers now
 		}
 	}
 }
@@ -1002,6 +1003,7 @@ DA_RX_end = {
 	set_variable = { which = DA_RX_reps value = 0 }
 	remove_province_modifier = DA_RX_party
 	owner = { change_variable = { which = DA_RX_parties value = -1 } }
+	hidden_effect = { owner = { if = { limit = { ai = no has_country_flag = DA_EL_built DA_EL_heritage = yes } DA_EL_refresh_156 = yes } } }   # doc 161: the markers now
 }
 # A ring is unsealed: its codex at ring III, the deepest ring of the owner, the great ruins at ring IV and VI.
 # DA_LZ (doc 73): a stratum of a lizardfolk city is dug (DA_RX_lz_dug and its own report)
