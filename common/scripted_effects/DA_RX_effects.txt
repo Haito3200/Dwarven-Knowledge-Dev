@@ -650,7 +650,7 @@ DA_RX_send = {
 		hidden_effect = { set_variable = { which = DA_RX_reps value = 1 } set_variable = { which = DA_RX_dur value = 75 } set_variable = { which = DA_RX_gone value = 0 } set_variable = { which = DA_RX_bar value = 0 } }
 	}
 	if = {
-		limit = { owner = { NOT = { DA_EL_heritage = yes } NOT = { DA_GN_surveys = yes } } NOT = { DA_RX_lz = yes } is_variable_equal = { which = DA_RX_ring value = 0 } DA_RX_charter.wayfarers = yes }
+		limit = { owner = { NOT = { DA_EL_heritage = yes } NOT = { DA_GN_surveys = yes } NOT = { DA_HM_charters = yes } } NOT = { DA_RX_lz = yes } is_variable_equal = { which = DA_RX_ring value = 0 } DA_RX_charter.wayfarers = yes }
 		owner = {
 			add_treasury = -50
 		}
@@ -658,7 +658,7 @@ DA_RX_send = {
 		hidden_effect = { set_variable = { which = DA_RX_reps value = 1 } set_variable = { which = DA_RX_dur value = 45 } set_variable = { which = DA_RX_gone value = 0 } set_variable = { which = DA_RX_bar value = 0 } }
 	}
 	if = {
-		limit = { owner = { NOT = { DA_EL_heritage = yes } NOT = { DA_GN_surveys = yes } } NOT = { DA_RX_lz = yes } is_variable_equal = { which = DA_RX_ring value = 1 } DA_RX_charter.wayfarers = yes }
+		limit = { owner = { NOT = { DA_EL_heritage = yes } NOT = { DA_GN_surveys = yes } NOT = { DA_HM_charters = yes } } NOT = { DA_RX_lz = yes } is_variable_equal = { which = DA_RX_ring value = 1 } DA_RX_charter.wayfarers = yes }
 		owner = {
 			add_treasury = -200
 		}
@@ -666,9 +666,33 @@ DA_RX_send = {
 		hidden_effect = { set_variable = { which = DA_RX_reps value = 1 } set_variable = { which = DA_RX_dur value = 60 } set_variable = { which = DA_RX_gone value = 0 } set_variable = { which = DA_RX_bar value = 0 } }
 	}
 	if = {
-		limit = { owner = { NOT = { DA_EL_heritage = yes } NOT = { DA_GN_surveys = yes } } NOT = { DA_RX_lz = yes } is_variable_equal = { which = DA_RX_ring value = 2 } DA_RX_charter.wayfarers = yes }
+		limit = { owner = { NOT = { DA_EL_heritage = yes } NOT = { DA_GN_surveys = yes } NOT = { DA_HM_charters = yes } } NOT = { DA_RX_lz = yes } is_variable_equal = { which = DA_RX_ring value = 2 } DA_RX_charter.wayfarers = yes }
 		owner = {
 			add_treasury = -400
+		}
+		add_province_modifier = { name = DA_RX_party duration = 75 }
+		hidden_effect = { set_variable = { which = DA_RX_reps value = 1 } set_variable = { which = DA_RX_dur value = 75 } set_variable = { which = DA_RX_gone value = 0 } set_variable = { which = DA_RX_bar value = 0 } }
+	}
+	if = {
+		limit = { owner = { NOT = { DA_EL_heritage = yes } NOT = { DA_GN_surveys = yes } DA_HM_charters = yes } NOT = { DA_RX_lz = yes } is_variable_equal = { which = DA_RX_ring value = 0 } DA_RX_charter.wayfarers = yes }
+		owner = {
+			add_treasury = -50
+		}
+		add_province_modifier = { name = DA_RX_party duration = 45 }
+		hidden_effect = { set_variable = { which = DA_RX_reps value = 1 } set_variable = { which = DA_RX_dur value = 45 } set_variable = { which = DA_RX_gone value = 0 } set_variable = { which = DA_RX_bar value = 0 } }
+	}
+	if = {
+		limit = { owner = { NOT = { DA_EL_heritage = yes } NOT = { DA_GN_surveys = yes } DA_HM_charters = yes } NOT = { DA_RX_lz = yes } is_variable_equal = { which = DA_RX_ring value = 1 } DA_RX_charter.wayfarers = yes }
+		owner = {
+			add_treasury = -100
+		}
+		add_province_modifier = { name = DA_RX_party duration = 60 }
+		hidden_effect = { set_variable = { which = DA_RX_reps value = 1 } set_variable = { which = DA_RX_dur value = 60 } set_variable = { which = DA_RX_gone value = 0 } set_variable = { which = DA_RX_bar value = 0 } }
+	}
+	if = {
+		limit = { owner = { NOT = { DA_EL_heritage = yes } NOT = { DA_GN_surveys = yes } DA_HM_charters = yes } NOT = { DA_RX_lz = yes } is_variable_equal = { which = DA_RX_ring value = 2 } DA_RX_charter.wayfarers = yes }
+		owner = {
+			add_treasury = -200
 		}
 		add_province_modifier = { name = DA_RX_party duration = 75 }
 		hidden_effect = { set_variable = { which = DA_RX_reps value = 1 } set_variable = { which = DA_RX_dur value = 75 } set_variable = { which = DA_RX_gone value = 0 } set_variable = { which = DA_RX_bar value = 0 } }
@@ -722,7 +746,7 @@ DA_RX_send = {
 		hidden_effect = { set_variable = { which = DA_RX_reps value = 2 } set_variable = { which = DA_RX_dur value = 120 } set_variable = { which = DA_RX_gone value = 0 } set_variable = { which = DA_RX_bar value = 0 } }
 	}
 	if = {
-		limit = { DA_RX_lz = yes owner = { NOT = { DA_LZ_heritage = yes } } is_variable_equal = { which = DA_RX_ring value = 0 } DA_RX_charter.wayfarers = yes }
+		limit = { DA_RX_lz = yes owner = { NOT = { DA_LZ_heritage = yes } } NOT = { owner = { DA_HM_charters = yes } } is_variable_equal = { which = DA_RX_ring value = 0 } DA_RX_charter.wayfarers = yes }
 		owner = {
 			add_treasury = -50
 		}
@@ -730,9 +754,25 @@ DA_RX_send = {
 		hidden_effect = { set_variable = { which = DA_RX_reps value = 1 } set_variable = { which = DA_RX_dur value = 45 } set_variable = { which = DA_RX_gone value = 0 } set_variable = { which = DA_RX_bar value = 0 } }
 	}
 	if = {
-		limit = { DA_RX_lz = yes owner = { NOT = { DA_LZ_heritage = yes } } is_variable_equal = { which = DA_RX_ring value = 1 } DA_RX_charter.wayfarers = yes }
+		limit = { DA_RX_lz = yes owner = { NOT = { DA_LZ_heritage = yes } } NOT = { owner = { DA_HM_charters = yes } } is_variable_equal = { which = DA_RX_ring value = 1 } DA_RX_charter.wayfarers = yes }
 		owner = {
 			add_treasury = -200
+		}
+		add_province_modifier = { name = DA_RX_party duration = 60 }
+		hidden_effect = { set_variable = { which = DA_RX_reps value = 1 } set_variable = { which = DA_RX_dur value = 60 } set_variable = { which = DA_RX_gone value = 0 } set_variable = { which = DA_RX_bar value = 0 } }
+	}
+	if = {
+		limit = { DA_RX_lz = yes owner = { NOT = { DA_LZ_heritage = yes } } owner = { DA_HM_charters = yes } is_variable_equal = { which = DA_RX_ring value = 0 } DA_RX_charter.wayfarers = yes }
+		owner = {
+			add_treasury = -50
+		}
+		add_province_modifier = { name = DA_RX_party duration = 45 }
+		hidden_effect = { set_variable = { which = DA_RX_reps value = 1 } set_variable = { which = DA_RX_dur value = 45 } set_variable = { which = DA_RX_gone value = 0 } set_variable = { which = DA_RX_bar value = 0 } }
+	}
+	if = {
+		limit = { DA_RX_lz = yes owner = { NOT = { DA_LZ_heritage = yes } } owner = { DA_HM_charters = yes } is_variable_equal = { which = DA_RX_ring value = 1 } DA_RX_charter.wayfarers = yes }
+		owner = {
+			add_treasury = -100
 		}
 		add_province_modifier = { name = DA_RX_party duration = 60 }
 		hidden_effect = { set_variable = { which = DA_RX_reps value = 1 } set_variable = { which = DA_RX_dur value = 60 } set_variable = { which = DA_RX_gone value = 0 } set_variable = { which = DA_RX_bar value = 0 } }
@@ -970,6 +1010,7 @@ DA_RX_gain = {
 }
 # After a report: the next one in ten days; after the last, the ring is unsealed (unless the expedition withdrew)
 DA_RX_after_report = {
+	owner = { DA_HM_site_step = yes }	# DA_HM (doc 169): a report, for the trials of the Crown
 	if = {
 		limit = {
 			check_variable = { which = DA_RX_reps value = 1 }
@@ -1269,9 +1310,14 @@ DA_RX_sv_start = {
 		hidden_effect = { set_variable = { which = DA_RX_sv_max value = 2 } }
 	}
 	if = {
-		limit = { NOT = { DA_EL_heritage = yes } }
+		limit = { NOT = { DA_EL_heritage = yes } DA_GN_surveys = yes }
 		add_treasury = -350
 		hidden_effect = { set_variable = { which = DA_RX_sv_max value = 3 } }
+	}
+	if = {	# DA_HM (doc 169): the Charters of a human hall
+		limit = { NOT = { DA_EL_heritage = yes } NOT = { DA_GN_surveys = yes } }
+		add_treasury = -150
+		hidden_effect = { set_variable = { which = DA_RX_sv_max value = 2 } }
 	}
 	custom_tooltip = DA_RX_sv_go_tt
 	hidden_effect = {
@@ -1323,6 +1369,7 @@ DA_RX_sv_start = {
 }
 # After a report: the next ring, or home (also when the survey is called home)
 DA_RX_sv_after = {
+	DA_HM_site_step = yes	# DA_HM (doc 169): a survey's report, for the trials of the Crown
 	clr_country_flag = DA_RX_sv_reporting
 	if = {
 		limit = {

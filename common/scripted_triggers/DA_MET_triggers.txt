@@ -687,3 +687,39 @@ DA_MET_can_select_L2 = {
 		NOT = { has_country_flag = DA_alloy_unfinished }
 	}
 }
+
+# Establish a Mine (doc 175), the Metals page. Province scope: a city of ours that can take a mine now, its price
+# aside: DA_mining_can_found (the province view's pickaxe) without DA_mining_can_afford.
+DA_MET_mine_site = {
+	is_city = yes
+	is_wasteland = no
+	is_core = owner
+	controlled_by = owner
+	NOT = { DA_mining_has_any_mine = yes }
+	DA_mining_terrain_unlocked = yes
+}
+# Province scope: a city of ours that can take a mine once a higher Mining Technology opens its ground.
+DA_MET_mine_site_later = {
+	is_city = yes
+	is_wasteland = no
+	is_core = owner
+	controlled_by = owner
+	NOT = { DA_mining_has_any_mine = yes }
+	DA_mining_supported_site = yes
+	NOT = { DA_mining_terrain_unlocked = yes }
+}
+# Country scope: the button. Mining Technology I, a city that can take a mine, and the price of one of them.
+DA_MET_can_found_mine = {
+	custom_trigger_tooltip = {
+		tooltip = DA_MET_mine_tech_tt
+		has_country_flag = DA_mining_technology_1
+	}
+	custom_trigger_tooltip = {
+		tooltip = DA_MET_mine_site_tt
+		any_owned_province = { DA_MET_mine_site = yes }
+	}
+	custom_trigger_tooltip = {
+		tooltip = DA_MET_mine_pay_tt
+		any_owned_province = { DA_mining_can_found = yes }
+	}
+}

@@ -4,6 +4,8 @@
 # doc 161: each marker has a copy in every slot it can reach (_1 to _10). A copy shows when its marker is due
 # (DA_AM_on_<id>) and as many of the markers before it are due as its slot less one: the markers line up.
 # A click only fires the marker's hidden event (DA_AM_click_<id>), which does the work: EU4 copies it once.
+# Inside calc_true_if each rule sits in its own OR: there EU4 would count a scripted trigger's conditions one by
+# one, even when the rule is false, and a marker showed twice (30 November).
 
 custom_button = {
 	name = DA_topbar_alert_research_unused_1
@@ -24,7 +26,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_school_ready_2
 	tooltip = DA_AM_school_tt
-	potential = { DA_AM_on_school = yes calc_true_if = { amount = 1 DA_AM_on_research = yes } }
+	potential = { DA_AM_on_school = yes calc_true_if = { amount = 1 OR = { DA_AM_on_research = yes } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_school = yes } }
 }
@@ -40,7 +42,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_facility_2
 	tooltip = DA_AM_facility_tt
-	potential = { DA_AM_on_facility = yes calc_true_if = { amount = 1 DA_AM_on_research = yes DA_AM_on_school = yes } NOT = { calc_true_if = { amount = 2 DA_AM_on_research = yes DA_AM_on_school = yes } } }
+	potential = { DA_AM_on_facility = yes calc_true_if = { amount = 1 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } } NOT = { calc_true_if = { amount = 2 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_facility = yes } }
 }
@@ -48,7 +50,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_facility_3
 	tooltip = DA_AM_facility_tt
-	potential = { DA_AM_on_facility = yes calc_true_if = { amount = 2 DA_AM_on_research = yes DA_AM_on_school = yes } }
+	potential = { DA_AM_on_facility = yes calc_true_if = { amount = 2 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_facility = yes } }
 }
@@ -64,7 +66,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_capacity_2
 	tooltip = DA_AM_capacity_tt
-	potential = { DA_AM_on_capacity = yes calc_true_if = { amount = 1 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes } NOT = { calc_true_if = { amount = 2 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes } } }
+	potential = { DA_AM_on_capacity = yes calc_true_if = { amount = 1 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } } NOT = { calc_true_if = { amount = 2 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_capacity = yes } }
 }
@@ -72,7 +74,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_capacity_3
 	tooltip = DA_AM_capacity_tt
-	potential = { DA_AM_on_capacity = yes calc_true_if = { amount = 2 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes } NOT = { calc_true_if = { amount = 3 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes } } }
+	potential = { DA_AM_on_capacity = yes calc_true_if = { amount = 2 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } } NOT = { calc_true_if = { amount = 3 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_capacity = yes } }
 }
@@ -80,7 +82,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_capacity_4
 	tooltip = DA_AM_capacity_tt
-	potential = { DA_AM_on_capacity = yes calc_true_if = { amount = 3 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes } }
+	potential = { DA_AM_on_capacity = yes calc_true_if = { amount = 3 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_capacity = yes } }
 }
@@ -96,7 +98,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_works_halted_2
 	tooltip = DA_AM_works_tt
-	potential = { DA_AM_on_works = yes calc_true_if = { amount = 1 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes } NOT = { calc_true_if = { amount = 2 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes } } }
+	potential = { DA_AM_on_works = yes calc_true_if = { amount = 1 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } } NOT = { calc_true_if = { amount = 2 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_works = yes } }
 }
@@ -104,7 +106,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_works_halted_3
 	tooltip = DA_AM_works_tt
-	potential = { DA_AM_on_works = yes calc_true_if = { amount = 2 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes } NOT = { calc_true_if = { amount = 3 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes } } }
+	potential = { DA_AM_on_works = yes calc_true_if = { amount = 2 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } } NOT = { calc_true_if = { amount = 3 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_works = yes } }
 }
@@ -112,7 +114,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_works_halted_4
 	tooltip = DA_AM_works_tt
-	potential = { DA_AM_on_works = yes calc_true_if = { amount = 3 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes } NOT = { calc_true_if = { amount = 4 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes } } }
+	potential = { DA_AM_on_works = yes calc_true_if = { amount = 3 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } } NOT = { calc_true_if = { amount = 4 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_works = yes } }
 }
@@ -120,7 +122,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_works_halted_5
 	tooltip = DA_AM_works_tt
-	potential = { DA_AM_on_works = yes calc_true_if = { amount = 4 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes } }
+	potential = { DA_AM_on_works = yes calc_true_if = { amount = 4 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_works = yes } }
 }
@@ -136,7 +138,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_exp_2
 	tooltip = DA_AM_el_exp_tt
-	potential = { DA_AM_on_el_exp = yes calc_true_if = { amount = 1 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes } NOT = { calc_true_if = { amount = 2 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes } } }
+	potential = { DA_AM_on_el_exp = yes calc_true_if = { amount = 1 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } } NOT = { calc_true_if = { amount = 2 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_exp = yes } }
 }
@@ -144,7 +146,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_exp_3
 	tooltip = DA_AM_el_exp_tt
-	potential = { DA_AM_on_el_exp = yes calc_true_if = { amount = 2 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes } NOT = { calc_true_if = { amount = 3 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes } } }
+	potential = { DA_AM_on_el_exp = yes calc_true_if = { amount = 2 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } } NOT = { calc_true_if = { amount = 3 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_exp = yes } }
 }
@@ -152,7 +154,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_exp_4
 	tooltip = DA_AM_el_exp_tt
-	potential = { DA_AM_on_el_exp = yes calc_true_if = { amount = 3 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes } NOT = { calc_true_if = { amount = 4 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes } } }
+	potential = { DA_AM_on_el_exp = yes calc_true_if = { amount = 3 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } } NOT = { calc_true_if = { amount = 4 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_exp = yes } }
 }
@@ -160,7 +162,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_exp_5
 	tooltip = DA_AM_el_exp_tt
-	potential = { DA_AM_on_el_exp = yes calc_true_if = { amount = 4 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes } NOT = { calc_true_if = { amount = 5 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes } } }
+	potential = { DA_AM_on_el_exp = yes calc_true_if = { amount = 4 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } } NOT = { calc_true_if = { amount = 5 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_exp = yes } }
 }
@@ -168,7 +170,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_exp_6
 	tooltip = DA_AM_el_exp_tt
-	potential = { DA_AM_on_el_exp = yes calc_true_if = { amount = 5 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes } }
+	potential = { DA_AM_on_el_exp = yes calc_true_if = { amount = 5 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_exp = yes } }
 }
@@ -184,7 +186,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_level_2
 	tooltip = DA_AM_el_level_tt
-	potential = { DA_AM_on_el_level = yes calc_true_if = { amount = 1 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes } NOT = { calc_true_if = { amount = 2 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes } } }
+	potential = { DA_AM_on_el_level = yes calc_true_if = { amount = 1 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } } NOT = { calc_true_if = { amount = 2 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_level = yes } }
 }
@@ -192,7 +194,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_level_3
 	tooltip = DA_AM_el_level_tt
-	potential = { DA_AM_on_el_level = yes calc_true_if = { amount = 2 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes } NOT = { calc_true_if = { amount = 3 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes } } }
+	potential = { DA_AM_on_el_level = yes calc_true_if = { amount = 2 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } } NOT = { calc_true_if = { amount = 3 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_level = yes } }
 }
@@ -200,7 +202,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_level_4
 	tooltip = DA_AM_el_level_tt
-	potential = { DA_AM_on_el_level = yes calc_true_if = { amount = 3 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes } NOT = { calc_true_if = { amount = 4 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes } } }
+	potential = { DA_AM_on_el_level = yes calc_true_if = { amount = 3 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } } NOT = { calc_true_if = { amount = 4 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_level = yes } }
 }
@@ -208,7 +210,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_level_5
 	tooltip = DA_AM_el_level_tt
-	potential = { DA_AM_on_el_level = yes calc_true_if = { amount = 4 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes } NOT = { calc_true_if = { amount = 5 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes } } }
+	potential = { DA_AM_on_el_level = yes calc_true_if = { amount = 4 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } } NOT = { calc_true_if = { amount = 5 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_level = yes } }
 }
@@ -216,7 +218,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_level_6
 	tooltip = DA_AM_el_level_tt
-	potential = { DA_AM_on_el_level = yes calc_true_if = { amount = 5 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes } NOT = { calc_true_if = { amount = 6 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes } } }
+	potential = { DA_AM_on_el_level = yes calc_true_if = { amount = 5 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } } NOT = { calc_true_if = { amount = 6 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_level = yes } }
 }
@@ -224,7 +226,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_level_7
 	tooltip = DA_AM_el_level_tt
-	potential = { DA_AM_on_el_level = yes calc_true_if = { amount = 6 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes } }
+	potential = { DA_AM_on_el_level = yes calc_true_if = { amount = 6 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_level = yes } }
 }
@@ -240,7 +242,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_aside_2
 	tooltip = DA_AM_el_aside_tt
-	potential = { DA_AM_on_el_aside = yes calc_true_if = { amount = 1 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes } NOT = { calc_true_if = { amount = 2 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes } } }
+	potential = { DA_AM_on_el_aside = yes calc_true_if = { amount = 1 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } } NOT = { calc_true_if = { amount = 2 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_aside = yes } }
 }
@@ -248,7 +250,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_aside_3
 	tooltip = DA_AM_el_aside_tt
-	potential = { DA_AM_on_el_aside = yes calc_true_if = { amount = 2 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes } NOT = { calc_true_if = { amount = 3 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes } } }
+	potential = { DA_AM_on_el_aside = yes calc_true_if = { amount = 2 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } } NOT = { calc_true_if = { amount = 3 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_aside = yes } }
 }
@@ -256,7 +258,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_aside_4
 	tooltip = DA_AM_el_aside_tt
-	potential = { DA_AM_on_el_aside = yes calc_true_if = { amount = 3 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes } NOT = { calc_true_if = { amount = 4 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes } } }
+	potential = { DA_AM_on_el_aside = yes calc_true_if = { amount = 3 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } } NOT = { calc_true_if = { amount = 4 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_aside = yes } }
 }
@@ -264,7 +266,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_aside_5
 	tooltip = DA_AM_el_aside_tt
-	potential = { DA_AM_on_el_aside = yes calc_true_if = { amount = 4 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes } NOT = { calc_true_if = { amount = 5 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes } } }
+	potential = { DA_AM_on_el_aside = yes calc_true_if = { amount = 4 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } } NOT = { calc_true_if = { amount = 5 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_aside = yes } }
 }
@@ -272,7 +274,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_aside_6
 	tooltip = DA_AM_el_aside_tt
-	potential = { DA_AM_on_el_aside = yes calc_true_if = { amount = 5 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes } NOT = { calc_true_if = { amount = 6 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes } } }
+	potential = { DA_AM_on_el_aside = yes calc_true_if = { amount = 5 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } } NOT = { calc_true_if = { amount = 6 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_aside = yes } }
 }
@@ -280,7 +282,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_aside_7
 	tooltip = DA_AM_el_aside_tt
-	potential = { DA_AM_on_el_aside = yes calc_true_if = { amount = 6 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes } NOT = { calc_true_if = { amount = 7 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes } } }
+	potential = { DA_AM_on_el_aside = yes calc_true_if = { amount = 6 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } } NOT = { calc_true_if = { amount = 7 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_aside = yes } }
 }
@@ -288,7 +290,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_aside_8
 	tooltip = DA_AM_el_aside_tt
-	potential = { DA_AM_on_el_aside = yes calc_true_if = { amount = 7 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes } }
+	potential = { DA_AM_on_el_aside = yes calc_true_if = { amount = 7 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_aside = yes } }
 }
@@ -304,7 +306,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_marvel_2
 	tooltip = DA_AM_el_marvel_tt
-	potential = { DA_AM_on_el_marvel = yes calc_true_if = { amount = 1 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes } NOT = { calc_true_if = { amount = 2 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes } } }
+	potential = { DA_AM_on_el_marvel = yes calc_true_if = { amount = 1 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } } NOT = { calc_true_if = { amount = 2 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_marvel = yes } }
 }
@@ -312,7 +314,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_marvel_3
 	tooltip = DA_AM_el_marvel_tt
-	potential = { DA_AM_on_el_marvel = yes calc_true_if = { amount = 2 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes } NOT = { calc_true_if = { amount = 3 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes } } }
+	potential = { DA_AM_on_el_marvel = yes calc_true_if = { amount = 2 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } } NOT = { calc_true_if = { amount = 3 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_marvel = yes } }
 }
@@ -320,7 +322,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_marvel_4
 	tooltip = DA_AM_el_marvel_tt
-	potential = { DA_AM_on_el_marvel = yes calc_true_if = { amount = 3 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes } NOT = { calc_true_if = { amount = 4 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes } } }
+	potential = { DA_AM_on_el_marvel = yes calc_true_if = { amount = 3 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } } NOT = { calc_true_if = { amount = 4 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_marvel = yes } }
 }
@@ -328,7 +330,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_marvel_5
 	tooltip = DA_AM_el_marvel_tt
-	potential = { DA_AM_on_el_marvel = yes calc_true_if = { amount = 4 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes } NOT = { calc_true_if = { amount = 5 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes } } }
+	potential = { DA_AM_on_el_marvel = yes calc_true_if = { amount = 4 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } } NOT = { calc_true_if = { amount = 5 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_marvel = yes } }
 }
@@ -336,7 +338,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_marvel_6
 	tooltip = DA_AM_el_marvel_tt
-	potential = { DA_AM_on_el_marvel = yes calc_true_if = { amount = 5 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes } NOT = { calc_true_if = { amount = 6 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes } } }
+	potential = { DA_AM_on_el_marvel = yes calc_true_if = { amount = 5 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } } NOT = { calc_true_if = { amount = 6 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_marvel = yes } }
 }
@@ -344,7 +346,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_marvel_7
 	tooltip = DA_AM_el_marvel_tt
-	potential = { DA_AM_on_el_marvel = yes calc_true_if = { amount = 6 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes } NOT = { calc_true_if = { amount = 7 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes } } }
+	potential = { DA_AM_on_el_marvel = yes calc_true_if = { amount = 6 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } } NOT = { calc_true_if = { amount = 7 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_marvel = yes } }
 }
@@ -352,7 +354,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_marvel_8
 	tooltip = DA_AM_el_marvel_tt
-	potential = { DA_AM_on_el_marvel = yes calc_true_if = { amount = 7 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes } NOT = { calc_true_if = { amount = 8 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes } } }
+	potential = { DA_AM_on_el_marvel = yes calc_true_if = { amount = 7 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } } NOT = { calc_true_if = { amount = 8 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_marvel = yes } }
 }
@@ -360,7 +362,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_el_marvel_9
 	tooltip = DA_AM_el_marvel_tt
-	potential = { DA_AM_on_el_marvel = yes calc_true_if = { amount = 8 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes } }
+	potential = { DA_AM_on_el_marvel = yes calc_true_if = { amount = 8 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } } }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_el_marvel = yes } }
 }
@@ -376,7 +378,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_explore_hold_2
 	tooltip = DA_AM_explore_tt
-	potential = { calc_true_if = { amount = 1 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes DA_AM_on_el_marvel = yes } NOT = { calc_true_if = { amount = 2 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes DA_AM_on_el_marvel = yes } } DA_AM_on_explore = yes }
+	potential = { calc_true_if = { amount = 1 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } OR = { DA_AM_on_el_marvel = yes } } NOT = { calc_true_if = { amount = 2 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } OR = { DA_AM_on_el_marvel = yes } } } DA_AM_on_explore = yes }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_explore = yes } }
 }
@@ -384,7 +386,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_explore_hold_3
 	tooltip = DA_AM_explore_tt
-	potential = { calc_true_if = { amount = 2 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes DA_AM_on_el_marvel = yes } NOT = { calc_true_if = { amount = 3 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes DA_AM_on_el_marvel = yes } } DA_AM_on_explore = yes }
+	potential = { calc_true_if = { amount = 2 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } OR = { DA_AM_on_el_marvel = yes } } NOT = { calc_true_if = { amount = 3 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } OR = { DA_AM_on_el_marvel = yes } } } DA_AM_on_explore = yes }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_explore = yes } }
 }
@@ -392,7 +394,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_explore_hold_4
 	tooltip = DA_AM_explore_tt
-	potential = { calc_true_if = { amount = 3 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes DA_AM_on_el_marvel = yes } NOT = { calc_true_if = { amount = 4 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes DA_AM_on_el_marvel = yes } } DA_AM_on_explore = yes }
+	potential = { calc_true_if = { amount = 3 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } OR = { DA_AM_on_el_marvel = yes } } NOT = { calc_true_if = { amount = 4 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } OR = { DA_AM_on_el_marvel = yes } } } DA_AM_on_explore = yes }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_explore = yes } }
 }
@@ -400,7 +402,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_explore_hold_5
 	tooltip = DA_AM_explore_tt
-	potential = { calc_true_if = { amount = 4 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes DA_AM_on_el_marvel = yes } NOT = { calc_true_if = { amount = 5 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes DA_AM_on_el_marvel = yes } } DA_AM_on_explore = yes }
+	potential = { calc_true_if = { amount = 4 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } OR = { DA_AM_on_el_marvel = yes } } NOT = { calc_true_if = { amount = 5 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } OR = { DA_AM_on_el_marvel = yes } } } DA_AM_on_explore = yes }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_explore = yes } }
 }
@@ -408,7 +410,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_explore_hold_6
 	tooltip = DA_AM_explore_tt
-	potential = { calc_true_if = { amount = 5 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes DA_AM_on_el_marvel = yes } NOT = { calc_true_if = { amount = 6 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes DA_AM_on_el_marvel = yes } } DA_AM_on_explore = yes }
+	potential = { calc_true_if = { amount = 5 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } OR = { DA_AM_on_el_marvel = yes } } NOT = { calc_true_if = { amount = 6 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } OR = { DA_AM_on_el_marvel = yes } } } DA_AM_on_explore = yes }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_explore = yes } }
 }
@@ -416,7 +418,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_explore_hold_7
 	tooltip = DA_AM_explore_tt
-	potential = { calc_true_if = { amount = 6 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes DA_AM_on_el_marvel = yes } NOT = { calc_true_if = { amount = 7 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes DA_AM_on_el_marvel = yes } } DA_AM_on_explore = yes }
+	potential = { calc_true_if = { amount = 6 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } OR = { DA_AM_on_el_marvel = yes } } NOT = { calc_true_if = { amount = 7 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } OR = { DA_AM_on_el_marvel = yes } } } DA_AM_on_explore = yes }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_explore = yes } }
 }
@@ -424,7 +426,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_explore_hold_8
 	tooltip = DA_AM_explore_tt
-	potential = { calc_true_if = { amount = 7 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes DA_AM_on_el_marvel = yes } NOT = { calc_true_if = { amount = 8 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes DA_AM_on_el_marvel = yes } } DA_AM_on_explore = yes }
+	potential = { calc_true_if = { amount = 7 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } OR = { DA_AM_on_el_marvel = yes } } NOT = { calc_true_if = { amount = 8 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } OR = { DA_AM_on_el_marvel = yes } } } DA_AM_on_explore = yes }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_explore = yes } }
 }
@@ -432,7 +434,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_explore_hold_9
 	tooltip = DA_AM_explore_tt
-	potential = { calc_true_if = { amount = 8 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes DA_AM_on_el_marvel = yes } NOT = { calc_true_if = { amount = 9 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes DA_AM_on_el_marvel = yes } } DA_AM_on_explore = yes }
+	potential = { calc_true_if = { amount = 8 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } OR = { DA_AM_on_el_marvel = yes } } NOT = { calc_true_if = { amount = 9 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } OR = { DA_AM_on_el_marvel = yes } } } DA_AM_on_explore = yes }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_explore = yes } }
 }
@@ -440,7 +442,7 @@ custom_button = {
 custom_button = {
 	name = DA_topbar_alert_explore_hold_10
 	tooltip = DA_AM_explore_tt
-	potential = { calc_true_if = { amount = 9 DA_AM_on_research = yes DA_AM_on_school = yes DA_AM_on_facility = yes DA_AM_on_capacity = yes DA_AM_on_works = yes DA_AM_on_el_exp = yes DA_AM_on_el_level = yes DA_AM_on_el_aside = yes DA_AM_on_el_marvel = yes } DA_AM_on_explore = yes }
+	potential = { calc_true_if = { amount = 9 OR = { DA_AM_on_research = yes } OR = { DA_AM_on_school = yes } OR = { DA_AM_on_facility = yes } OR = { DA_AM_on_capacity = yes } OR = { DA_AM_on_works = yes } OR = { DA_AM_on_el_exp = yes } OR = { DA_AM_on_el_level = yes } OR = { DA_AM_on_el_aside = yes } OR = { DA_AM_on_el_marvel = yes } } DA_AM_on_explore = yes }
 	trigger = { hidden_trigger = { always = yes } }
 	effect = { hidden_effect = { DA_AM_click_explore = yes } }
 }

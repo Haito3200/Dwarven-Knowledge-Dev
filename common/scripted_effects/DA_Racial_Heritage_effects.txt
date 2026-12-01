@@ -417,6 +417,12 @@ DA_RH_leave_half_elven = {
 	clr_country_flag = DA_RH_grace
 	set_country_flag = DA_RH_grace	# the grace period starts again
 	set_country_flag = DA_RH_kept.half_elven	# kept while the grace lasts
+	if = {
+		limit = { NOT = { OR = { DA_RH_is_human = yes DA_RH_is_half_orcish = yes } } }
+		DA_PR_pause_page_race_human = yes
+		clr_country_flag = DA_projects_research_Interface_on_Unique_1
+		set_variable = { which = DA_PR_queued value = 0 }
+	}
 }
 # The country becomes half-elven, or is read for the first time.
 DA_RH_enter_half_elven = {
@@ -424,6 +430,7 @@ DA_RH_enter_half_elven = {
 	set_country_flag = DA_RH_has_race
 	set_country_flag = DA_RH_had.half_elven
 	clr_country_flag = DA_RH_kept.half_elven	# the country's race again, not only kept
+	DA_RH_sync_human = yes	# its living bonuses follow
 }
 # The country stops being half-orcish: a change of race (doc 44, section 4.4).
 DA_RH_leave_half_orcish = {
@@ -433,6 +440,12 @@ DA_RH_leave_half_orcish = {
 	clr_country_flag = DA_RH_grace
 	set_country_flag = DA_RH_grace	# the grace period starts again
 	set_country_flag = DA_RH_kept.half_orcish	# kept while the grace lasts
+	if = {
+		limit = { NOT = { OR = { DA_RH_is_human = yes DA_RH_is_half_elven = yes } } }
+		DA_PR_pause_page_race_human = yes
+		clr_country_flag = DA_projects_research_Interface_on_Unique_1
+		set_variable = { which = DA_PR_queued value = 0 }
+	}
 }
 # The country becomes half-orcish, or is read for the first time.
 DA_RH_enter_half_orcish = {
@@ -440,6 +453,7 @@ DA_RH_enter_half_orcish = {
 	set_country_flag = DA_RH_has_race
 	set_country_flag = DA_RH_had.half_orcish
 	clr_country_flag = DA_RH_kept.half_orcish	# the country's race again, not only kept
+	DA_RH_sync_human = yes	# its living bonuses follow
 }
 # The country stops being halfling: a change of race (doc 44, section 4.4).
 DA_RH_leave_halfling = {
@@ -513,6 +527,12 @@ DA_RH_leave_human = {
 	clr_country_flag = DA_RH_grace
 	set_country_flag = DA_RH_grace	# the grace period starts again
 	set_country_flag = DA_RH_kept.human	# kept while the grace lasts
+	if = {
+		limit = { NOT = { OR = { DA_RH_is_half_elven = yes DA_RH_is_half_orcish = yes } } }
+		DA_PR_pause_page_race_human = yes
+		clr_country_flag = DA_projects_research_Interface_on_Unique_1
+		set_variable = { which = DA_PR_queued value = 0 }
+	}
 }
 # The country becomes human, or is read for the first time.
 DA_RH_enter_human = {
@@ -520,6 +540,7 @@ DA_RH_enter_human = {
 	set_country_flag = DA_RH_has_race
 	set_country_flag = DA_RH_had.human
 	clr_country_flag = DA_RH_kept.human	# the country's race again, not only kept
+	DA_RH_sync_human = yes	# its living bonuses follow
 }
 # The country stops being kobold: a change of race (doc 44, section 4.4).
 DA_RH_leave_kobold = {
@@ -794,6 +815,7 @@ DA_RH_test_kept = {
 				NOT = { DA_RH_keeps_half_elven = yes }
 			}
 			clr_country_flag = DA_RH_kept.half_elven	# dormant: its people are gone
+			DA_RH_sync_human = yes	# its living bonuses follow
 		}
 		if = {
 			limit = {
@@ -801,6 +823,7 @@ DA_RH_test_kept = {
 				DA_RH_keeps_half_elven = yes
 			}
 			set_country_flag = DA_RH_kept.half_elven	# kept again: its people are back
+			DA_RH_sync_human = yes	# its living bonuses follow
 		}
 	}
 	if = {
@@ -814,6 +837,7 @@ DA_RH_test_kept = {
 				NOT = { DA_RH_keeps_half_orcish = yes }
 			}
 			clr_country_flag = DA_RH_kept.half_orcish	# dormant: its people are gone
+			DA_RH_sync_human = yes	# its living bonuses follow
 		}
 		if = {
 			limit = {
@@ -821,6 +845,7 @@ DA_RH_test_kept = {
 				DA_RH_keeps_half_orcish = yes
 			}
 			set_country_flag = DA_RH_kept.half_orcish	# kept again: its people are back
+			DA_RH_sync_human = yes	# its living bonuses follow
 		}
 	}
 	if = {
@@ -914,6 +939,7 @@ DA_RH_test_kept = {
 				NOT = { DA_RH_keeps_human = yes }
 			}
 			clr_country_flag = DA_RH_kept.human	# dormant: its people are gone
+			DA_RH_sync_human = yes	# its living bonuses follow
 		}
 		if = {
 			limit = {
@@ -921,6 +947,7 @@ DA_RH_test_kept = {
 				DA_RH_keeps_human = yes
 			}
 			set_country_flag = DA_RH_kept.human	# kept again: its people are back
+			DA_RH_sync_human = yes	# its living bonuses follow
 		}
 	}
 	if = {
@@ -2182,6 +2209,630 @@ DA_RH_grant_goblin_GB_Smog = {
 DA_RH_grant_goblin_GB_School = {
 	set_country_flag = DA_RH_done.goblin.GB_School
 	DA_RH_sync_goblin = yes
+}
+# Living bonuses of the human heritage: on while it is active, off while it is dormant.
+DA_RH_sync_human = {
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Rea1
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Rea1 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Rea1 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Rea1
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Rea1
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Rea2
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Rea2 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Rea2 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Rea2
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Rea2
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Rea3
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Rea3 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Rea3 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Rea3
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Rea3
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Dwa1
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Dwa1 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Dwa1 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Dwa1
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Dwa1
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Dwa2
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Dwa2 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Dwa2 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Dwa2
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Dwa2
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Dwa3
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Dwa3 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Dwa3 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Dwa3
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Dwa3
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Leg1
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Leg1 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Leg1 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Leg1
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Leg1
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Leg2
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Leg2 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Leg2 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Leg2
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Leg2
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Leg3
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Leg3 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Leg3 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Leg3
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Leg3
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Sen1
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Sen1 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Sen1 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Sen1
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Sen1
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Sen2
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Sen2 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Sen2 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Sen2
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Sen2
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Sen3
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Sen3 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Sen3 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Sen3
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Sen3
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Chr1
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Chr1 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Chr1 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Chr1
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Chr1
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Chr2
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Chr2 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Chr2 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Chr2
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Chr2
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Chr3
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Chr3 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Chr3 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Chr3
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Chr3
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Elf1
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Elf1 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Elf1 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Elf1
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Elf1
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Elf2
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Elf2 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Elf2 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Elf2
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Elf2
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Dam1
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Dam1 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Dam1 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Dam1
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Dam1
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Dam2
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Dam2 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Dam2 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Dam2
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Dam2
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Dam3
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Dam3 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Dam3 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Dam3
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Dam3
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Fre1
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Fre1 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Fre1 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Fre1
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Fre1
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Fre3
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Fre3 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Fre3 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Fre3
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Fre3
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Nar1
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Nar1 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Nar1 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Nar1
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Nar1
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Nar2
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Nar2 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Nar2 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Nar2
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Nar2
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Nar3
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Nar3 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Nar3 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Nar3
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Nar3
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Cou1
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Cou1 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Cou1 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Cou1
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Cou1
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Cou2
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Cou2 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Cou2 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Cou2
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Cou2
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Cou3
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Cou3 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Cou3 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Cou3
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Cou3
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Com2
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Com2 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Com2 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Com2
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Com2
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Cor1
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Cor1 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Cor1 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Cor1
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Cor1
+	}
+	if = {
+		limit = {
+			has_country_flag = DA_RH_done.human.HM_Cor2
+			OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes }
+			NOT = { has_country_modifier = DA_PR_mod_HM_Cor2 }
+		}
+		add_country_modifier = { name = DA_PR_mod_HM_Cor2 duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_modifier = DA_PR_mod_HM_Cor2
+			NOT = { OR = { DA_RH_active_human = yes DA_RH_active_half_elven = yes DA_RH_active_half_orcish = yes } }
+		}
+		remove_country_modifier = DA_PR_mod_HM_Cor2
+	}
+	DA_HM_sync = yes
+}
+# A racial reward: DA_PR_mod_HM_Rea1, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Rea1 = {
+	set_country_flag = DA_RH_done.human.HM_Rea1
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Rea2, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Rea2 = {
+	set_country_flag = DA_RH_done.human.HM_Rea2
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Rea3, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Rea3 = {
+	set_country_flag = DA_RH_done.human.HM_Rea3
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Dwa1, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Dwa1 = {
+	set_country_flag = DA_RH_done.human.HM_Dwa1
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Dwa2, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Dwa2 = {
+	set_country_flag = DA_RH_done.human.HM_Dwa2
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Dwa3, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Dwa3 = {
+	set_country_flag = DA_RH_done.human.HM_Dwa3
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Leg1, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Leg1 = {
+	set_country_flag = DA_RH_done.human.HM_Leg1
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Leg2, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Leg2 = {
+	set_country_flag = DA_RH_done.human.HM_Leg2
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Leg3, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Leg3 = {
+	set_country_flag = DA_RH_done.human.HM_Leg3
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Sen1, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Sen1 = {
+	set_country_flag = DA_RH_done.human.HM_Sen1
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Sen2, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Sen2 = {
+	set_country_flag = DA_RH_done.human.HM_Sen2
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Sen3, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Sen3 = {
+	set_country_flag = DA_RH_done.human.HM_Sen3
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Chr1, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Chr1 = {
+	set_country_flag = DA_RH_done.human.HM_Chr1
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Chr2, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Chr2 = {
+	set_country_flag = DA_RH_done.human.HM_Chr2
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Chr3, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Chr3 = {
+	set_country_flag = DA_RH_done.human.HM_Chr3
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Elf1, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Elf1 = {
+	set_country_flag = DA_RH_done.human.HM_Elf1
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Elf2, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Elf2 = {
+	set_country_flag = DA_RH_done.human.HM_Elf2
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Dam1, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Dam1 = {
+	set_country_flag = DA_RH_done.human.HM_Dam1
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Dam2, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Dam2 = {
+	set_country_flag = DA_RH_done.human.HM_Dam2
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Dam3, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Dam3 = {
+	set_country_flag = DA_RH_done.human.HM_Dam3
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Fre1, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Fre1 = {
+	set_country_flag = DA_RH_done.human.HM_Fre1
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Fre3, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Fre3 = {
+	set_country_flag = DA_RH_done.human.HM_Fre3
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Nar1, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Nar1 = {
+	set_country_flag = DA_RH_done.human.HM_Nar1
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Nar2, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Nar2 = {
+	set_country_flag = DA_RH_done.human.HM_Nar2
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Nar3, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Nar3 = {
+	set_country_flag = DA_RH_done.human.HM_Nar3
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Cou1, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Cou1 = {
+	set_country_flag = DA_RH_done.human.HM_Cou1
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Cou2, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Cou2 = {
+	set_country_flag = DA_RH_done.human.HM_Cou2
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Cou3, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Cou3 = {
+	set_country_flag = DA_RH_done.human.HM_Cou3
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Com2, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Com2 = {
+	set_country_flag = DA_RH_done.human.HM_Com2
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Cor1, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Cor1 = {
+	set_country_flag = DA_RH_done.human.HM_Cor1
+	DA_RH_sync_human = yes
+}
+# A racial reward: DA_PR_mod_HM_Cor2, a living bonus of the human heritage.
+DA_RH_grant_human_HM_Cor2 = {
+	set_country_flag = DA_RH_done.human.HM_Cor2
+	DA_RH_sync_human = yes
 }
 # Living bonuses of the kobold heritage: on while it is active, off while it is dormant.
 DA_RH_sync_kobold = {
@@ -3546,6 +4197,10 @@ DA_RH_close_windows = {
 		limit = { has_country_flag = DA_LZ_hall_on }
 		DA_LZ_close_hall = yes
 	}
+	if = {
+		limit = { has_country_flag = DA_HM_hall_on }
+		DA_HM_close_hall = yes
+	}
 }
 # The plaque of the Dwarven Hall: the hub gives way to the hall.
 DA_RH_open_hall_dwarven = {
@@ -3582,6 +4237,11 @@ DA_RH_open_hall_gnomish = {
 DA_RH_open_hall_lizardfolk = {
 	clr_country_flag = DA_RH_hub_on
 	DA_LZ_open_hall = yes
+}
+# The plaque of the Oathstone: the hub gives way to the hall.
+DA_RH_open_hall_human = {
+	clr_country_flag = DA_RH_hub_on
+	DA_HM_open_hall = yes
 }
 
 # ---- The AI (doc 44, section 7): one yearly action per race, never with the AI strength "None" ----
@@ -3706,6 +4366,66 @@ DA_RH_ai_pulse = {
 			random = {
 				chance = 10
 				DA_LZ_ai_act = yes
+			}
+		}
+		if = {
+			limit = {
+				DA_RH_primary_human = yes
+				NOT = { DA_RH_monstrous = yes }
+			}
+			random = {
+				chance = 20
+				DA_HM_ai_act = yes
+			}
+		}
+		if = {
+			limit = {
+				DA_RH_primary_human = yes
+				DA_RH_monstrous = yes
+			}
+			random = {
+				chance = 10
+				DA_HM_ai_act = yes
+			}
+		}
+		if = {
+			limit = {
+				DA_RH_primary_half_elven = yes
+				NOT = { DA_RH_monstrous = yes }
+			}
+			random = {
+				chance = 20
+				DA_HM_ai_act = yes
+			}
+		}
+		if = {
+			limit = {
+				DA_RH_primary_half_elven = yes
+				DA_RH_monstrous = yes
+			}
+			random = {
+				chance = 10
+				DA_HM_ai_act = yes
+			}
+		}
+		if = {
+			limit = {
+				DA_RH_primary_half_orcish = yes
+				NOT = { DA_RH_monstrous = yes }
+			}
+			random = {
+				chance = 20
+				DA_HM_ai_act = yes
+			}
+		}
+		if = {
+			limit = {
+				DA_RH_primary_half_orcish = yes
+				DA_RH_monstrous = yes
+			}
+			random = {
+				chance = 10
+				DA_HM_ai_act = yes
 			}
 		}
 	}
